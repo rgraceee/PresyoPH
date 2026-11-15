@@ -27,9 +27,31 @@ METRIC_FUNCTIONS = {"MAE": mae, "RMSE": rmse, "MAPE": mape}
 
 def score(actual, forecast):
     actual, forecast = actual.align(forecast, join="inner")
-    out = {name: fn(actual, forecast) for name, fn in METRIC_FUNCTIONS.items()}
-    out["n_months"] = len(actual)
-    return out
+    scores = {}
+    for name, metric in METRIC_FUNCTIONS.items():
+        scores[name] = metric(actual, forecast)
+    scores["n_months"] = len(actual)
+    return scores
+
+
+def prediction_rows(history, result):
+    values = derive_all(history, result.forecast)
+    bounds = derive_intervals(history, result.lower, result.upper)
+    bounds["cpi_lower"] = result.lower
+    bounds["cpi_upper"] = result.upper
+
+    frames = []
+    for variable in config.VARIABLES:
+        frames.append(pd.DataFrame({
+            "date": result.forecast.index,
+            "variable": variable,
+            "forecast": values[variable].values,
+            "lower": bounds[f"{variable}_lower"].values,
+            "upper": bounds[f"{variable}_upper"].values,
+            "model": result.model,
+            "step": range(1, len(result.forecast) + 1),
+        }))
+    return pd.concat(frames, ignore_index=True)
 
 
 def forecast_from(cpi, origin, horizon=config.HORIZON, models=None):
@@ -37,20 +59,8 @@ def forecast_from(cpi, origin, horizon=config.HORIZON, models=None):
     results = fit_all(history, horizon=horizon, models=models)
 
     frames = []
-    for name, r in results.items():
-        derived = derive_all(history, r.forecast)
-        bounds = derive_intervals(history, r.lower, r.upper)
-        bounds["cpi_lower"], bounds["cpi_upper"] = r.lower, r.upper
-        for variable in config.VARIABLES:
-            frames.append(pd.DataFrame({
-                "date": r.forecast.index,
-                "variable": variable,
-                "forecast": derived[variable].values,
-                "lower": bounds[f"{variable}_lower"].values,
-                "upper": bounds[f"{variable}_upper"].values,
-                "model": name,
-                "step": range(1, len(r.forecast) + 1),
-            }))
+    for result in results.values():
+        frames.append(prediction_rows(history, result))
 
     predictions = pd.concat(frames, ignore_index=True)
     predictions.insert(0, "origin", pd.Timestamp(origin))
@@ -58,12 +68,14 @@ def forecast_from(cpi, origin, horizon=config.HORIZON, models=None):
 
 
 def attach_actuals(predictions, actuals):
-    lookup = pd.concat(
-        {var: series for var, series in actuals.items()}, names=["variable", "date"]
-    ).rename("actual")
-    out = predictions.merge(lookup.reset_index(), on=["variable", "date"], how="left")
-    out["error"] = out["actual"] - out["forecast"]
-    return out
+    frames = []
+    for variable, series in actuals.items():
+        frames.append(pd.DataFrame({"variable": variable, "date": series.index, "actual": series.values}))
+    actual_values = pd.concat(frames, ignore_index=True)
+
+    merged = predictions.merge(actual_values, on=["variable", "date"], how="left")
+    merged["error"] = merged["actual"] - merged["forecast"]
+    return merged
 
 
 def metrics_table(predictions, start=None, end=None):
@@ -75,9 +87,9 @@ def metrics_table(predictions, start=None, end=None):
 
     records = []
     for (model, variable), group in rows.groupby(["model", "variable"], sort=False):
-        series = group.set_index("date")
-        records.append({"model": model, "variable": variable,
-                        **score(series["actual"], series["forecast"])})
+        group = group.set_index("date")
+        scores = score(group["actual"], group["forecast"])
+        records.append({"model": model, "variable": variable, **scores})
     return pd.DataFrame(records)
 
 
@@ -86,12 +98,14 @@ def eligible_models():
 
 
 def select_model(metrics, variable=config.SELECTION_VARIABLE, models=None):
-    """2-of-3-metrics rule; else lowest RMSE."""
     models = models or eligible_models()
     table = metrics[(metrics["variable"] == variable) & (metrics["model"].isin(models))]
     table = table.set_index("model")[config.METRICS]
 
-    best_per_metric = {m: table[m].idxmin() for m in config.METRICS}
+    best_per_metric = {}
+    for metric in config.METRICS:
+        best_per_metric[metric] = table[metric].idxmin()
+
     wins = pd.Series(0, index=table.index)
     for model in best_per_metric.values():
         wins[model] += 1
@@ -99,7 +113,7 @@ def select_model(metrics, variable=config.SELECTION_VARIABLE, models=None):
     leaders = wins[wins >= 2]
     if len(leaders) == 1:
         winner = leaders.index[0]
-        won_on = [m for m, model in best_per_metric.items() if model == winner]
+        won_on = [metric for metric, model in best_per_metric.items() if model == winner]
         explanation = f"{winner} has the lowest {', '.join(won_on)} ({len(won_on)} of 3 metrics)."
     else:
         winner = table[config.TIEBREAK_METRIC].idxmin()
@@ -109,20 +123,23 @@ def select_model(metrics, variable=config.SELECTION_VARIABLE, models=None):
 
 
 def rolling_origin(cpi, actuals, origins=config.ROLLING_ORIGINS, horizon=config.ROLLING_HORIZON, models=None):
-    all_predictions, all_metrics = [], []
+    all_predictions = []
+    all_metrics = []
     for origin in origins:
         _, predictions = forecast_from(cpi, origin, horizon=horizon, models=models)
         predictions = attach_actuals(predictions, actuals)
+
         fold_metrics = metrics_table(predictions)
         fold_metrics.insert(0, "origin", pd.Timestamp(origin))
+
         all_predictions.append(predictions)
         all_metrics.append(fold_metrics)
     return pd.concat(all_predictions, ignore_index=True), pd.concat(all_metrics, ignore_index=True)
 
 
 def average_over_folds(fold_metrics):
-    return (fold_metrics.groupby(["model", "variable"], sort=False)[config.METRICS]
-            .mean().reset_index())
+    averages = fold_metrics.groupby(["model", "variable"], sort=False)[config.METRICS].mean()
+    return averages.reset_index()
 
 
 def select_final_model(main_predictions, rolling_predictions):
@@ -132,12 +149,13 @@ def select_final_model(main_predictions, rolling_predictions):
         basis = main_predictions
     else:
         raise ValueError(f"Unknown SELECTION_BASIS: {config.SELECTION_BASIS!r}")
+
     metrics = metrics_table(basis)
     winner, explanation, wins = select_model(metrics)
     return winner, explanation, wins, metrics
 
 
 def error_by_step(predictions, variable="cpi"):
-    rows = predictions[(predictions["variable"] == variable)].dropna(subset=["actual"])
-    return (rows.assign(abs_error=rows["error"].abs())
-            .pivot_table(index="step", columns="model", values="abs_error", aggfunc="mean"))
+    rows = predictions[predictions["variable"] == variable].dropna(subset=["actual"])
+    rows = rows.assign(abs_error=rows["error"].abs())
+    return rows.pivot_table(index="step", columns="model", values="abs_error", aggfunc="mean")

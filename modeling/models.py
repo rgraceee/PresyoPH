@@ -1,6 +1,5 @@
 """CPI forecasting models: ARIMA, Linear Regression, Moving Average."""
 
-import itertools
 import warnings
 from dataclasses import dataclass, field
 
@@ -11,6 +10,8 @@ from statsmodels.tools.sm_exceptions import ConvergenceWarning
 from statsmodels.tsa.arima.model import ARIMA
 
 from modeling import config
+
+ALPHA = 1 - config.INTERVAL_LEVEL
 
 
 @dataclass
@@ -23,112 +24,117 @@ class ForecastResult:
     candidates: pd.DataFrame = field(default_factory=pd.DataFrame)
     fitted: object = None
 
-    def to_frame(self):
-        return pd.DataFrame({
-            "model": self.model,
-            "forecast": self.forecast,
-            "lower": self.lower,
-            "upper": self.upper,
-        })
+
+def make_result(model, train, forecast, lower, upper, **extra):
+    first_month = train.index[-1] + pd.offsets.MonthBegin(1)
+    dates = pd.date_range(first_month, periods=len(forecast), freq="MS")
+    return ForecastResult(
+        model=model,
+        forecast=pd.Series(np.asarray(forecast, dtype=float), index=dates),
+        lower=pd.Series(np.asarray(lower, dtype=float), index=dates),
+        upper=pd.Series(np.asarray(upper, dtype=float), index=dates),
+        **extra,
+    )
 
 
-def _future_index(train, horizon):
-    return pd.date_range(train.index[-1] + pd.offsets.MonthBegin(1), periods=horizon, freq="MS")
+def try_arima(train, order, seasonal_order):
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        try:
+            fitted = ARIMA(train, order=order, seasonal_order=seasonal_order, trend="t").fit()
+        except (ValueError, np.linalg.LinAlgError):
+            return None, False
+    converged = not any(issubclass(w.category, ConvergenceWarning) for w in caught)
+    return fitted, converged
 
 
-def _alpha():
-    return 1 - config.INTERVAL_LEVEL
-
-
-def _select_by_aic(rows):
-    """Pick a candidate by AIC with the parsimony rule."""
-    table = pd.DataFrame(rows)
+def choose_arima(table):
     usable = table[table["converged"] & table["aic"].notna()]
     if usable.empty:
         raise RuntimeError("No candidate model converged")
     best_aic = usable["aic"].min()
-    table["delta_aic"] = table["aic"] - best_aic
-    supported = usable[usable["aic"] <= best_aic + config.AIC_TOLERANCE]
-    chosen = supported.sort_values(["n_params", "aic"]).index[0]
-    table["selected"] = table.index == chosen
-    return chosen, table.sort_values("aic").reset_index(drop=True)
+    close_to_best = usable[usable["aic"] <= best_aic + config.AIC_TOLERANCE]
+    simplest = close_to_best.sort_values(["n_params", "aic"])
+    return simplest.index[0]
 
-
-# --- ARIMA ---
 
 def fit_arima(train, horizon=config.HORIZON):
-    """Fit ARIMA(p, 1, q) with drift; p, q and seasonal part chosen by AIC."""
-    rows, fits = [], []
-    for p, q, seasonal in itertools.product(
-        config.ARIMA_P_VALUES, config.ARIMA_Q_VALUES, config.ARIMA_SEASONAL_CANDIDATES
-    ):
-        order = (p, config.ARIMA_D, q)
-        with warnings.catch_warnings(record=True) as caught:
-            warnings.simplefilter("always")
-            try:
-                fitted = ARIMA(train, order=order, seasonal_order=seasonal, trend="t").fit()
-            except (ValueError, np.linalg.LinAlgError):
-                fitted = None
-        converged = fitted is not None and not any(
-            issubclass(w.category, ConvergenceWarning) for w in caught
-        )
-        fits.append(fitted)
-        rows.append({
-            "order": order,
-            "seasonal_order": seasonal,
-            "aic": fitted.aic if fitted is not None else np.nan,
-            "n_params": len(fitted.params) if fitted is not None else np.nan,
-            "converged": converged,
-        })
+    rows = []
+    fitted_models = []
+    for p in config.ARIMA_P_VALUES:
+        for q in config.ARIMA_Q_VALUES:
+            for seasonal_order in config.ARIMA_SEASONAL_CANDIDATES:
+                order = (p, config.ARIMA_D, q)
+                fitted, converged = try_arima(train, order, seasonal_order)
+                fitted_models.append(fitted)
+                rows.append({
+                    "order": order,
+                    "seasonal_order": seasonal_order,
+                    "aic": fitted.aic if fitted is not None else np.nan,
+                    "n_params": len(fitted.params) if fitted is not None else np.nan,
+                    "converged": converged,
+                })
 
-    chosen, candidates = _select_by_aic(rows)
-    fitted = fits[chosen]
-    order, seasonal = rows[chosen]["order"], rows[chosen]["seasonal_order"]
+    table = pd.DataFrame(rows)
+    best = choose_arima(table)
+    table["delta_aic"] = table["aic"] - table.loc[table["converged"], "aic"].min()
+    table["selected"] = table.index == best
 
-    index = _future_index(train, horizon)
-    pred = fitted.get_forecast(horizon)
-    ci = pred.conf_int(alpha=_alpha())
-    return ForecastResult(
-        model="ARIMA",
-        forecast=pd.Series(pred.predicted_mean.values, index=index),
-        lower=pd.Series(ci.iloc[:, 0].values, index=index),
-        upper=pd.Series(ci.iloc[:, 1].values, index=index),
+    model = fitted_models[best]
+    prediction = model.get_forecast(horizon)
+    interval = prediction.conf_int(alpha=ALPHA)
+
+    return make_result(
+        "ARIMA", train,
+        forecast=prediction.predicted_mean,
+        lower=interval.iloc[:, 0],
+        upper=interval.iloc[:, 1],
         params={
-            "order": order,
-            "seasonal_order": seasonal,
-            "aic": fitted.aic,
-            "drift_per_month": float(fitted.params.iloc[0]),
+            "order": rows[best]["order"],
+            "seasonal_order": rows[best]["seasonal_order"],
+            "aic": model.aic,
+            "drift_per_month": float(model.params.iloc[0]),
         },
-        candidates=candidates,
-        fitted=fitted,
+        candidates=table.sort_values("aic").reset_index(drop=True),
+        fitted=model,
     )
 
-
-# --- Linear Regression ---
 
 def fit_linear_regression(train, horizon=config.HORIZON):
-    """Fit CPI regressed on a time index using OLS."""
-    t = np.arange(1, len(train) + 1)
-    fitted = sm.OLS(train.values, sm.add_constant(t)).fit()
+    n = len(train)
+    past_t = sm.add_constant(np.arange(1, n + 1))
+    future_t = sm.add_constant(np.arange(n + 1, n + horizon + 1))
 
-    t_future = np.arange(len(train) + 1, len(train) + horizon + 1)
-    frame = fitted.get_prediction(sm.add_constant(t_future)).summary_frame(alpha=_alpha())
+    model = sm.OLS(train.values, past_t).fit()
+    prediction = model.get_prediction(future_t).summary_frame(alpha=ALPHA)
+    intercept, slope = model.params
 
-    index = _future_index(train, horizon)
-    intercept, slope = fitted.params
-    return ForecastResult(
-        model="Linear Regression",
-        forecast=pd.Series(frame["mean"].values, index=index),
-        lower=pd.Series(frame["obs_ci_lower"].values, index=index),
-        upper=pd.Series(frame["obs_ci_upper"].values, index=index),
-        params={"intercept": intercept, "slope_per_month": slope, "r_squared": fitted.rsquared},
-        fitted=fitted,
+    return make_result(
+        "Linear Regression", train,
+        forecast=prediction["mean"],
+        lower=prediction["obs_ci_lower"],
+        upper=prediction["obs_ci_upper"],
+        params={"intercept": intercept, "slope_per_month": slope, "r_squared": model.rsquared},
+        fitted=model,
     )
 
 
-# --- Moving Average ---
+def choose_ma_window(train):
+    before_validation = train.iloc[: -config.VALIDATION_MONTHS]
+    validation = train.iloc[-config.VALIDATION_MONTHS:]
 
-def _ma_errors(series, k, horizon):
+    rows = []
+    for k in config.MA_WINDOWS:
+        level = before_validation.iloc[-k:].mean()
+        rmse = np.sqrt(np.mean((validation.values - level) ** 2))
+        rows.append({"k": k, "validation_rmse": rmse})
+
+    candidates = pd.DataFrame(rows).sort_values("validation_rmse").reset_index(drop=True)
+    best_k = int(candidates.loc[0, "k"])
+    return best_k, candidates
+
+
+def ma_errors(series, k, horizon):
     values = series.values
     errors = {h: [] for h in range(1, horizon + 1)}
     for origin in range(k - 1, len(values) - 1):
@@ -140,32 +146,20 @@ def _ma_errors(series, k, horizon):
 
 
 def fit_moving_average(train, horizon=config.HORIZON):
-    """Flat forecast equal to the mean of the last k months; k chosen by validation RMSE."""
-    fit_part = train.iloc[: -config.VALIDATION_MONTHS]
-    validation = train.iloc[-config.VALIDATION_MONTHS:]
-
-    rows = []
-    for k in config.MA_WINDOWS:
-        level = fit_part.iloc[-k:].mean()
-        rmse = np.sqrt(np.mean((validation.values - level) ** 2))
-        rows.append({"k": k, "validation_rmse": rmse})
-    candidates = pd.DataFrame(rows).sort_values("validation_rmse").reset_index(drop=True)
-    k = int(candidates.loc[0, "k"])
-
+    k, candidates = choose_ma_window(train)
     level = train.iloc[-k:].mean()
-    index = _future_index(train, horizon)
-    forecast = pd.Series(level, index=index)
+    errors = ma_errors(train, k, horizon)
 
-    errors = _ma_errors(train, k, horizon)
-    lo_q, hi_q = _alpha() / 2, 1 - _alpha() / 2
-    lower = [level + np.quantile(errors[h], lo_q) for h in range(1, horizon + 1)]
-    upper = [level + np.quantile(errors[h], hi_q) for h in range(1, horizon + 1)]
+    lower, upper = [], []
+    for h in range(1, horizon + 1):
+        lower.append(level + np.quantile(errors[h], ALPHA / 2))
+        upper.append(level + np.quantile(errors[h], 1 - ALPHA / 2))
 
-    return ForecastResult(
-        model="Moving Average",
-        forecast=forecast,
-        lower=pd.Series(lower, index=index),
-        upper=pd.Series(upper, index=index),
+    return make_result(
+        "Moving Average", train,
+        forecast=[level] * horizon,
+        lower=lower,
+        upper=upper,
         params={"k": k, "level": level},
         candidates=candidates,
     )
