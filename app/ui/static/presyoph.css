@@ -382,6 +382,12 @@ div[data-baseweb="select"] > div {
   background: #FFFFFF; border: 1px solid #D9E2DC; border-radius: var(--input-radius);
   min-height: 2.5rem; font-size: 13px;
 }
+/* Hide stepper on number inputs (budget, household size) */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none; margin: 0;
+}
+input[type="number"] { -moz-appearance: textfield; }
 /* ── Category chips (segmented control rendered as separate pills) ── */
 [data-testid="stSegmentedControl"] {
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px;

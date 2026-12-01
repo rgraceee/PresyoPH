@@ -32,6 +32,7 @@ NAV = [
     ("categories", "Household Necessities", ":material/shopping_basket:"),
     ("finances", "Purchasing Power", ":material/account_balance_wallet:"),
     ("regional", "Household Analysis", ":material/groups:"),
+    ("budget_check", "Budget Check", ":material/attach_money:"),
     ("forecasting", "Forecasting", ":material/calendar_month:"),
     ("reports", "Reports", ":material/description:"),
     ("explorer", "Data Explorer", ":material/table_chart:"),
@@ -40,8 +41,16 @@ NAV = [
 NAV_DIVIDER_BEFORE = "explorer"
 SEARCH_KEY = "global_search"
 
-MAIN_GROUP = ["home", "trends", "categories", "finances", "regional", "forecasting"]
+MAIN_GROUP = ["home", "trends", "categories", "finances", "regional", "budget_check", "forecasting"]
 MANAGE_GROUP = ["reports", "explorer", "about"]
+
+
+def _nav_label_icon(key):
+    for k, label, icon in NAV:
+        if k == key:
+            return label, icon
+    readable = key.replace("_", " ").title()
+    return readable, ":material/help:"
 
 
 def greeting():
@@ -73,13 +82,13 @@ def sidebar(pages):
 
             md('<div class="pp-nav-group">Main</div>')
             for key in MAIN_GROUP:
-                label, icon = next((l, i) for k, l, i in NAV if k == key)
+                label, icon = _nav_label_icon(key)
                 st.page_link(pages[key], label=label, icon=icon)
 
             md('<div class="pp-nav-sep"></div>')
             md('<div class="pp-nav-group">Manage</div>')
             for key in MANAGE_GROUP:
-                label, icon = next((l, i) for k, l, i in NAV if k == key)
+                label, icon = _nav_label_icon(key)
                 st.page_link(pages[key], label=label, icon=icon)
 
 

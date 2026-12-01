@@ -21,6 +21,7 @@ SCREENS = [
     ("categories", "pages/categories.py", "Household Necessities", ":material/shopping_basket:", "household-necessities"),
     ("finances", "pages/finances.py", "Purchasing Power", ":material/account_balance_wallet:", "purchasing-power"),
     ("regional", "pages/regional.py", "Household Analysis", ":material/groups:", "household-analysis"),
+    ("budget_check", "pages/budget_check.py", "Budget Check", ":material/attach_money:", "budget-check"),
     ("forecasting", "pages/forecasts.py", "Forecasting", ":material/calendar_month:", "forecasting"),
     ("reports", "pages/reports.py", "Reports", ":material/description:", "reports"),
     ("explorer", "pages/data_explorer.py", "Data Explorer", ":material/table_chart:", "data-explorer"),

@@ -319,3 +319,116 @@ def get_error_by_step(variable="cpi", model=None):
     if model is not None:
         rows = rows[rows["model"] == model]
     return rows[["model", "step", "mae"]].reset_index(drop=True)
+
+
+# Budget Check estimation constants
+BUDGET_VERDICTS = {
+    "comfortable": ("Comfortable", "#1F6B4A"),
+    "tight": ("Tight", "#F0A92E"),
+    "short": ("Short", "#E4572E"),
+}
+VERDICT_COMFORTABLE = 1.10
+VERDICT_TIGHT = 0.90
+AVG_HOUSEHOLD_SIZE = 4
+
+
+def estimate_budget(region, budget, budget_type, period_months, household_size):
+    """Estimate whether a budget covers household costs for 1-3 months.
+
+    Returns a dict with the verdict, monthly cost series, totals, gap, runway,
+    and notes about data sources used. Never raises; returns an ``error`` key
+    when required data is missing.
+    """
+    if budget is None or budget <= 0:
+        return {"error": "Please enter a budget greater than zero."}
+
+    # ── Household spending (FIES 2023) ──────────────────────────────
+    fies = get_fies_by_decile(area=region)
+    fies_all = fies[fies["decile"] == "All Income Groups"]
+    used_national_fies = False
+    if fies_all.empty:
+        fies_all = get_fies_by_decile(area=NATIONAL)
+        fies_all = fies_all[fies_all["decile"] == "All Income Groups"]
+        used_national_fies = True
+    if fies_all.empty:
+        return {"error": "Household spending data (FIES 2023) is not available."}
+    annual_expenditure = float(fies_all["expenditure"].iloc[0])  # thousand pesos
+    monthly_base = annual_expenditure * 1000.0 / 12.0  # pesos per month
+
+    # ── CPI adjustment ──────────────────────────────────────────────
+    cpi_series = get_series("cpi", None, None, area=region)
+    cpi_region = region
+    if cpi_series.empty:
+        cpi_series = get_series("cpi", None, None, area=NATIONAL)
+        cpi_region = NATIONAL
+    if cpi_series.empty:
+        return {"error": "CPI data is not available."}
+
+    latest = cpi_series["date"].max()
+    cpi_latest = float(cpi_series[cpi_series["date"] == latest]["value"].iloc[0])
+
+    fies_cpi = cpi_series[cpi_series["date"].dt.year == sources.FIES_YEAR]
+    if fies_cpi.empty:
+        cpi_fies = cpi_latest
+    else:
+        cpi_fies = float(fies_cpi[fies_cpi["date"] == fies_cpi["date"].max()]["value"].iloc[0])
+    cpi_growth = cpi_latest / cpi_fies if cpi_fies else 1.0
+
+    monthly_cost = monthly_base * cpi_growth
+
+    # ── Household size ──────────────────────────────────────────────
+    size_factor = float(household_size) / float(AVG_HOUSEHOLD_SIZE)
+    monthly_cost *= size_factor
+
+    # ── Forecast for months 2 and 3 ─────────────────────────────────
+    forecast = get_forecast("cpi", horizon=period_months)
+    monthly_costs = []
+    for m in range(1, period_months + 1):
+        if m == 1:
+            cpi_m = cpi_latest
+        else:
+            row = forecast[forecast["step"] == m - 1]
+            cpi_m = float(row["forecast"].iloc[0]) if not row.empty else cpi_latest
+        monthly_costs.append(monthly_cost * (cpi_m / cpi_latest))
+
+    estimated_total = sum(monthly_costs)
+    monthly_avg = estimated_total / period_months if period_months else 0
+
+    # ── Budget comparison ───────────────────────────────────────────
+    if budget_type == "Per month":
+        budget_total = float(budget) * period_months
+    else:
+        budget_total = float(budget)
+
+    ratio = budget_total / estimated_total if estimated_total else 0
+    gap = budget_total - estimated_total
+    runway = budget_total / monthly_avg if monthly_avg else 0
+
+    if ratio >= VERDICT_COMFORTABLE:
+        verdict_label, verdict_color = BUDGET_VERDICTS["comfortable"]
+    elif ratio >= VERDICT_TIGHT:
+        verdict_label, verdict_color = BUDGET_VERDICTS["tight"]
+    else:
+        verdict_label, verdict_color = BUDGET_VERDICTS["short"]
+
+    return {
+        "region": region,
+        "cpi_region": cpi_region,
+        "used_national_fies": used_national_fies,
+        "annual_expenditure": annual_expenditure,
+        "monthly_base": monthly_base,
+        "cpi_growth": cpi_growth,
+        "size_factor": size_factor,
+        "monthly_costs": monthly_costs,
+        "estimated_total": estimated_total,
+        "monthly_avg": monthly_avg,
+        "budget_total": budget_total,
+        "gap": gap,
+        "runway": runway,
+        "ratio": ratio,
+        "verdict_label": verdict_label,
+        "verdict_color": verdict_color,
+        "period_months": period_months,
+        "latest_month": latest,
+    }
+
