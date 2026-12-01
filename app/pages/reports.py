@@ -7,6 +7,7 @@ import streamlit as st
 
 from app import theme
 from app.ui import queries, shell, tokens
+from app.ui.components import section_card
 from app.ui.layout import area_label, area_options, month_label, month_options
 from backend import data
 
@@ -111,8 +112,7 @@ def render():
                       shell.pill("Built from the same data as the dashboard", dot=True))
     reports = st.session_state.setdefault("reports", [])
 
-    with st.container(key="filter_reports"):
-        st.markdown("**Generate a New Report**  \nChoose the report scope and coverage below.")
+    with section_card("Generate a new report", "Choose the report scope and coverage below.", icon="file"):
         c1, c2, c3, c4 = st.columns([1.6, 1.3, 1.6, 1.0], vertical_alignment="bottom")
         kind = c1.selectbox("Report Type", REPORT_TYPES, key="rep_kind")
         months = month_options("inflation")[1:]
@@ -131,8 +131,7 @@ def render():
 
     left, right = st.columns([2.2, 1])
     with left:
-        with st.container(key="card_reports_list"):
-            shell.panel_header("Recent Reports", "Reports generated in this session", right=f"{len(reports)} reports")
+        with section_card("Recent Reports", "Reports generated in this session", right=f"{len(reports)} reports"):
             if not reports:
                 st.info("No reports yet. Choose a report type above and select Generate Report.", icon=":material/description:")
             for r in reports:
@@ -145,8 +144,7 @@ def render():
                 c[4].download_button("Download", r["markdown"], file_name=f"presyoph_{r['id']}.md", mime="text/markdown",
                                      key=f"dl_{r['id']}", type="primary")
     with right:
-        with st.container(key="card_report_detail"):
-            shell.panel_header("Report Details")
+        with section_card("Report Details", icon="file"):
             chosen = next((r for r in reports if r["id"] == st.session_state.get("rep_selected")), None)
             if chosen is None:
                 st.caption("Select View beside a recent report to see its details.")
@@ -158,8 +156,7 @@ def render():
                                    mime="text/csv", key=f"csv_{chosen['id']}")
     chosen = next((r for r in reports if r["id"] == st.session_state.get("rep_selected")), None)
     if chosen is not None:
-        with st.container(key="card_report_table"):
-            shell.panel_header(chosen["kind"], f"{chosen['coverage']} · {chosen['scope']}", right="Data")
+        with section_card(chosen["kind"], f"{chosen['coverage']} · {chosen['scope']}", right="Data"):
             st.dataframe(chosen["table"], hide_index=True)
 
 

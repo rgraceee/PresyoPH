@@ -1,18 +1,18 @@
 """Figma colours, notes, and shared wording for the PresyoPH UI."""
 
-INDICATOR_COLORS = {"cpi": "#1B5E4B", "inflation": "#E9AA2B", "purchasing_power": "#EE7B30"}
+INDICATOR_COLORS = {"cpi": "#1F6B4A", "inflation": "#F0A92E", "purchasing_power": "#F2762E"}
 
-MODEL_COLORS = {"ARIMA": "#1B5E4B", "Linear Regression": "#E9AA2B", "Moving Average": "#EE7B30"}
+MODEL_COLORS = {"ARIMA": "#1F6B4A", "Linear Regression": "#F0A92E", "Moving Average": "#F2762E"}
 
 ACTUAL_COLOR = "#0F3D36"
 
-FIES_COLORS = {"income": "#1B5E4B", "expenditure": "#E9AA2B", "savings": "#EE7B30"}
+FIES_COLORS = {"income": "#1F6B4A", "expenditure": "#F0A92E", "savings": "#F2762E"}
 
-LINE_PALETTE = ["#1B5E4B", "#E9AA2B", "#EE7B30", "#D94B3D", "#6FA06B", "#0891B2", "#7C3AED", "#6B7280"]
+LINE_PALETTE = ["#1F6B4A", "#F0A92E", "#F2762E", "#E4572E", "#6FA06B", "#0891B2", "#7C3AED", "#6B7280"]
 
-RANK_COLORS = ["#1B5E4B", "#6FA06B", "#E9AA2B", "#EE7B30", "#D94B3D"]
+RANK_COLORS = ["#1F6B4A", "#6FA06B", "#F0A92E", "#F2762E", "#E4572E"]
 
-HIGHLIGHT_COLOR = "#D94B3D"
+HIGHLIGHT_COLOR = "#E4572E"
 
 DECILE_SHORT = {
     "All Income Groups": "All families",

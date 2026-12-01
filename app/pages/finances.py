@@ -5,6 +5,7 @@ import streamlit as st
 
 from app.ui import charts, shell, tokens
 from app.ui.charts import LAYOUT
+from app.ui.components import section_card
 from app.ui.layout import area_label, area_options, month_label
 from backend import data
 
@@ -43,13 +44,14 @@ def render():
 
     areas = [data.NATIONAL] + data.list_areas("region")
     fies_groups = [d for d in tokens.DECILE_SHORT]
-    with st.container(key="filter_pp"):
+    with section_card("Filters", "Set the income level, area, and comparison view below.", icon="trend"):
         c1, c2, c3, c4 = st.columns([1.4, 1.3, 1.2, 1.5], vertical_alignment="center")
         group = c1.selectbox("Income Level", fies_groups, format_func=tokens.DECILE_LONG.get, key="pp_group",
                              help="Families are ranked by income and split into ten equal groups. "
                                   "\"10–20%\" is the second-lowest group.")
         area = c2.selectbox("Area", areas, format_func=area_label, key="pp_area_sel")
-        view = c3.segmented_control("Comparison View", ["Monthly", "Annual"], default="Monthly", required=True, key="pp_view")
+        view = c3.segmented_control("Comparison View", ["Monthly", "Annual"], default="Monthly",
+                                    required=True, key="pp_view")
         with c4:
             shell.filter_stat("Selected household segment", tokens.DECILE_SHORT[group],
                               "FIES 2023 income level", tone="sm")
@@ -63,9 +65,9 @@ def render():
 
     main, side = st.columns([2.5, 1])
     with main:
-        with st.container(key="card_pp_trend"):
-            shell.panel_header("Purchasing Power Trend", f"Purchasing power of the peso, {area_label(area)}",
-                               right=("Annual average" if view == "Annual" else "Monthly"))
+        with section_card("Purchasing Power Trend",
+                          f"Purchasing power of the peso, {area_label(area)}",
+                          right=("Annual average" if view == "Annual" else "Monthly"), icon="trend"):
             st.plotly_chart(trend_figure(series, "Purchasing power"), config={"displayModeBar": False})
             st.caption(f"From {month_label(series['date'].iloc[0]) if view == 'Monthly' else series['date'].iloc[0].year} to "
                        f"{month_label(series['date'].iloc[-1]) if view == 'Monthly' else series['date'].iloc[-1].year}, "
@@ -75,12 +77,13 @@ def render():
     row = fies[fies["decile"] == group].iloc[0]
     overall = fies[fies["decile"] == "All Income Groups"].iloc[0]
     with side:
-        st.markdown(f"**Household Snapshot**  \nFIES 2023 · {tokens.DECILE_LONG[group]}")
-        shell.mini_card("Household Income", f"₱{row['income']:,.1f}k", "thousand pesos", "per family", tone="green")
-        shell.mini_card("Household Expenditure", f"₱{row['expenditure']:,.1f}k", "thousand pesos", "per family", tone="gold")
-        shell.mini_card("Household Savings", f"₱{row['savings']:,.1f}k", f"{row['savings_rate']:.1f}% of income", "per family", tone="green")
-        groups = fies[fies["decile"] != "All Income Groups"]
-        with st.container(key="insight_pp"):
+        with section_card("Household Snapshot",
+                          f"FIES 2023 · {tokens.DECILE_LONG[group]}", icon="house"):
+            shell.mini_card("Household Income", f"₱{row['income']:,.1f}k", "thousand pesos", "per family", tone="green")
+            shell.mini_card("Household Expenditure", f"₱{row['expenditure']:,.1f}k", "thousand pesos", "per family", tone="gold")
+            shell.mini_card("Household Savings", f"₱{row['savings']:,.1f}k", f"{row['savings_rate']:.1f}% of income",
+                            "per family", tone="green")
+            groups = fies[fies["decile"] != "All Income Groups"]
             lowest = groups.iloc[0]
             highest = groups.iloc[-1]
             if group == "All Income Groups":
@@ -95,10 +98,10 @@ def render():
                         f"{overall['savings_rate']:.1f}% for all families.")
             shell.insight_card("Financial Insight", [("Savings after spending", text)])
 
-    with st.container(key="card_pp_groups"):
-        shell.panel_header("Income, Spending and Savings from Lowest to Highest Earners",
-                           "Average per family, " + area_label(area) + ". Families are ranked by income and split "
-                           "into 10 equal groups.", right="FIES 2023")
+    groups = fies[fies["decile"] != "All Income Groups"]
+    with section_card("Income, Spending and Savings by Income Group",
+                      "Average per family, " + area_label(area) + ". Families are ranked by income and split "
+                      "into 10 equal groups.", right="FIES 2023", icon="chart"):
         st.plotly_chart(group_bars(groups, group), config={"displayModeBar": False})
     st.info(tokens.FIES_NOTE, icon=":material/info:")
 

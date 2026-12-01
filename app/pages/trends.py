@@ -3,44 +3,46 @@
 import plotly.graph_objects as go
 import streamlit as st
 
+from app import theme
 from app.ui import shell, tokens
-from app.ui.charts import LAYOUT
+from app.ui.components import ICONS, themed_figure, section_card, stat_card, md
 from app.ui.layout import area_label, area_options, month_label, month_options
 from backend import data
 
 
-def dual_axis_figure(cpi, inflation, height=420):
+def dual_axis_figure(cpi, inflation, height=620):
     fig = go.Figure()
     fig.add_trace(go.Scatter(
-        x=cpi["date"], y=cpi["value"], name="Consumer Price Index", mode="lines", fill="tozeroy",
-        line=dict(color=tokens.INDICATOR_COLORS["cpi"], width=3), fillcolor="rgba(27,94,75,0.08)",
-        hovertemplate="%{y:.1f}<extra>CPI</extra>",
+        x=cpi["date"], y=cpi["value"], name="Consumer Price Index", mode="lines",
+        line=dict(color=tokens.INDICATOR_COLORS["cpi"], width=3),
+        hovertemplate="%{x|%b %Y}<br>CPI: %{y:.1f}<extra></extra>",
     ))
     if not inflation.empty:
         fig.add_trace(go.Scatter(
             x=inflation["date"], y=inflation["value"], name="Inflation rate", mode="lines", yaxis="y2",
             line=dict(color=tokens.INDICATOR_COLORS["inflation"], width=3),
-            hovertemplate="%{y:.1f}%<extra>Inflation</extra>",
+            hovertemplate="%{x|%b %Y}<br>Inflation: %{y:.1f}%<extra></extra>",
         ))
     low = cpi["value"].min()
+    themed_figure(fig, height=height)
     fig.update_layout(
-        **LAYOUT, height=height,
-        yaxis=dict(title="CPI value", range=[max(0, low * 0.9), cpi["value"].max() * 1.05], showgrid=True, gridcolor="#e8e8de"),
-        yaxis2=dict(title="Inflation rate", overlaying="y", side="right", ticksuffix="%", showgrid=False, rangemode="tozero"),
+        yaxis=dict(title="", range=[max(0, low * 0.9), cpi["value"].max() * 1.05],
+                   showgrid=True, gridcolor="#e8e8de"),
+        yaxis2=dict(title="", overlaying="y", side="right", ticksuffix="%",
+                    showgrid=False, rangemode="tozero"),
     )
+    fig.update_xaxes(showgrid=False)
     return fig
 
 
 def render():
     shell.page_header("Cost-of-Living Trend Analysis",
                       "Track historical price movements and inflation patterns across the Philippines.",
-                      shell.chip("Data updated through " + month_label(data.get_date_range("cpi")[1])))
+                      "")
 
     months = month_options("cpi")
-    with st.container(key="filter_trends"):
-        c0, c1, c2, c3 = st.columns([1.2, 1.6, 1.1, 1.1], vertical_alignment="center")
-        with c0:
-            shell.filter_title("Analysis Filters", "Refine the trend data shown below")
+    with section_card("Analysis Filters", "Refine the trend data shown below.", icon="trend"):
+        c1, c2, c3 = st.columns([1.6, 1.1, 1.1], vertical_alignment="center")
         area = c1.selectbox("Region", area_options(), format_func=area_label, key="trend_area")
         start = c2.selectbox("Start Date", months, index=0, format_func=month_label, key="trend_start")
         end_months = [m for m in months if m >= start]
@@ -51,30 +53,27 @@ def render():
 
     main, side = st.columns([2.6, 1])
     with main:
-        with st.container(key="card_trend_main"):
-            shell.panel_header("CPI and Inflation Trend", "Consumer Price Index with the monthly inflation rate comparison",
-                               right=f"{month_label(start)} to {month_label(end)}")
+        with section_card("CPI and Inflation Trend",
+                          "Consumer Price Index with the monthly inflation rate comparison",
+                          right=f"{month_label(start)} to {month_label(end)}", icon="chart"):
             st.plotly_chart(dual_axis_figure(cpi, inflation), config={"displayModeBar": False})
-            st.caption("Inflation is available from January 2019. All values are published PSA data; none are projected "
-                       "here (see Forecasting for projections).")
+            md('<div class="pp-chart-note">Inflation available from January 2019. Published PSA data; none projected '
+               '(see Forecasting).</div>')
     with side:
-        st.markdown("**Period Summary**  \n" + area_label(area))
-        stats = data.get_period_stats("cpi", start, end, area)
-        shell.mini_card("Highest Value", f"{stats['highest']['value']:.1f}", month_label(stats["highest"]["date"]),
-                        "CPI index", tone="gold")
-        shell.mini_card("Lowest Value", f"{stats['lowest']['value']:.1f}", month_label(stats["lowest"]["date"]),
-                        "CPI index", tone="green")
-        shell.mini_card("Average Value", f"{stats['average']:.1f}", f"{stats['months']} months", "Selected period", tone="green")
-        with st.container(key="insight_trend"):
-            shell.insight_card("Trend Insight", [(
-                "Change over the selected period",
-                f"CPI changed by {stats['percent_change']:+.1f}% from {month_label(stats['start'])} to {month_label(stats['end'])}, "
-                "showing how prices have moved for households.")])
-        if not inflation.empty:
-            istats = data.get_period_stats("inflation", start, end, area)
-            st.caption(f"Inflation in this period: highest {istats['highest']['value']:.1f}% ({month_label(istats['highest']['date'])}), "
-                       f"lowest {istats['lowest']['value']:.1f}% ({month_label(istats['lowest']['date'])}), "
-                       f"average {istats['average']:.1f}%.")
+        with section_card("Period Summary", area_label(area), icon="chart"):
+            stats = data.get_period_stats("cpi", start, end, area)
+            stat_card("Highest", f"{stats['highest']['value']:.1f}", month_label(stats["highest"]["date"]), "▲", "green")
+            stat_card("Lowest", f"{stats['lowest']['value']:.1f}", month_label(stats["lowest"]["date"]), "▼", "red")
+            stat_card("Average", f"{stats['average']:.1f}", f"{stats['months']} months", "÷", "amber")
+
+        with section_card("Trend Insight", None, icon="bulb"):
+            md(f'<div class="pp-insight-headline">CPI changed by {stats["percent_change"]:+.1f}% from '
+               f'{month_label(stats["start"])} to {month_label(stats["end"])}.</div>')
+            if not inflation.empty:
+                istats = data.get_period_stats("inflation", start, end, area)
+                md(f'<div class="pp-insight-sub">Inflation: highest {istats["highest"]["value"]:.1f}% '
+                   f'({month_label(istats["highest"]["date"])}), lowest {istats["lowest"]["value"]:.1f}% '
+                   f'({month_label(istats["lowest"]["date"])}), average {istats["average"]:.1f}%.</div>')
 
 
 render()

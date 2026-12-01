@@ -1,10 +1,13 @@
 """Forecasting screen: projected values, results table and model comparison."""
 
+import html
+
 import pandas as pd
 import streamlit as st
 
 from app import theme
-from app.ui import charts, shell
+from app.ui import charts, shell, tokens
+from app.ui.components import section_card, md
 from backend import data
 
 VARIABLES = list(theme.INDICATOR_NAMES)
@@ -61,18 +64,18 @@ def chart_card(variable, horizon, forecast, final_model, show_other):
     if show_other:
         others = [m for m in data.get_model_metrics(variable)["model"] if m != final_model]
         comparison = {m: data.get_forecast(variable, horizon, model=m) for m in others}
-    shell.panel_header(f"Historical vs. Forecast: {theme.INDICATOR_SHORT_NAMES[variable]}",
-                       f"Historical observations with a {horizon}-month projected outlook", right=f"{final_model} model",
-                       icon="trend")
-    st.plotly_chart(charts.forecast_figure(history, forecast, variable, final_model, comparison),
-                    config={"displayModeBar": False})
-    if variable == "inflation" and (forecast["date"] >= pd.Timestamp("2027-04-01")).any():
-        st.info("**Why inflation drops in April 2027:** prices jumped in March–April 2026. From April 2027, prices are "
-                "compared with that already-high level, so the year-on-year rate falls even though prices are still "
-                "forecast to rise (a *base effect*).", icon=":material/info:")
-    if variable != "cpi":
-        st.caption(f"Only CPI is forecast by the model. The {theme.INDICATOR_NAMES[variable].lower()} forecast is "
-                   "calculated from the CPI forecast using PSA's formula, so the forecasts always agree with each other.")
+    with section_card(f"Historical vs. Forecast: {theme.INDICATOR_SHORT_NAMES[variable]}",
+                      f"Historical observations with a {horizon}-month projected outlook",
+                      right=f"{final_model} model", icon="trend"):
+        st.plotly_chart(charts.forecast_figure(history, forecast, variable, final_model, comparison),
+                        config={"displayModeBar": False})
+        if variable == "inflation" and (forecast["date"] >= pd.Timestamp("2027-04-01")).any():
+            st.info("**Why inflation drops in April 2027:** prices jumped in March–April 2026. From April 2027, prices are "
+                    "compared with that already-high level, so the year-on-year rate falls even though prices are still "
+                    "forecast to rise (a *base effect*).", icon=":material/info:")
+        if variable != "cpi":
+            st.caption(f"Only CPI is forecast by the model. The {theme.INDICATOR_NAMES[variable].lower()} forecast is "
+                       "calculated from the CPI forecast using PSA's formula, so the forecasts always agree with each other.")
 
 
 def results_card(variable, horizon, forecast, latest, final_model):
@@ -87,11 +90,12 @@ def results_card(variable, horizon, forecast, latest, final_model):
             f'<td class="num">{theme.format_value(variable, r.lower)} to {theme.format_value(variable, r.upper)}</td>'
             f'<td class="num {"dn" if worse else "up"}">{"▲" if diff >= 0 else "▼"} {_change_text(variable, diff, previous)}</td></tr>')
         previous = r.forecast
-    shell.panel_header("Forecast Results", "Point estimates and 95% prediction range", right=f"{len(forecast)} periods", icon="file")
-    st.markdown('<table class="pp-tbl"><tr><th>Period</th><th class="num">Forecast</th><th class="num">Range</th>'
-                f'<th class="num">Change</th></tr>{"".join(rows)}</table>', unsafe_allow_html=True)
-    st.download_button("Download forecast (CSV)", forecast.assign(variable=variable, model=final_model).to_csv(index=False),
-                       file_name=f"presyoph_{variable}_forecast_{horizon}m.csv", mime="text/csv", key="fc_download")
+    with section_card("Forecast Results", "Point estimates and 95% prediction range",
+                      right=f"{len(forecast)} periods", icon="file"):
+        st.markdown('<table class="pp-tbl"><tr><th>Period</th><th class="num">Forecast</th><th class="num">Range</th>'
+                    f'<th class="num">Change</th></tr>{"".join(rows)}</table>', unsafe_allow_html=True)
+        st.download_button("Download forecast (CSV)", forecast.assign(variable=variable, model=final_model).to_csv(index=False),
+                           file_name=f"presyoph_{variable}_forecast_{horizon}m.csv", mime="text/csv", key="fc_download")
 
 
 def main():
@@ -100,10 +104,9 @@ def main():
     final_model = info["final_model"]
     shell.page_header("Cost-of-Living Forecasting and Model Comparison",
                       "Explore projected movements and compare forecasting model performance.",
-                      shell.chip(f"{pd.Timestamp(info['generated_at']):%B} {pd.Timestamp(info['generated_at']).day}, "
-                                 f"{pd.Timestamp(info['generated_at']).year}", icon="calendar", boxed=True, sub="Forecast generated"))
+                      "")
 
-    with st.container(key="filter_fc"):
+    with section_card("Filters", "Set the forecast indicator, horizon, and model comparison options below.", icon="trend"):
         c1, c2, c3, c4 = st.columns([2.2, 2.2, 1.3, 1.6], vertical_alignment="center")
         variable = c1.segmented_control("Forecast indicator", VARIABLES, default="cpi",
                                         format_func=theme.INDICATOR_SHORT_NAMES.get, required=True)
@@ -114,16 +117,19 @@ def main():
         diff = forecast["forecast"].iloc[-1] - latest[variable]["value"]
         worse = diff < 0 if variable == "purchasing_power" else diff > 0
         with c4:
-            shell.filter_stat(f"Projected {horizon}-Month Change", f"{'▲' if diff >= 0 else '▼'} {_change_text(variable, diff, latest[variable]['value'])}",
-                              f"{theme.INDICATOR_SHORT_NAMES[variable]} forecast, {final_model}", tone="dn" if worse else "up")
+            shell.filter_stat(f"Projected {horizon}-Month Change",
+                              f"{'▲' if diff >= 0 else '▼'} {_change_text(variable, diff, latest[variable]['value'])}",
+                              f"{theme.INDICATOR_SHORT_NAMES[variable]} forecast, {final_model}",
+                              tone="dn" if worse else "up")
 
     left, right = st.columns([2.1, 1])
     with left:
-        with st.container(key="card_fc_chart"):
-            chart_card(variable, horizon, forecast, final_model, show_other)
+        chart_card(variable, horizon, forecast, final_model, show_other)
     with right:
-        with st.container(key="card_fc_results"):
-            results_card(variable, horizon, forecast, latest, final_model)
+        results_card(variable, horizon, forecast, latest, final_model)
+
+    md(f'<div class="pp-foot-note" style="margin-top:1.5rem">{html.escape(tokens.PSA_ATTRIBUTION)}</div>'
+       f'<div class="pp-disclaimer"><b>Forecast disclaimer:</b> {html.escape(tokens.FORECAST_DISCLAIMER)}</div>')
 
 
 main()

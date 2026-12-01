@@ -4,6 +4,7 @@ import pandas as pd
 import plotly.graph_objects as go
 
 from app import theme
+from app.ui.components import themed_figure
 
 LAYOUT = dict(
     template="plotly_white",
@@ -52,7 +53,8 @@ def forecast_figure(history, forecast, variable, model, comparison=None):
             opacity=0.8, hovertemplate=f"%{{y:{hover}}}<extra>{name}</extra>",
         ))
     fig.add_vline(x=history["date"].iloc[-1], line=dict(color=theme.MUTED_COLOR, dash="dot", width=1))
-    fig.update_layout(**LAYOUT, height=420, yaxis_title=theme.INDICATOR_UNITS[variable])
+    themed_figure(fig, height=420)
+    fig.update_yaxes(title=theme.INDICATOR_UNITS[variable])
     return fig
 
 
@@ -72,8 +74,8 @@ def model_comparison_figure(metrics, variable, metric="rmse"):
         x=table[metric], y=labels, orientation="h", marker_color=colors, text=text,
         textposition="outside", cliponaxis=False, hoverinfo="skip",
     ))
-    fig.update_layout(**{**LAYOUT, "hovermode": False}, height=260, showlegend=False,
-                      xaxis_title=f"{metric.upper()} (lower is better)")
+    themed_figure(fig, height=260)
+    fig.update_layout(hovermode=False, showlegend=False, xaxis_title=f"{metric.upper()} (lower is better)")
     return fig
 
 
@@ -94,7 +96,8 @@ def test_period_figure(actual, predictions, variable, models):
         ))
     start = predictions["date"].min()
     fig.add_vline(x=start - pd.Timedelta(days=15), line=dict(color=theme.MUTED_COLOR, dash="dot", width=1))
-    fig.update_layout(**LAYOUT, height=380, yaxis_title=theme.INDICATOR_UNITS[variable])
+    themed_figure(fig, height=380)
+    fig.update_yaxes(title=theme.INDICATOR_UNITS[variable])
     return fig
 
 
@@ -111,6 +114,7 @@ def error_by_step_figure(errors, variable, selected_model, models, highlight_ste
         ))
     for step in highlight_steps:
         fig.add_vline(x=step, line=dict(color=theme.MUTED_COLOR, dash="dot", width=1))
-    fig.update_layout(**LAYOUT, height=340, xaxis=dict(title="Months ahead", dtick=1),
-                      yaxis_title=f"Average error ({theme.INDICATOR_UNITS[variable].split(',')[0]})")
+    themed_figure(fig, height=340)
+    fig.update_xaxes(title="Months ahead", dtick=1)
+    fig.update_yaxes(title=f"Average error ({theme.INDICATOR_UNITS[variable].split(',')[0]})")
     return fig

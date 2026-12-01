@@ -1,20 +1,54 @@
 """Colours and number formats shared by the dashboard pages."""
 
 INDICATOR_COLORS = {
-    "cpi": "#1B5E4B",
-    "inflation": "#E9AA2B",
-    "purchasing_power": "#EE7B30",
+    "cpi": "#1F6B4A",
+    "inflation": "#F0A92E",
+    "purchasing_power": "#F2762E",
 }
 
 MODEL_COLORS = {
-    "ARIMA": "#1B5E4B",
-    "Linear Regression": "#E9AA2B",
-    "Moving Average": "#EE7B30",
+    "ARIMA": "#1F6B4A",
+    "Linear Regression": "#F0A92E",
+    "Moving Average": "#F2762E",
     "ETS": "#9CA3AF",
 }
 
 ACTUAL_COLOR = "#0F3D36"
-MUTED_COLOR = "#9CA3AF"
+MUTED_COLOR = "#6B7A72"
+
+# Distinct, colorblind-friendly colour per commodity group. Transport (teal) and
+# Health (amber) are clearly different. Order matches list_categories() sorting.
+CATEGORY_COLORS = {
+    "Food and non-alcoholic beverages": "#1F6B4A",
+    "Alcoholic beverages and tobacco": "#B91C1C",
+    "Clothing and footwear": "#CA8A04",
+    "Housing, water, electricity, gas and other fuels": "#0EA5E9",
+    "Furnishings, household equipment and maintenance": "#8B5CF6",
+    "Health": "#F59E0B",
+    "Transport": "#14B8A6",
+    "Information and communication": "#DB2777",
+    "Recreation, sport and culture": "#6366F1",
+    "Education services": "#4338CA",
+    "Restaurants and accommodation services": "#F43F5E",
+    "Financial services": "#0891B2",
+    "Personal care and miscellaneous goods and services": "#A855F7",
+}
+
+CATEGORY_SHORT = {
+    "Food and non-alcoholic beverages": "Food",
+    "Alcoholic beverages and tobacco": "Alcohol and tobacco",
+    "Clothing and footwear": "Clothing",
+    "Housing, water, electricity, gas and other fuels": "Housing and utilities",
+    "Furnishings, household equipment and maintenance": "Furnishings",
+    "Health": "Health",
+    "Transport": "Transport",
+    "Information and communication": "Communication",
+    "Recreation, sport and culture": "Recreation",
+    "Education services": "Education",
+    "Restaurants and accommodation services": "Restaurants and hotels",
+    "Financial services": "Financial",
+    "Personal care and miscellaneous goods and services": "Personal care",
+}
 
 INDICATOR_NAMES = {
     "cpi": "Consumer Price Index",

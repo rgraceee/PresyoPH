@@ -3,6 +3,7 @@
 import streamlit as st
 
 from app.ui import queries, shell, tokens
+from app.ui.components import section_card
 from app.ui.layout import area_label, area_options, month_label, month_options
 from backend import data
 
@@ -41,14 +42,15 @@ def fies_table():
 def render():
     shell.page_header("Data Explorer", "Browse the data behind the charts and download it as CSV.",
                       shell.pill("Public PSA statistics, no personal data", dot=True))
-    with st.container(key="filter_explorer"):
+
+    with section_card("Dataset & filters", "Pick a dataset and set its filters below.", icon="table_chart"):
         key = st.selectbox("Dataset", list(DATASETS), format_func=DATASETS.get)
         table = fies_table() if key == "fies" else price_table(key)
 
-    st.write(f"**{len(table):,} rows**")
-    st.dataframe(table, hide_index=True, height=420)
-    st.download_button("Download CSV", table.to_csv(index=False).encode("utf-8"),
-                       file_name=f"presyoph_{key}.csv", mime="text/csv", icon=":material/download:")
+    with section_card("Data preview", f"{len(table):,} rows"):
+        st.dataframe(table, hide_index=True, height=420)
+        st.download_button("Download CSV", table.to_csv(index=False).encode("utf-8"),
+                           file_name=f"presyoph_{key}.csv", mime="text/csv", icon=":material/download:")
 
 
 render()

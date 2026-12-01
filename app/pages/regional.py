@@ -4,6 +4,7 @@ import streamlit as st
 
 from app import theme
 from app.ui import charts, queries, shell
+from app.ui.components import section_card
 from app.ui.layout import month_label, month_options
 from backend import data
 
@@ -57,12 +58,13 @@ def render():
     last = data.get_date_range("cpi")[1]
     shell.page_header("Regional Cost-of-Living Comparison",
                       "Compare price levels, inflation, and household purchasing power across Philippine regions.",
-                      shell.chip(month_label(last), icon="calendar", boxed=True, sub="Latest available period"))
+                      "")
 
     groups = queries.list_region_groups()
     if st.session_state.get("reg_group") not in groups:
         st.session_state["reg_group"] = groups[0]
-    with st.container(key="filter_reg"):
+
+    with section_card("Filters", "Choose indicator, region group, region, month, and category.", icon="trend"):
         c1, c2, c3, c4, c5 = st.columns([1.5, 1.1, 1.5, 1.0, 1.7], vertical_alignment="center")
         indicator = c1.selectbox("Indicator", INDICATOR_CHOICES, format_func=NAMES.get, key="reg_indicator")
         group = c2.selectbox("Region Group", groups, key="reg_group")
@@ -80,27 +82,27 @@ def render():
         else:
             st.caption("Purchasing power is published for all items only, so there is no category filter.")
 
-    ranking = data.get_regional_comparison(indicator, month, item, region_options)
-    suffix = "%" if indicator == "inflation" else ""
-    value = ranking.loc[ranking["region"] == selected, "value"]
-    fmt = ".2f" if indicator == "purchasing_power" else ".1f"
-    with c5:
-        shell.filter_stat(f"Selected Region: {short(selected)[0]}", f"{value.iloc[0]:{fmt}}{suffix}",
-                          f"Philippines: {ranking.attrs['national']:{fmt}}{suffix}")
+        ranking = data.get_regional_comparison(indicator, month, item, region_options)
+        suffix = "%" if indicator == "inflation" else ""
+        value = ranking.loc[ranking["region"] == selected, "value"]
+        fmt = ".2f" if indicator == "purchasing_power" else ".1f"
+        with c5:
+            shell.filter_stat(f"Selected Region: {short(selected)[0]}", f"{value.iloc[0]:{fmt}}{suffix}",
+                              f"Philippines: {ranking.attrs['national']:{fmt}}{suffix}")
 
     if ranking["value"].round(2).duplicated(keep=False).any():
         st.caption("Regions with the same published value are tied; their order here is not meaningful.")
 
     left, right = st.columns([1.15, 1])
     with left:
-        with st.container(key="card_reg_rank"):
-            shell.panel_header(f"Regional Ranking: {NAMES[indicator]}", f"Regional comparison for {group.lower()}, {month_label(month)}",
-                               right="Highest to lowest", icon="trend")
+        with section_card(f"Regional Ranking: {NAMES[indicator]}",
+                          f"Regional comparison for {group.lower()}, {month_label(month)}",
+                          right="Highest to lowest", icon="trend"):
             ranking_card(ranking, indicator, selected, suffix)
     with right:
-        with st.container(key="card_reg_table"):
-            shell.panel_header("Regional Comparison Table", "Detailed values and variance from the national figure",
-                               right=f"{len(ranking)} regions", icon="file")
+        with section_card("Regional Comparison Table",
+                          "Detailed values and variance from the national figure",
+                          right=f"{len(ranking)} regions", icon="file"):
             table_card(ranking, indicator, selected, suffix)
     with st.expander("Notes on regions and indicators"):
         st.markdown(

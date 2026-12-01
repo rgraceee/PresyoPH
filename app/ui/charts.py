@@ -7,16 +7,16 @@ import plotly.graph_objects as go
 
 from app import theme
 from app.ui import tokens
+from app.ui.components import themed_figure
 
 LAYOUT = dict(
     template="plotly_white",
     margin=dict(l=10, r=10, t=40, b=10),
     legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, font=dict(size=11)),
     hovermode="x unified",
-    xaxis=dict(showgrid=False, linecolor="#d9ddd3", tickfont=dict(size=11)),
     paper_bgcolor="rgba(0,0,0,0)",
     plot_bgcolor="rgba(0,0,0,0)",
-    font=dict(family="Nunito Sans, sans-serif", color="#0F3D36", size=12),
+    font=dict(family="Plus Jakarta Sans, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", color="#14261D", size=12),
 )
 
 
@@ -37,25 +37,25 @@ def forecast_figure(history, forecast, variable, model, comparison=None, height=
                              fill="tonexty", fillcolor=_rgba(color, 0.18), name="95% prediction interval",
                              hoverinfo="skip"))
     fig.add_trace(go.Scatter(x=history["date"], y=history["value"], mode="lines", name="Actual (PSA)",
-                             line=dict(color=tokens.ACTUAL_COLOR, width=2),
+                             line=dict(color=tokens.ACTUAL_COLOR, width=3),
                              hovertemplate=f"%{{y:{hover}}}<extra>Actual</extra>"))
     last = history.iloc[[-1]].rename(columns={"value": "forecast"})
     joined = pd.concat([last[["date", "forecast"]], forecast[["date", "forecast"]]])
     fig.add_trace(go.Scatter(x=joined["date"], y=joined["forecast"], mode="lines+markers", name=f"Forecast ({model})",
-                             line=dict(color=color, width=2.5, dash="dash"), marker=dict(size=5),
+                             line=dict(color=color, width=3, dash="dash"), marker=dict(size=6),
                              hovertemplate=f"%{{y:{hover}}}<extra>Forecast</extra>"))
     for name, other in (comparison or {}).items():
         fig.add_trace(go.Scatter(x=other["date"], y=other["forecast"], mode="lines", name=name,
                                  line=dict(color=tokens.MODEL_COLORS.get(name, theme.MUTED_COLOR), width=1.2),
                                  opacity=0.8, hovertemplate=f"%{{y:{hover}}}<extra>{name}</extra>"))
     split = history["date"].iloc[-1]
-    fig.add_vrect(x0=split, x1=forecast["date"].iloc[-1], fillcolor="rgba(247,185,39,0.10)", line_width=0, layer="below")
+    fig.add_vrect(x0=split, x1=forecast["date"].iloc[-1], fillcolor="rgba(31,107,74,0.10)", line_width=0, layer="below")
     fig.add_vline(x=split, line=dict(color=theme.MUTED_COLOR, dash="dot", width=1))
     for text, anchor, x in (("HISTORICAL", "right", split), ("FORECAST", "left", split)):
         fig.add_annotation(x=x, y=1.0, yref="paper", text=text, showarrow=False, xanchor=anchor, yanchor="top",
                            font=dict(size=10, color="#7a8a84"), xshift=-6 if anchor == "right" else 6)
-    fig.update_layout(**LAYOUT, height=height, yaxis_title=theme.INDICATOR_UNITS[variable])
-    fig.update_yaxes(gridcolor="#e8e8de", zeroline=False)
+    themed_figure(fig, height=height)
+    fig.update_yaxes(title=theme.INDICATOR_UNITS[variable], gridcolor="#e8e8de", zeroline=False)
     return fig
 
 
@@ -67,18 +67,19 @@ def time_series_figure(frame, colors=None, y_title=None, hover=".2f", height=360
             x=frame.index, y=frame[column],
             mode="lines+markers" if len(frame) <= 30 else "lines",
             name=str(column),
-            line=dict(color=color, width=2.5),
+            line=dict(color=color, width=3),
             marker=dict(size=6),
             hovertemplate=f"%{{y:{hover}}}{y_suffix}<extra>{column}</extra>",
         ))
-    fig.update_layout(**LAYOUT, height=height, showlegend=len(frame.columns) > 1)
-    fig.update_yaxes(title=y_title, ticksuffix=y_suffix, gridcolor="#e8e8de", zeroline=False)
-    fig.update_xaxes(title=None)
+    themed_figure(fig, height=height)
+    fig.update_layout(showlegend=len(frame.columns) > 1)
+    fig.update_yaxes(title=y_title, ticksuffix=y_suffix, gridcolor="#eef4ef", zeroline=False)
+    fig.update_xaxes(title=None, showgrid=False)
     return fig
 
 
 def ranked_bar_figure(labels, values, reference=None, reference_label="Philippines",
-                      color="#2563EB", highlight=None, hover=".1f", suffix="", height=None):
+                      color="#1F6B4A", highlight=None, hover=".1f", suffix="", height=None):
     colors = [tokens.HIGHLIGHT_COLOR if label == highlight else color for label in labels]
     fig = go.Figure(go.Bar(
         x=list(values), y=list(labels), orientation="h", marker_color=colors,
@@ -88,13 +89,10 @@ def ranked_bar_figure(labels, values, reference=None, reference_label="Philippin
         fig.add_vline(x=reference, line_dash="dot", line_color=tokens.ACTUAL_COLOR,
                       annotation_text=f"{reference_label}: {reference:{hover}}{suffix}",
                       annotation_position="top")
-    fig.update_layout(
-        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=LAYOUT["font"],
-        template="plotly_white", margin=dict(l=10, r=10, t=40, b=10), showlegend=False,
-        height=height or max(300, 30 * len(labels) + 80),
-    )
+    themed_figure(fig, height=height or max(300, 30 * len(labels) + 80))
+    fig.update_layout(showlegend=False)
     fig.update_yaxes(autorange="reversed", title=None)
-    fig.update_xaxes(ticksuffix=suffix, title=None)
+    fig.update_xaxes(ticksuffix=suffix, title=None, showgrid=False)
     return fig
 
 
@@ -105,7 +103,8 @@ def grouped_bar_figure(categories, series, colors, y_title=None, hover=".1f", he
             x=list(categories), y=list(values), name=name, marker_color=colors.get(name),
             hovertemplate=f"%{{y:{hover}}}<extra>{name}</extra>",
         ))
-    fig.update_layout(**{**LAYOUT, "hovermode": "x unified"}, barmode="group", height=height)
+    themed_figure(fig, height=height)
+    fig.update_layout(barmode="group")
     fig.update_yaxes(title=y_title)
     return fig
 
@@ -115,8 +114,7 @@ def column_figure(categories, values, color, y_title=None, suffix="", hover=".1f
         x=list(categories), y=list(values), marker_color=color,
         hovertemplate=f"%{{x}}<br>%{{y:{hover}}}{suffix}<extra></extra>",
     ))
-    fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=LAYOUT["font"],
-                      template="plotly_white", margin=dict(l=10, r=10, t=30, b=10), showlegend=False, height=height)
+    themed_figure(fig, height=height)
     fig.update_yaxes(title=y_title, ticksuffix=suffix)
     return fig
 
@@ -124,13 +122,15 @@ def column_figure(categories, values, color, y_title=None, suffix="", hover=".1f
 BAND_COLORS = ["#145845", "#6f9f68", "#f0b82f", "#f2742d"]
 
 
-def banded_column_figure(categories, values, suffix="%", hover=".1f", height=300, higher_is_better=True):
+def banded_column_figure(categories, values, suffix="%", hover=".1f", height=300,
+                         higher_is_better=True, colors=None):
     values = [float(v) for v in values]
     n = len(values)
     best_first = sorted(range(n), key=lambda i: values[i], reverse=higher_is_better)
-    colors = [""] * n
-    for rank, i in enumerate(best_first):
-        colors[i] = BAND_COLORS[min(len(BAND_COLORS) - 1, rank * len(BAND_COLORS) // n)]
+    if colors is None:
+        colors = [""] * n
+        for rank, i in enumerate(best_first):
+            colors[i] = BAND_COLORS[min(len(BAND_COLORS) - 1, rank * len(BAND_COLORS) // n)]
     top = max(10, math.ceil((max(values) + 4) / 10) * 10)
 
     fig = go.Figure(go.Bar(
@@ -144,11 +144,8 @@ def banded_column_figure(categories, values, suffix="%", hover=".1f", height=300
         fig.update_traces(marker_cornerradius=6)
     except ValueError:
         pass
-    fig.update_layout(
-        template="plotly_white", height=height, bargap=0.3, showlegend=False,
-        margin=dict(l=36, r=6, t=22, b=30), font=LAYOUT["font"],
-        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-    )
+    themed_figure(fig, height=height)
+    fig.update_layout(bargap=0.3, margin=dict(l=36, r=6, t=22, b=30))
     fig.update_xaxes(showgrid=False, linecolor="#c9cfc4", ticks="", fixedrange=True, tickfont=dict(size=11))
     fig.update_yaxes(range=[0, top], dtick=10, ticksuffix=suffix, gridcolor="#e6e8de", zeroline=False,
                      showline=False, ticks="", fixedrange=True, tickfont=dict(size=10.5, color="#5e6f68"))
