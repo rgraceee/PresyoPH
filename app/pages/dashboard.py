@@ -1,39 +1,96 @@
-"""Screen 1: Dashboard."""
+"""Screen 1: Dashboard.
+
+Layout order (top to bottom):
+    1. Greeting banner with the "Data as of" badge.
+    2. "At a glance" KPI cards (Cost of Living Index, Inflation Rate,
+       Peso Purchasing Power, Average Household Spending).
+    3. Filter panel: Region, As of month, Period (3M / 6M / 12M / 3Y / 5Y / All).
+    4. Price Trend chart with working category chips.
+
+The cards and the chart depend on the Region / As of month filters, but
+Streamlit runs top to bottom. To keep the new order without one-step-behind
+values, we reserve empty container slots for the cards and the chart, run the
+filter panel, then fill both slots once the filter values exist. Everything is
+filled within the same run, so there is no flicker and no stale data.
+
+All charts, cards, and captions are built from rows stored in the database
+through backend/data.py. No generated, interpolated, or resampled values.
+"""
 
 import pandas as pd
 import streamlit as st
 
 from app import theme
 from app.ui import charts, queries, shell, tokens
-from app.ui.components import ICONS, md, section_card, sparkline
+from app.ui.components import ICONS, md, section_card, sparkline, esc, period_dropdown
+from app.ui.interpret import (
+    price_trend_caption,
+    forecast_caption,
+    forecast_origin_note,
+    forecast_staleness_note,
+    regional_caption,
+    savings_caption,
+)
 from app.ui.layout import month_label, month_options, area_options, area_label
 from backend import data
 
-TREND_GROUPS = ["Food and non-alcoholic beverages", "Housing, water, electricity, gas and other fuels",
-                "Transport", "Health"]
+# ── Category chips ──────────────────────────────────────────────────────────
+# One clear mapping: short chip name (what the user clicks) -> full PSA
+# category label stored in the data. This is the single place where naming
+# mismatches (spelling, capitalization, "and" vs "&", extra spaces) are fixed.
+CHIP_TO_FULL = {
+    "Food": "Food and non-alcoholic beverages",
+    "Alcohol and tobacco": "Alcoholic beverages and tobacco",
+    "Clothing": "Clothing and footwear",
+    "Housing and utilities": "Housing, water, electricity, gas and other fuels",
+    "Furnishings": "Furnishings, household equipment and maintenance",
+    "Health": "Health",
+    "Transport": "Transport",
+    "Communication": "Information and communication",
+    "Recreation": "Recreation, sport and culture",
+    "Education": "Education services",
+    "Restaurants and hotels": "Restaurants and accommodation services",
+    "Financial": "Financial services",
+    "Personal care": "Personal care and miscellaneous goods and services",
+}
+
+# Chips are rendered in PSA code order (01-13). That keeps the per-chip CSS
+# colours (nth-child 1-13) aligned with theme.CATEGORY_COLORS, so a chip's
+# colour matches its line.
+CHIPS = list(CHIP_TO_FULL)
+DEFAULT_CHIPS = ["Food", "Housing and utilities", "Transport"]
+
+# Friendly label for the period used in the chart subtitle.
+PERIOD_LABELS = {
+    "3M": "last 3 months",
+    "6M": "last 6 months",
+    "12M": "last 12 months",
+    "3Y": "last 3 years",
+    "5Y": "last 5 years",
+    "All": "all available months",
+}
+
+# Monthly tick spacing per period for the x-axis (no weekly labels).
+PERIOD_DTICK = {
+    "3M": "M1",
+    "6M": "M1",
+    "12M": "M1",
+    "3Y": "M6",
+    "5Y": "M6",
+    "All": "M12",
+}
 
 PERIODS = {"3M": 3, "6M": 6, "12M": 12, "3Y": 36, "5Y": 60, "All": None}
 
-CATEGORY_ICONS = {
-    "Food": ":material/restaurant:",
-    "Alcohol and tobacco": ":material/wine_bar:",
-    "Clothing": ":material/checkroom:",
-    "Housing and utilities": ":material/home:",
-    "Furnishings": ":material/chair:",
-    "Health": ":material/medical_services:",
-    "Transport": ":material/directions_bus:",
-    "Communication": ":material/phone:",
-    "Recreation": ":material/theater_comedy:",
-    "Education": ":material/school:",
-    "Restaurants and hotels": ":material/hotel:",
-    "Financial": ":material/account_balance:",
-    "Personal care": ":material/spa:",
-}
+
+def _clear_chips():
+    """Callback: empty the chip selection. Runs before the page redraws."""
+    st.session_state["dash_chips"] = []
 
 
-def _clear_home_groups():
-    st.session_state["home_groups"] = []
-    st.session_state["home_selected"] = []
+def _select_all_chips():
+    """Callback: select every chip. Runs before the page redraws."""
+    st.session_state["dash_chips"] = CHIPS.copy()
 
 
 def _init_filter_state(latest_month):
@@ -49,7 +106,6 @@ def _init_filter_state(latest_month):
 def _filter_bar(months, latest_month):
     _init_filter_state(latest_month)
 
-    # Stale-state safety: reset invalid stored values to defaults.
     if st.session_state["dash_period"] not in PERIODS:
         st.session_state["dash_period"] = "12M"
     if st.session_state["dash_asof"] not in months:
@@ -59,31 +115,33 @@ def _filter_bar(months, latest_month):
         md('<div class="pp-filter-row">')
 
         c_region, c_asof, c_period = st.columns(
-            [2.7, 2.0, 3.0], vertical_alignment="bottom")
+            [2.7, 2.0, 3.0], vertical_alignment="top")
 
         with c_region:
             md('<div class="pp-filter-label">Region</div>')
             area_opts = area_options()
             default_idx = area_opts.index(st.session_state["dash_area"]) if st.session_state["dash_area"] in area_opts else 0
-            area = st.selectbox("Region", area_opts,
-                                format_func=area_label,
-                                index=default_idx, key="dash_area", label_visibility="collapsed")
+            st.selectbox("Region", area_opts,
+                         format_func=area_label,
+                         index=default_idx, key="dash_area", label_visibility="collapsed")
         with c_asof:
             md('<div class="pp-filter-label">As of month</div>')
-            asof = st.selectbox("As of month", months,
-                                index=months.index(st.session_state["dash_asof"])
-                                if st.session_state["dash_asof"] in months else len(months) - 1,
-                                format_func=lambda m: f"{m:%b %Y}",
-                                key="dash_asof", label_visibility="collapsed")
+            st.selectbox("As of month", months,
+                         index=months.index(st.session_state["dash_asof"])
+                         if st.session_state["dash_asof"] in months else len(months) - 1,
+                         format_func=lambda m: f"{m:%b %Y}",
+                         key="dash_asof", label_visibility="collapsed")
         with c_period:
             md('<div class="pp-filter-label">Period</div>')
-            period = st.segmented_control("Period", list(PERIODS),
-                                          default=st.session_state["dash_period"],
-                                          key="dash_period", label_visibility="collapsed")
+            period = period_dropdown("dash_period", default="12M")
 
         md('</div>')
 
-    return st.session_state["dash_period"], st.session_state["dash_asof"]
+    return (
+        period,
+        st.session_state["dash_asof"],
+        st.session_state["dash_area"],
+    )
 
 
 def _empty_state():
@@ -135,57 +193,109 @@ def summary_cards(latest, fies_all, area, asof):
                        foot="FIES 2023 snapshot  ·  Not affected by filters")
 
 
-def price_trend_card(labels, period, asof, area):
+def price_trend_card(period, asof, area):
+    """Price trend chart with fully working category chips.
+
+    ``st.session_state["dash_chips"]`` is the single source of truth for the
+    selection. It is initialized once before the pill widget is created and is
+    never reassigned after the widget is drawn (that would raise
+    StreamlitWidgetAlreadyInstantiatedError). The pill widget only displays and
+    reports clicks; its return value is read directly as the current selection.
+    Callbacks for "Clear all" / "Select all" modify ``dash_chips`` before the
+    page redraws, so chips, counter, and chart always agree on the same rerun.
+    """
+    chip_set = set(CHIPS)
+
+    # Initialize chip selection once, before any widget is created. Never
+    # overwrites the user's choices on later reruns.
+    if "dash_chips" not in st.session_state:
+        st.session_state["dash_chips"] = [c for c in DEFAULT_CHIPS if c in chip_set]
+
     with section_card("Price Trend (Selected Categories)",
-                      f"Consumer Price Index by household necessity — last {period}", icon="chart"):
-        # Guard: fix stale selection BEFORE the chip widget is created.
-        if "home_selected" not in st.session_state:
-            st.session_state["home_selected"] = [g for g in TREND_GROUPS if g in labels]
-        selected = st.session_state["home_selected"]
-        valid_selected = [g for g in selected if g in labels]
-        if valid_selected != selected:
-            st.session_state["home_selected"] = valid_selected
-        selected = valid_selected
+                      f"Consumer Price Index by household necessity — {PERIOD_LABELS[period]}",
+                      icon="chart"):
+        # Plain chip names as option values so they match session_state and
+        # Streamlit can check/uncheck them correctly. Coloured dots come from
+        # the per-chip CSS (nth-child 1-13), matching the line colours.
+        # NOTE: we never write to st.session_state["dash_chips"] after this
+        # line in this run — that would crash.
+        chosen_opts = st.pills("Categories", CHIPS,
+                               selection_mode="multi",
+                               key="dash_chips", label_visibility="collapsed")
+        chosen = chosen_opts if chosen_opts else []
 
-        full_to_display = {g: f"{CATEGORY_ICONS[theme.CATEGORY_SHORT[g]]} {theme.CATEGORY_SHORT[g]}" for g in labels}
-        display_to_full = {v: k for k, v in full_to_display.items()}
-        default_opts = [full_to_display[g] for g in selected]
-
-        # Set the widget key before the widget is created (never after).
-        st.session_state["home_groups"] = default_opts
-
-        chosen_opts = st.pills("Categories", list(full_to_display.values()),
-                               key="home_groups", selection_mode="multi", label_visibility="collapsed")
-        chosen = [display_to_full[o] for o in chosen_opts if o in display_to_full] if chosen_opts else []
-        st.session_state["home_selected"] = chosen
-        chosen = st.session_state["home_selected"]
-
-        c_count, c_clear = st.columns([6, 1], vertical_alignment="center")
-        c_count.caption(f"{len(chosen)} of {len(labels)} categories selected")
-        with c_clear:
-            md('<div class="pp-filter-reset">')
-            if st.button("Clear all", key="clear_home_groups", on_click=_clear_home_groups):
-                pass
+        c_count, c_buttons = st.columns([4, 2], vertical_alignment="center")
+        c_count.caption(f"{len(chosen)} of {len(CHIPS)} categories selected")
+        with c_buttons:
+            md('<div class="pp-chip-actions" style="display:flex;gap:8px;justify-content:flex-end">')
+            b_clear, b_all = st.columns(2)
+            with b_clear:
+                if st.button("Clear all", key="clear_home_groups", on_click=_clear_chips,
+                             use_container_width=True):
+                    pass
+            with b_all:
+                if st.button("Select all", key="select_all_home_groups", on_click=_select_all_chips,
+                             use_container_width=True):
+                    pass
             md('</div>')
 
         if not chosen:
-            st.info("Choose at least one category to see its price trend.")
+            st.info("Select at least one category to see the price trend.")
+            md('<div class="pp-interp"><b>What this shows:</b> '
+               'Select at least one category to see the price trend.</div>')
             return
+
         items = data.list_categories().set_index("label")["item"]
         p_end = asof
         p_start = None if PERIODS[period] is None else asof - pd.DateOffset(months=PERIODS[period] - 1)
-        frame = pd.DataFrame({g: data.get_series("cpi", p_start, p_end, area, item=items[g])
-                              .set_index("date")["value"] for g in chosen})
-        if frame.empty or frame.dropna(how="all").empty:
-            _empty_state()
+
+        # Load one series per selected chip. A category with no data for the
+        # chosen region/period is skipped with a note instead of crashing.
+        series = {}
+        skipped = []
+        for chip in chosen:
+            full = CHIP_TO_FULL[chip]
+            if full not in items.index:
+                skipped.append(chip)
+                continue
+            try:
+                s = data.get_series("cpi", p_start, p_end, area, item=items[full])
+            except ValueError:
+                skipped.append(chip)
+                continue
+            if s.empty:
+                skipped.append(chip)
+                continue
+            series[chip] = s.set_index("date")["value"]
+
+        if not series:
+            name = ", ".join(skipped) if skipped else "the selected filters"
+            st.info(f"No CPI data for {name} in the selected region and period.")
+            md(f'<div class="pp-interp"><b>What this shows:</b> '
+               f'No CPI data for {name} in the selected region and period.</div>')
             return
+        if skipped:
+            md(f'<div class="pp-chart-note"><b>Note:</b> no data for {", ".join(skipped)} '
+               f'in the selected region/period — skipped.</div>')
+
+        frame = pd.DataFrame(series)
         if len(frame) < 2:
             st.info("Not enough data points to show a trend line.")
+            md('<div class="pp-interp"><b>What this shows:</b> '
+               'Not enough data points to show a trend line.</div>')
             return
-        colors = {g: theme.CATEGORY_COLORS.get(g, theme.ACTUAL_COLOR) for g in chosen}
-        st.plotly_chart(charts.time_series_figure(frame, colors=colors, y_title="CPI (2018 = 100)",
-                                                  hover=".1f", height=300),
-                        config={"displayModeBar": False})
+        colors = {chip: theme.CATEGORY_COLORS[CHIP_TO_FULL[chip]] for chip in frame.columns}
+        fig = charts.time_series_figure(frame, colors=colors, y_title="CPI (2018 = 100)",
+                                        hover=".1f", height=300)
+        fig.update_layout(showlegend=True)
+        # Force month labels on the x-axis — no weekly ticks, one point per
+        # stored month, no resampling.
+        fig.update_xaxes(tickformat="%b %Y", dtick=PERIOD_DTICK[period])
+        st.plotly_chart(fig, config={"displayModeBar": False})
+
+        # Interpretation caption built from the real plotted numbers.
+        caption = price_trend_caption(chosen, series, PERIOD_LABELS[period], area)
+        md(f'<div class="pp-interp"><b>What this shows:</b> {esc(caption)}</div>')
 
 
 def savings_card(asof):
@@ -197,13 +307,11 @@ def savings_card(asof):
         groups = groups.query("decile != 'All Income Groups'")
         if groups.empty:
             _empty_state()
+            md('<div class="pp-interp"><b>What this shows:</b> '
+               'No savings data available for the selected area.</div>')
             return
         labels = [tokens.DECILE_SHORT[d] for d in groups["decile"]]
         values = groups["savings_rate"].tolist()
-        top_share = max(values)
-        bottom_share = min(values)
-        md(f'<div class="pp-takeaway">Families in the top 10% save about {top_share:.1f}% of income, versus '
-           f'{bottom_share:.1f}% for the bottom 10%.</div>')
         order = sorted(range(len(values)), key=lambda i: values[i])
         greens = ["#dbeae0", "#c4dfca", "#aed4b4", "#98c99e", "#82be88", "#6cb372", "#56a85c", "#3f9d46", "#1f6b4a"]
         colors = [""] * len(values)
@@ -211,6 +319,8 @@ def savings_card(asof):
             colors[i] = greens[min(pos, len(greens) - 1)]
         st.plotly_chart(charts.banded_column_figure(labels, values, suffix="%", height=300, colors=colors),
                         config={"displayModeBar": False})
+        caption = savings_caption(groups, area)
+        md(f'<div class="pp-interp"><b>What this shows:</b> {esc(caption)}</div>')
 
 
 def regional_card(area, asof):
@@ -224,11 +334,14 @@ def regional_card(area, asof):
             values = view["value"].tolist()
         else:
             ranking = data.get_regional_comparison("cpi", date=asof, regions=[area])
+            view = ranking
             labels = [area]
             values = ranking["value"].tolist() if not ranking.empty else []
             show_all = False
         if not values:
             _empty_state()
+            md('<div class="pp-interp"><b>What this shows:</b> '
+               'No regional data available for the selected indicator and month.</div>')
             return
         order = sorted(range(len(values)), key=lambda i: values[i])
         n = len(values)
@@ -245,11 +358,18 @@ def regional_card(area, asof):
                                        hover=".1f", height=420)
         fig.update_traces(marker_color=colors)
         fig.update_yaxes(tickfont=dict(size=12))
+        # Force month label for the single date shown.
+        fig.update_xaxes(tickformat="%b %Y")
+        st.plotly_chart(fig, config={"displayModeBar": False})
         md('<div class="pp-legend">' + "".join(
             f'<span><i style="background:{c}"></i>{n}</span>'
             for c, n in [("#1F6B4A", "Lower cost"), ("#F0A92E", "Mid-range"), ("#E4572E", "Higher cost")]
         ) + '</div>')
-        st.plotly_chart(fig, config={"displayModeBar": False})
+
+        # Interpretation caption — CPI-specific wording.
+        selected_region = view["region"].iloc[0] if not view.empty else area
+        caption = regional_caption(ranking, "cpi", selected_region, month_label(asof))
+        md(f'<div class="pp-interp"><b>What this shows:</b> {esc(caption)}</div>')
 
 
 def top_increases_card(area, asof):
@@ -309,20 +429,45 @@ def insights_card(latest, top, ranking, area, asof):
                 f'<div class="pp-insight-headline">{shell.esc(head)}</div>'
                 f'<div class="pp-insight-desc">{shell.esc(body)}</div>'
                 f'</div></div>'
-        )
+            )
         md(items)
         if st.button("View detailed report", key="insight_view_report"):
             st.switch_page("pages/reports.py")
         st.caption("Generated automatically from the latest PSA data.")
 
 
-def forecast_card(latest):
-    with section_card("Forecast (Next 3 Months)", "CPI forecast from the selected model, with 95% range", icon="trend"):
+def forecast_card(latest, period):
+    with section_card("Forecast (Next 3 Months)", f"CPI forecast from the selected model, with 95% range — {PERIOD_LABELS[period]}", icon="trend"):
         forecast = data.get_forecast("cpi", 3)
-        history = data.get_series("cpi", start=forecast["date"].iloc[0] - pd.DateOffset(months=12))
+        if forecast.empty:
+            st.info("No forecast data available. Run the forecasting pipeline to generate projections.")
+            md('<div class="pp-interp"><b>What this shows:</b> '
+               'No forecast data available. Run the forecasting pipeline to generate projections.</div>')
+            return
+        hist_start = None if PERIODS[period] is None else forecast["date"].iloc[0] - pd.DateOffset(months=PERIODS[period] - 1)
+        history = data.get_series("cpi", start=hist_start)
         info = data.get_model_info()
-        st.plotly_chart(charts.forecast_figure(history, forecast, "cpi", info["final_model"]),
-                        config={"displayModeBar": False})
+        final_model = info["final_model"]
+        fig = charts.forecast_figure(history, forecast, "cpi", final_model)
+        fig.update_xaxes(tickformat="%b %Y", dtick=PERIOD_DTICK[period], showgrid=False)
+        st.plotly_chart(fig, config={"displayModeBar": False})
+
+        # Forecast origin note (neutral).
+        origin_note = forecast_origin_note(forecast["date"].iloc[0])
+        if origin_note:
+            md(f'<div class="pp-chart-note">{origin_note}</div>')
+
+        # Staleness warning (stronger) when CSV origin is older than latest DB data.
+        latest_db = data.get_date_range("cpi")[1]
+        origin_date = pd.Timestamp(forecast["date"].iloc[0])
+        staleness = forecast_staleness_note(origin_date, latest_db)
+        if staleness:
+            md(f'<div style="background:#fff3cd;border:1px solid #ffd179;border-radius:8px;padding:0.5rem;margin-top:0.5rem">'
+               f'<span style="color:#856404;font-size:11px">{staleness}</span></div>')
+
+        caption = forecast_caption("cpi", history, forecast, 3, final_model)
+        md(f'<div class="pp-interp"><b>What this shows:</b> {esc(caption)}</div>')
+
         pp = data.get_forecast("purchasing_power", 3).iloc[-1]
         now = latest["purchasing_power"]["value"]
         arrow = "▲" if pp["forecast"] >= now else "▼"
@@ -337,22 +482,22 @@ def forecast_card(latest):
 def render():
     months = month_options("cpi")
     latest_month = months[-1]
-    latest_month_name = latest_month.strftime("%B %Y")
 
-    latest = data.get_latest(data.NATIONAL)
-    fies = data.get_fies_by_decile()
-    fies_all = fies.query("decile == 'All Income Groups'").iloc[0] if not fies.empty else None
-    top = data.get_top_category(area=data.NATIONAL)
-    ranking = data.get_regional_comparison("cpi")
-
-    badge = f'<span class="pp-data-badge">Data as of {month_label(latest["cpi"]["date"])}</span>'
+    # ── 1. Greeting banner (stays at the very top, "Data as of" included) ──
     shell.page_header(shell.greeting(),
                       "Here's the latest cost of living and purchasing power insights for Filipino households.",
-                      badge)
+                      f'<span class="pp-data-badge">Data as of {month_label(latest_month)}</span>')
 
-    period, asof = _filter_bar(months, latest_month)
-    area = st.session_state["dash_area"]
+    # ── 2. Reserved slot for the "At a glance" cards ──
+    cards_slot = st.container()
 
+    # ── 3. Filter panel ──
+    period, asof, area = _filter_bar(months, latest_month)
+
+    # ── 4. Reserved slot for the Price Trend chart ──
+    chart_slot = st.container()
+
+    # Data for the selected area / as-of month.
     latest = data.get_latest(area)
     fies = data.get_fies_by_decile(area)
     fies_all = fies.query("decile == 'All Income Groups'").iloc[0] if not fies.empty else None
@@ -360,11 +505,16 @@ def render():
     ranking = data.get_regional_comparison("cpi", date=asof,
                                            regions=None if area == data.NATIONAL else [area])
 
-    with section_card("At a glance", "Latest cost-of-living and purchasing power indicators.", icon="chart"):
-        summary_cards(latest, fies_all, area, asof)
-    labels = list(data.list_categories()["label"])
-    price_trend_card(labels, period, asof, area)
-    forecast_card(latest)
+    # Fill the reserved slots now that the filter values exist.
+    with cards_slot:
+        with section_card("At a glance", "Latest cost-of-living and purchasing power indicators.", icon="chart"):
+            summary_cards(latest, fies_all, area, asof)
+
+    with chart_slot:
+        price_trend_card(period, asof, area)
+
+    # Remaining sections (unchanged content and order).
+    forecast_card(latest, period)
     region_col, top5_col = st.columns(2)
     with region_col:
         regional_card(area, asof)

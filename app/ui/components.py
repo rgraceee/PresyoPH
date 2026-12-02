@@ -59,7 +59,12 @@ def section_card(title=None, subtitle=None, icon="chart", key=None, right=None):
             icon_html = ICONS.get(icon, icon)
             right_html = f'<div class="pp-right">{esc(right)}</div>' if right else ""
             sub_html = f'<p>{esc(subtitle)}</p>' if subtitle else ""
-            md(f'<div class="pp-section-head">{icon_html}<div><h3>{esc(title)}</h3>{sub_html}</div>{right_html}</div>')
+            # Icon and title sit on one baseline-aligned row (pp-head-row).
+            # The subtitle stays below, left-aligned with the title text.
+            md(f'<div class="pp-section-head">'
+               f'<div class="pp-head-row">{icon_html}<h3>{esc(title)}</h3>{right_html}</div>'
+               f'{sub_html}'
+               f'</div>')
         yield
 
 
@@ -209,3 +214,35 @@ def sparkline(values, color="#1F6B4A", height=14, width=56):
         f'fill="none" stroke="{color}" stroke-width="1.6" stroke-linecap="round">'
         f'<polyline points="{" ".join(pts)}" /></svg>'
     )
+
+
+# ── Shared Period filter ────────────────────────────────────────────────────
+PERIODS = {"3M": 3, "6M": 6, "12M": 12, "3Y": 36, "5Y": 60, "All": None}
+PERIOD_LABELS = {
+    "3M": "last 3 months",
+    "6M": "last 6 months",
+    "12M": "last 12 months",
+    "3Y": "last 3 years",
+    "5Y": "last 5 years",
+    "All": "all available months",
+}
+PERIOD_DTICK = {
+    "3M": "M1", "6M": "M1", "12M": "M1",
+    "3Y": "M3", "5Y": "M3", "All": "M12",
+}
+
+
+def period_dropdown(key, options=None, default="12M"):
+    """Render a Period dropdown (Last 3 months ... All data); return the selected key.
+
+    `options` can restrict the set (e.g. ["3Y", "5Y", "All"] for annual views).
+    Initializes session state once before the widget is drawn.
+    """
+    opts = options or list(PERIODS)
+    display = {p: f"{PERIOD_LABELS.get(p, p).title()}" for p in opts}
+    if key not in st.session_state or st.session_state[key] not in PERIODS:
+        st.session_state[key] = default if default in opts else opts[0]
+    return st.selectbox("Period", opts,
+                        format_func=lambda p: display[p],
+                        index=opts.index(st.session_state[key]),
+                        key=key, label_visibility="collapsed")

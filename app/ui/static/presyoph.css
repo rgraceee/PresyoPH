@@ -184,14 +184,16 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
   background: #FFFFFF; border: 1px solid #E8EEE9; border-radius: var(--radius);
   padding: 1rem; box-shadow: 0 8px 24px rgba(20,38,29,0.05);
 }
-.pp-section-head { display: flex; align-items: center; gap: 8px; margin-bottom: 0.6rem; }
-.pp-section-head .pp-ico {
-  width: 28px; height: 28px; border-radius: 8px; background: #E6F2EA; color: var(--accent);
-  display: grid; place-items: center; flex: none; font-size: 16px;
+/* ── Card headings (icon + title on one baseline-aligned row) ── */
+.pp-section-head { margin-bottom: 0.6rem; }
+.pp-head-row { display: flex; align-items: center; gap: 8px; }
+.pp-head-row .pp-ico {
+  width: 20px; height: 20px; border-radius: 6px; background: #E6F2EA; color: var(--accent);
+  display: block; flex: none; font-size: 13px;
 }
-.pp-section-head h3 { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.25; }
-.pp-section-head p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
-.pp-section-head .pp-right { margin-left: auto; font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.pp-head-row h3 { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+.pp-head-row .pp-right { margin-left: auto; font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.pp-section-head p { margin: 2px 0 0 28px; font-size: 13px; color: var(--muted); }
 
 /* ── Top 5 header row ── */
 .pp-top-header {
@@ -216,7 +218,11 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
   width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
   color: #fff; font-weight: 800; font-size: 15px; background: var(--accent);
 }
-.pp-kpi .pp-lab { font-weight: 800; font-size: 12px; color: var(--ink); margin-top: 0.6rem; }
+.pp-kpi .pp-lab {
+  font-weight: 800; font-size: 12px; color: var(--ink);
+  margin-top: 0.4rem;
+  display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
 .pp-kpi .pp-val {
   font-size: 26px; font-weight: 800; letter-spacing: -0.7px; color: var(--ink);
   line-height: 1.15; margin-top: 2px;
@@ -225,9 +231,9 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
 .pp-d.bad { color: var(--red); } .pp-d.good { color: var(--accent); } .pp-d.flat { color: var(--muted); }
 .pp-kpi .pp-foot { text-align: left; font-size: 10px; color: var(--muted); margin-top: 6px; }
 .pp-kpi .pp-info {
-  position: static; width: 14px; height: 14px; font-size: 9px; flex: none;
+  position: relative; width: 16px; height: 16px; font-size: 10px; flex: none;
   color: var(--muted); border: 1px solid #E8EEE9; border-radius: 50%;
-  display: grid; place-items: center;
+  display: grid; place-items: center; top: -1px;
 }
 
 /* ── Insight card ── */
@@ -282,6 +288,15 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
 .pp-tbl .up { color: var(--accent); font-weight: 700; } .pp-tbl .dn { color: var(--red); font-weight: 700; }
 .pp-bar { height: 8px; border-radius: 999px; background: #eef4ef; position: relative; min-width: 100px; }
 .pp-bar > i { display: block; height: 100%; border-radius: 999px; }
+
+/* Scrollable category comparison table so all 13 rows fit without clipping */
+.pp-tbl-wrap {
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid #E8EEE9;
+  border-radius: 16px;
+  margin-top: 0.5rem;
+}
 
 .pp-foot-note {
   font-size: 12px; color: var(--muted); line-height: 1.6;
@@ -338,6 +353,30 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
 .pp-change.red { background: #fdeae6; color: var(--red); }
 .pp-change.green { background: #E6F2EA; color: var(--accent); }
 
+/* ── Fastest-Rising ranked list ── */
+.pp-rank-list { display: flex; flex-direction: column; gap: 0; font-size: 12.5px; }
+.pp-rank-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.5rem 0.75rem; border-bottom: 1px solid #f0f3f1;
+}
+.pp-rank-row:last-child { border-bottom: 0; }
+.pp-rank-badge {
+  width: 26px; height: 26px; border-radius: 50%; background: #E6F2EA;
+  color: var(--accent); font-weight: 800; font-size: 12px;
+  display: grid; place-items: center; flex: none;
+}
+.pp-rank-name {
+  flex: 1; min-width: 0; font-size: 12.5px; color: var(--ink);
+  font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  margin: 0 10px;
+}
+.pp-rank-change {
+  font-size: 11.5px; font-weight: 700; flex: none; white-space: nowrap;
+  padding: 2px 8px; border-radius: 999px;
+}
+.pp-rank-change.up { background: #E6F2EA; color: var(--accent); }
+.pp-rank-change.down { background: #fdeae6; color: var(--red); }
+
 /* ── Chart legend dots ── */
 .pp-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 11px; color: var(--muted); margin-top: 0.5rem; }
 .pp-legend i { width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; display: inline-block; }
@@ -358,13 +397,6 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
 .pp-insight-row.blue .pp-insight-icon { background: #eef4fb; color: #2563eb; }
 .pp-insight-headline { font-weight: 700; color: var(--ink); font-size: 12.5px; margin-bottom: 2px; }
 .pp-insight-desc { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
-
-/* ── Takeaway callout ── */
-.pp-takeaway {
-  font-size: 12.5px; color: var(--ink); padding: 0.7rem 1rem; border-radius: 12px;
-  background: #E6F2EA; border: 1px solid #E8EEE9; margin-bottom: 0.8rem;
-}
-.pp-takeaway b { color: var(--accent); }
 
 /* ── Outlined button ── */
 .st-key-insight_view_report > button {
@@ -508,6 +540,18 @@ div[data-testid="stAlert"] { border-radius: 12px; }
   letter-spacing: -0.6px; line-height: 1.1; }
 .pp-stat-sub { font-size: 11px; color: var(--muted); line-height: 1.3; }
 
+/* ── Interpretation caption under every chart ── */
+.pp-interp {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 0.5rem;
+  line-height: 1.45;
+}
+.pp-interp b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 /* ── Chart note ── */
 .pp-chart-note { font-size: 11px; color: var(--muted); margin-top: 0.5rem; line-height: 1.4; }
 
@@ -537,6 +581,12 @@ div[data-testid="stAlert"] { border-radius: 12px; }
   min-height: auto !important; box-shadow: none !important;
 }
 .pp-filter-reset button:hover { color: #14532d !important; text-decoration: underline; }
+
+/* Filter bar: align labels and controls on one baseline, full-width even columns */
+.pp-filter-col { display: flex; flex-direction: column; gap: 4px; }
+
+/* Chip area: counter + buttons on one tidy row, chips wrap evenly */
+.pp-chip-actions { gap: 8px; }
 
 /* Period segmented control: show all options without clipping */
 [data-testid="stSegmentedControl"] > div {
@@ -595,6 +645,11 @@ div[data-testid="stAlert"] { border-radius: 12px; }
 [data-testid="stPills"] button:nth-child(11)[aria-checked="true"] { background: rgba(244,63,94,0.14) !important; border-color: #F43F5E !important; }
 [data-testid="stPills"] button:nth-child(12)[aria-checked="true"] { background: rgba(8,145,178,0.14) !important; border-color: #0891B2 !important; }
 [data-testid="stPills"] button:nth-child(13)[aria-checked="true"] { background: rgba(168,85,247,0.14) !important; border-color: #A855F7 !important; }
+
+/* Categories page filter row: toggle aligned with dropdowns, stat padded */
+.pp-cat-filter-row {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 0.75rem;
+}
 
 /* ── Not-affected note ── */
 .pp-not-affected {

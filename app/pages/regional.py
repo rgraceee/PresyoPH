@@ -1,11 +1,16 @@
-"""Screen 5: Regional Comparison."""
+"""Screen 5: Regional Comparison.
+
+All charts, tables, and captions are built from rows stored in the database
+through backend/data.py. No generated, interpolated, or resampled values.
+"""
 
 import streamlit as st
 
 from app import theme
 from app.ui import charts, queries, shell
-from app.ui.components import section_card
+from app.ui.components import section_card, esc
 from app.ui.layout import month_label, month_options
+from app.ui.interpret import regional_caption
 from backend import data
 
 INDICATOR_CHOICES = ["cpi", "inflation", "purchasing_power"]
@@ -82,13 +87,26 @@ def render():
         else:
             st.caption("Purchasing power is published for all items only, so there is no category filter.")
 
-        ranking = data.get_regional_comparison(indicator, month, item, region_options)
+        try:
+            ranking = data.get_regional_comparison(indicator, month, item, region_options)
+        except ValueError:
+            st.info(f"No {indicator} data available for {month_label(month)}.")
+            ranking = None
+
         suffix = "%" if indicator == "inflation" else ""
-        value = ranking.loc[ranking["region"] == selected, "value"]
+        value = None
+        if ranking is not None and not ranking.empty:
+            value = ranking.loc[ranking["region"] == selected, "value"]
         fmt = ".2f" if indicator == "purchasing_power" else ".1f"
         with c5:
-            shell.filter_stat(f"Selected Region: {short(selected)[0]}", f"{value.iloc[0]:{fmt}}{suffix}",
-                              f"Philippines: {ranking.attrs['national']:{fmt}}{suffix}")
+            if value is not None and not value.empty:
+                shell.filter_stat(f"Selected Region: {short(selected)[0]}", f"{value.iloc[0]:{fmt}}{suffix}",
+                                  f"Philippines: {ranking.attrs['national']:{fmt}}{suffix}")
+            else:
+                shell.filter_stat("Selected Region", "No data", "")
+
+    if ranking is None or ranking.empty:
+        st.stop()
 
     if ranking["value"].round(2).duplicated(keep=False).any():
         st.caption("Regions with the same published value are tied; their order here is not meaningful.")
@@ -99,6 +117,9 @@ def render():
                           f"Regional comparison for {group.lower()}, {month_label(month)}",
                           right="Highest to lowest", icon="trend"):
             ranking_card(ranking, indicator, selected, suffix)
+            # Interpretation caption — wording depends on the indicator.
+            caption = regional_caption(ranking, indicator, selected, month_label(month))
+            md(f'<div class="pp-interp"><b>What this shows:</b> {esc(caption)}</div>')
     with right:
         with section_card("Regional Comparison Table",
                           "Detailed values and variance from the national figure",

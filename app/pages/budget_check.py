@@ -1,4 +1,9 @@
-"""Screen: Budget Check — decision support for household cost coverage."""
+"""Screen: Budget Check — decision support for household cost coverage.
+
+All figures and captions are built from rows stored in the database
+through backend/data.py (FIES 2023 + CPI) plus the stored CPI forecast.
+No made-up numbers.
+"""
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -6,8 +11,9 @@ import streamlit as st
 
 from app import theme
 from app.ui import charts, shell
-from app.ui.components import ICONS, md, section_card, themed_figure
+from app.ui.components import ICONS, md, section_card, themed_figure, esc
 from app.ui.layout import month_label, month_options, area_options, area_label
+from app.ui.interpret import budget_caption
 from backend import data, sources
 
 PERIOD_OPTS = [1, 2, 3]
@@ -171,6 +177,9 @@ def render():
            f'{cap_text}</div>')
         md(gauge_html)
         md(f'<div class="pp-chart-note" style="margin-top:6px">{cap_text}</div>')
+        # Caption for the coverage gauge.
+        gauge_caption = budget_caption(result, period, area, hsize)
+        md(f'<div class="pp-interp"><b>What this shows:</b> {esc(gauge_caption)}</div>')
 
     # ── KPI cards ─────────────────────────────────────────────────
     k1, k2, k3 = st.columns(3)
@@ -231,10 +240,9 @@ def render():
         st.plotly_chart(fig, config={"displayModeBar": False})
         if ran_out_idx is not None:
             md(f'<div class="pp-chart-note">Your budget runs out in {months_labels[ran_out_idx]}.</div>')
-
-    # ── Where the money goes ────────────────────────────────────────
-    # FIES only publishes totals (income/expenditure/savings), not category shares,
-    # so the category breakdown card is intentionally omitted.
+        # Caption built from the real result numbers.
+        budget_cap = budget_caption(result, period, area, hsize)
+        md(f'<div class="pp-interp"><b>What this shows:</b> {esc(budget_cap)}</div>')
 
     # ── How estimated ─────────────────────────────────────────────
     src_region = result["cpi_region"]

@@ -1,16 +1,22 @@
-"""Screen 2: Cost-of-Living Trends."""
+"""Screen 2: Cost-of-Living Trends.
+
+All charts and captions are built from rows stored in the database
+through backend/data.py. No generated, interpolated, or resampled values.
+"""
 
 import plotly.graph_objects as go
+import pandas as pd
 import streamlit as st
 
 from app import theme
 from app.ui import shell, tokens
-from app.ui.components import ICONS, themed_figure, section_card, stat_card, md
+from app.ui.components import ICONS, themed_figure, section_card, stat_card, md, esc, period_dropdown, PERIODS, PERIOD_LABELS, PERIOD_DTICK
 from app.ui.layout import area_label, area_options, month_label, month_options
+from app.ui.interpret import cpi_inflation_caption
 from backend import data
 
 
-def dual_axis_figure(cpi, inflation, height=620):
+def dual_axis_figure(cpi, inflation, period, height=620):
     fig = go.Figure()
     fig.add_trace(go.Scatter(
         x=cpi["date"], y=cpi["value"], name="Consumer Price Index", mode="lines",
@@ -31,7 +37,7 @@ def dual_axis_figure(cpi, inflation, height=620):
         yaxis2=dict(title="", overlaying="y", side="right", ticksuffix="%",
                     showgrid=False, rangemode="tozero"),
     )
-    fig.update_xaxes(showgrid=False)
+    fig.update_xaxes(tickformat="%b %Y", dtick=PERIOD_DTICK[period], showgrid=False)
     return fig
 
 
@@ -40,13 +46,17 @@ def render():
                       "Track historical price movements and inflation patterns across the Philippines.",
                       "")
 
-    months = month_options("cpi")
+    latest_month = month_options("cpi")[-1]
     with section_card("Analysis Filters", "Refine the trend data shown below.", icon="trend"):
-        c1, c2, c3 = st.columns([1.6, 1.1, 1.1], vertical_alignment="center")
+        c1, c2 = st.columns([2.0, 1.4], vertical_alignment="top")
         area = c1.selectbox("Region", area_options(), format_func=area_label, key="trend_area")
-        start = c2.selectbox("Start Date", months, index=0, format_func=month_label, key="trend_start")
-        end_months = [m for m in months if m >= start]
-        end = c3.selectbox("End Date", end_months, index=len(end_months) - 1, format_func=month_label, key="trend_end")
+        period = period_dropdown("trend_period", default="12M")
+
+    if PERIODS[period] is None:
+        start = month_options("cpi")[0]
+    else:
+        start = latest_month - pd.DateOffset(months=PERIODS[period] - 1)
+    end = latest_month
 
     cpi = data.get_series("cpi", start, end, area)
     inflation = data.get_series("inflation", start, end, area)
@@ -54,26 +64,42 @@ def render():
     main, side = st.columns([2.6, 1])
     with main:
         with section_card("CPI and Inflation Trend",
-                          "Consumer Price Index with the monthly inflation rate comparison",
+                          f"Consumer Price Index with the monthly inflation rate comparison — {PERIOD_LABELS[period]}",
                           right=f"{month_label(start)} to {month_label(end)}", icon="chart"):
-            st.plotly_chart(dual_axis_figure(cpi, inflation), config={"displayModeBar": False})
-            md('<div class="pp-chart-note">Inflation available from January 2019. Published PSA data; none projected '
-               '(see Forecasting).</div>')
+            if cpi.empty:
+                st.info(f"No CPI data available for {area_label(area)} during {PERIOD_LABELS[period]}.")
+                md('<div class="pp-interp"><b>What this shows:</b> '
+                   f'No CPI data available for {area_label(area)} during {PERIOD_LABELS[period]}.</div>')
+            else:
+                st.plotly_chart(dual_axis_figure(cpi, inflation, period), config={"displayModeBar": False})
+                caption = cpi_inflation_caption(cpi, inflation, month_label(start), month_label(end), area, PERIOD_LABELS[period])
+                md(f'<div class="pp-interp"><b>What this shows:</b> {esc(caption)}</div>')
     with side:
         with section_card("Period Summary", area_label(area), icon="chart"):
-            stats = data.get_period_stats("cpi", start, end, area)
-            stat_card("Highest", f"{stats['highest']['value']:.1f}", month_label(stats["highest"]["date"]), "▲", "green")
-            stat_card("Lowest", f"{stats['lowest']['value']:.1f}", month_label(stats["lowest"]["date"]), "▼", "red")
-            stat_card("Average", f"{stats['average']:.1f}", f"{stats['months']} months", "÷", "amber")
+            if cpi.empty:
+                st.info("No data available for the selected period.")
+            else:
+                stats = data.get_period_stats("cpi", start, end, area)
+                stat_card("Highest", f"{stats['highest']['value']:.1f}", month_label(stats["highest"]["date"]), "▲", "green")
+                stat_card("Lowest", f"{stats['lowest']['value']:.1f}", month_label(stats["lowest"]["date"]), "▼", "red")
+                stat_card("Average", f"{stats['average']:.1f}", f"{stats['months']} months", "÷", "amber")
 
         with section_card("Trend Insight", None, icon="bulb"):
-            md(f'<div class="pp-insight-headline">CPI changed by {stats["percent_change"]:+.1f}% from '
-               f'{month_label(stats["start"])} to {month_label(stats["end"])}.</div>')
-            if not inflation.empty:
-                istats = data.get_period_stats("inflation", start, end, area)
-                md(f'<div class="pp-insight-sub">Inflation: highest {istats["highest"]["value"]:.1f}% '
-                   f'({month_label(istats["highest"]["date"])}), lowest {istats["lowest"]["value"]:.1f}% '
-                   f'({month_label(istats["lowest"]["date"])}), average {istats["average"]:.1f}%.</div>')
+            if cpi.empty:
+                st.info("No data available for the selected period.")
+            else:
+                md(f'<div class="pp-insight-headline">CPI changed by {stats["percent_change"]:+.1f}% from '
+                   f'{month_label(stats["start"])} to {month_label(stats["end"])}.</div>')
+                if not inflation.empty:
+                    istats = data.get_period_stats("inflation", start, end, area)
+                    md(f'<div class="pp-insight-sub">Inflation: highest {istats["highest"]["value"]:.1f}% '
+                       f'({month_label(istats["highest"]["date"])}), lowest {istats["lowest"]["value"]:.1f}% '
+                       f'({month_label(istats["lowest"]["date"])}), average {istats["average"]:.1f}%.</div>')
+
+
+def _empty_state():
+    md('<div class="pp-empty"><b>No data available</b> for the selected filters. '
+       'Try adjusting the region or period.</div>')
 
 
 render()

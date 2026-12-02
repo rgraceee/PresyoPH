@@ -277,6 +277,19 @@ def get_forecast(variable="cpi", horizon=12, model=None):
     return rows[["date", "step", "forecast", "lower", "upper"]].sort_values("step").reset_index(drop=True)
 
 
+def get_forecast_origin(variable="cpi"):
+    """Return the latest origin date from the forecast CSV for a variable.
+
+    Used to detect staleness: if the origin is older than the latest month in
+    the database, the forecasts are based on outdated data.
+    """
+    table = sources.forecasts_table()
+    rows = table[table["variable"] == variable]
+    if rows.empty or "origin" not in table.columns:
+        return None
+    return pd.Timestamp(rows["origin"].max())
+
+
 def get_next_month_forecast(variable="cpi"):
     row = get_forecast(variable, horizon=1).iloc[0]
     return {"date": row["date"], "forecast": row["forecast"], "lower": row["lower"],
