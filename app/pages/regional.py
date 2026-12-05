@@ -8,7 +8,7 @@ import streamlit as st
 
 from app import theme
 from app.ui import charts, queries, shell
-from app.ui.components import section_card, esc
+from app.ui.components import section_card, esc, md
 from app.ui.layout import month_label, month_options
 from app.ui.interpret import regional_caption
 from backend import data

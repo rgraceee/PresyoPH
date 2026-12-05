@@ -174,9 +174,24 @@ def get_latest(area=NATIONAL):
     return out
 
 
+def _latest_complete_month(rows, column, expected, date=None):
+    """Latest month, on or before `date`, in which `rows` has all `expected` values of `column`.
+
+    Admin users can add a month one area/category at a time, so the newest month
+    may be only partly filled. Rankings across categories or regions fall back
+    to the latest complete month instead of showing a half-empty ranking.
+    """
+    present = rows[rows[column].isin(expected)].groupby("date")[column].nunique()
+    complete = present[present == len(set(expected))]
+    if date is not None:
+        complete = complete[complete.index <= date]
+    return complete.index.max() if not complete.empty else date
+
+
 def get_category_comparison(indicator="inflation", date=None, area=NATIONAL):
     rows = _rows(indicator, area)
     date = _date(date) if date is not None else rows["date"].max()
+    date = _latest_complete_month(rows, "item", rows["item"].unique(), date)
     month = rows[rows["date"] == date]
     if month.empty:
         raise ValueError(f"No {indicator} data for {date:%B %Y}.")
@@ -210,14 +225,16 @@ def get_top_category(date=None, area=NATIONAL):
 def get_regional_comparison(indicator="inflation", date=None, item=ALL_ITEMS, regions=None):
     rows = _rows(indicator, item=ALL_ITEMS if indicator == "purchasing_power" else item)
     date = _date(date) if date is not None else rows["date"].max()
-    month = rows[rows["date"] == date]
-    if month.empty:
-        raise ValueError(f"No {indicator} data for {date:%B %Y}.")
 
     regions = regions or sources.regions()
     unknown = set(regions) - set(sources.regions())
     if unknown:
         raise ValueError(f"Unknown region(s): {', '.join(sorted(unknown))}.")
+
+    date = _latest_complete_month(rows, "area", [NATIONAL] + list(regions), date)
+    month = rows[rows["date"] == date]
+    if month.empty:
+        raise ValueError(f"No {indicator} data for {date:%B %Y}.")
 
     national = month.loc[month["area"] == NATIONAL, "value"].iloc[0]
     regional = month[month["area"].isin(regions)].sort_values("value", ascending=False)

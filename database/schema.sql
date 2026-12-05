@@ -112,3 +112,30 @@ CREATE TABLE IF NOT EXISTS fies (
     CONSTRAINT uq_fies_observation
         UNIQUE (year, area, income_group, indicator)
 );
+-- ==========================================
+-- ADMIN CPI RECORDS TABLE
+-- Which cpi rows were entered through the Admin Dashboard, by whom and when.
+-- The values themselves are stored in cpi, inflation and purchasing_power.
+-- The app also creates this table automatically (backend/admin_records.py).
+-- ==========================================
+
+CREATE TABLE IF NOT EXISTS admin_cpi_records (
+    record_id INT AUTO_INCREMENT PRIMARY KEY,
+    date DATE NOT NULL,
+    area_id INT NOT NULL,
+    category_id INT NOT NULL,
+    submitted_by VARCHAR(100) NOT NULL,
+    submitted_at DATETIME NOT NULL,
+    updated_at DATETIME NULL,
+
+    CONSTRAINT fk_admin_area
+        FOREIGN KEY (area_id)
+        REFERENCES areas(area_id),
+
+    CONSTRAINT fk_admin_category
+        FOREIGN KEY (category_id)
+        REFERENCES categories(category_id),
+
+    CONSTRAINT uq_admin_observation
+        UNIQUE (date, area_id, category_id)
+);

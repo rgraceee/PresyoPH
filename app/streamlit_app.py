@@ -9,7 +9,7 @@ if str(ROOT) not in sys.path:
 
 import streamlit as st
 
-from app.ui import shell
+from app.ui import auth, shell
 
 st.set_page_config(page_title="PresyoPH", page_icon=":material/monitoring:", layout="wide")
 
@@ -27,8 +27,17 @@ SCREENS = [
     ("explorer", "pages/data_explorer.py", "Data Explorer", ":material/table_chart:", "data-explorer"),
     ("about", "pages/about.py", "About / Methodology", ":material/info:", "about"),
 ]
+# The login page is public. The Admin Dashboard is only registered for a
+# logged-in admin, so its URL does not exist for anyone else.
+ADMIN_SCREENS = [("login", "pages/admin_login.py", "Admin Login", ":material/login:", "login")]
+if auth.current_user():
+    ADMIN_SCREENS += [
+        ("admin", "pages/admin_dashboard.py", "Admin Dashboard", ":material/admin_panel_settings:", "admin"),
+        ("admin_records", "pages/admin_records.py", "CPI Records", ":material/table_view:", "admin-records"),
+    ]
+
 PAGES = {key: st.Page(path, title=title, icon=icon, url_path=url, default=(key == DEFAULT_PAGE))
-         for key, path, title, icon, url in SCREENS}
+         for key, path, title, icon, url in SCREENS + ADMIN_SCREENS}
 
 shell.inject_css()
 shell.sidebar(PAGES)
