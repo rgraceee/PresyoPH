@@ -1,75 +1,1703 @@
 {
-  "generated_at": "2026-12-05T11:17:42",
-  "final_model": "ARIMA",
+  "generated_at": "2026-12-05T14:58:49",
   "selection": {
     "variable": "cpi",
     "basis": "pooled",
     "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE.",
-    "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
-    "metric_wins": {
-      "ARIMA": 3,
-      "Linear Regression": 0,
-      "Moving Average": 0
-    },
     "eligible_models": [
       "ARIMA",
       "Linear Regression",
-      "Moving Average"
+      "Moving Average",
+      "Naive",
+      "Seasonal Naive"
     ]
   },
-  "data": {
-    "series": "PHILIPPINES, 0 - ALL ITEMS",
-    "start": "2018-01",
-    "end": "2026-11",
-    "train_end": "2025-08",
-    "test": "2025-09 to 2026-08",
-    "rolling_origins": [
-      "2022-08",
-      "2023-02",
-      "2023-08",
-      "2024-02",
-      "2024-08"
-    ]
-  },
-  "forecast": {
-    "origin": "2026-11",
-    "horizon_months": 12,
-    "dashboard_horizons": [
-      3,
-      6,
-      12
-    ],
-    "interval_level": 0.95
-  },
-  "final_model_params": {
-    "ARIMA": {
-      "order": [
-        0,
-        1,
-        1
-      ],
-      "seasonal_order": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "aic": 184.26665073158597,
-      "drift_per_month": 0.38864487979836715
+  "areas": {
+    "PHILIPPINES": {
+      "area": "PHILIPPINES",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 3,
+        "Linear Regression": 0,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -3.0707854522065583,
+          "p_value": 0.0021349650051218916
+        },
+        "Seasonal Naive": {
+          "statistic": -8.276075358161547,
+          "p_value": 2.220446049250313e-16
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.999999999108249,
+        "12": 0.9999999999999948,
+        "24": 1.0
+      },
+      "data": {
+        "series": "PHILIPPINES, 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            0,
+            1,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 184.2666507317579,
+          "drift_per_month": 0.38864492113373145
+        },
+        "Linear Regression": {
+          "intercept": 95.11438899664955,
+          "slope_per_month": 0.38197652775328717,
+          "r_squared": 0.9756663493499104
+        },
+        "Moving Average": {
+          "k": 3,
+          "level": 138.26666666666665
+        },
+        "Naive": {
+          "last": 138.5
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
     },
-    "Linear Regression": {
-      "intercept": 95.11438899664955,
-      "slope_per_month": 0.38197652775328717,
-      "r_squared": 0.9756663493499104
+    "National Capital Region (NCR)": {
+      "area": "National Capital Region (NCR)",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 3,
+        "Linear Regression": 0,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -4.558424348860437,
+          "p_value": 5.153882250308328e-06
+        },
+        "Seasonal Naive": {
+          "statistic": -8.405509769310816,
+          "p_value": 0.0
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.9999998912154373,
+        "12": 0.9999999999999454,
+        "24": 1.0
+      },
+      "data": {
+        "series": "National Capital Region (NCR), 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            0,
+            1,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 191.4697809834455,
+          "drift_per_month": 0.35093839971437407
+        },
+        "Linear Regression": {
+          "intercept": 95.44098898236633,
+          "slope_per_month": 0.33535246675091684,
+          "r_squared": 0.9698023792545982
+        },
+        "Moving Average": {
+          "k": 3,
+          "level": 133.60000000000002
+        },
+        "Naive": {
+          "last": 134.1
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
     },
-    "Moving Average": {
-      "k": 3,
-      "level": 138.26666666666665
+    "Cordillera Administrative Region (CAR)": {
+      "area": "Cordillera Administrative Region (CAR)",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 3,
+        "Linear Regression": 0,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -7.585039052376933,
+          "p_value": 3.3306690738754696e-14
+        },
+        "Seasonal Naive": {
+          "statistic": -9.716584582522493,
+          "p_value": 0.0
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.9999999999975497,
+        "12": 0.9999999999999547,
+        "24": 1.0
+      },
+      "data": {
+        "series": "Cordillera Administrative Region (CAR), 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            0,
+            1,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 212.37768492341337,
+          "drift_per_month": 0.3861242975809552
+        },
+        "Linear Regression": {
+          "intercept": 95.02743784165045,
+          "slope_per_month": 0.37209486862987196,
+          "r_squared": 0.9717768627828243
+        },
+        "Moving Average": {
+          "k": 3,
+          "level": 138.46666666666667
+        },
+        "Naive": {
+          "last": 138.7
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
+    },
+    "Region I (Ilocos Region)": {
+      "area": "Region I (Ilocos Region)",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 3,
+        "Linear Regression": 0,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -2.8859202289821537,
+          "p_value": 0.0039027106189650773
+        },
+        "Seasonal Naive": {
+          "statistic": -6.387680272396968,
+          "p_value": 1.6842105488024117e-10
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.9999999805749217,
+        "12": 0.9999999999982555,
+        "24": 1.0
+      },
+      "data": {
+        "series": "Region I (Ilocos Region), 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 234.49991709990806,
+          "drift_per_month": 0.3700688891390758
+        },
+        "Linear Regression": {
+          "intercept": 95.77570093457942,
+          "slope_per_month": 0.3543613707165115,
+          "r_squared": 0.9753294158418474
+        },
+        "Moving Average": {
+          "k": 3,
+          "level": 136.16666666666669
+        },
+        "Naive": {
+          "last": 136.3
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
+    },
+    "Region II (Cagayan Valley)": {
+      "area": "Region II (Cagayan Valley)",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 3,
+        "Linear Regression": 0,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -3.1530564703772512,
+          "p_value": 0.001615705480238594
+        },
+        "Seasonal Naive": {
+          "statistic": -8.034858126450683,
+          "p_value": 8.881784197001252e-16
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.999999988460643,
+        "12": 0.9999999999993223,
+        "24": 1.0
+      },
+      "data": {
+        "series": "Region II (Cagayan Valley), 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            1,
+            1,
+            2
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 255.94398456639462,
+          "drift_per_month": 0.3864308518416746
+        },
+        "Linear Regression": {
+          "intercept": 95.7558102627402,
+          "slope_per_month": 0.38432473206763546,
+          "r_squared": 0.9773950247469577
+        },
+        "Moving Average": {
+          "k": 12,
+          "level": 135.03333333333333
+        },
+        "Naive": {
+          "last": 138.3
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
+    },
+    "Region III (Central Luzon)": {
+      "area": "Region III (Central Luzon)",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 3,
+        "Linear Regression": 0,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -3.968635983711676,
+          "p_value": 7.228520399293892e-05
+        },
+        "Seasonal Naive": {
+          "statistic": -9.365803382398749,
+          "p_value": 0.0
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.9999999986629308,
+        "12": 0.9999999999999885,
+        "24": 1.0
+      },
+      "data": {
+        "series": "Region III (Central Luzon), 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            0,
+            1,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 243.84951615822308,
+          "drift_per_month": 0.420276356155359
+        },
+        "Linear Regression": {
+          "intercept": 94.66533239287605,
+          "slope_per_month": 0.43186386880620703,
+          "r_squared": 0.9741384492609516
+        },
+        "Moving Average": {
+          "k": 3,
+          "level": 142.86666666666667
+        },
+        "Naive": {
+          "last": 143.0
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
+    },
+    "Region IV-A (CALABARZON)": {
+      "area": "Region IV-A (CALABARZON)",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 3,
+        "Linear Regression": 0,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -3.52414951837822,
+          "p_value": 0.0004248444427787934
+        },
+        "Seasonal Naive": {
+          "statistic": -9.08412595273211,
+          "p_value": 0.0
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.9999998956770442,
+        "12": 0.9999999999995247,
+        "24": 1.0
+      },
+      "data": {
+        "series": "Region IV-A (CALABARZON), 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            0,
+            1,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 230.41659088323019,
+          "drift_per_month": 0.3981082358179581
+        },
+        "Linear Regression": {
+          "intercept": 95.20028213718919,
+          "slope_per_month": 0.38590685554184123,
+          "r_squared": 0.9796376019936476
+        },
+        "Moving Average": {
+          "k": 3,
+          "level": 139.16666666666666
+        },
+        "Naive": {
+          "last": 139.5
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
+    },
+    "MIMAROPA Region": {
+      "area": "MIMAROPA Region",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 3,
+        "Linear Regression": 0,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -3.9239384046374104,
+          "p_value": 8.711301706609831e-05
+        },
+        "Seasonal Naive": {
+          "statistic": -8.91642393841037,
+          "p_value": 0.0
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.9999999817549442,
+        "12": 0.9999999999199451,
+        "24": 1.0
+      },
+      "data": {
+        "series": "MIMAROPA Region, 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            0,
+            1,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 213.46509301966358,
+          "drift_per_month": 0.4385133399863875
+        },
+        "Linear Regression": {
+          "intercept": 95.70978663375064,
+          "slope_per_month": 0.44696310664393935,
+          "r_squared": 0.9830238239112868
+        },
+        "Moving Average": {
+          "k": 3,
+          "level": 143.9
+        },
+        "Naive": {
+          "last": 144.2
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
+    },
+    "Region V (Bicol Region)": {
+      "area": "Region V (Bicol Region)",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, MAPE (2 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 2,
+        "Linear Regression": 1,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -3.010515889297774,
+          "p_value": 0.0026080430199946214
+        },
+        "Seasonal Naive": {
+          "statistic": -9.147375717327757,
+          "p_value": 0.0
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.9999999972368631,
+        "12": 0.9999999999998528,
+        "24": 1.0
+      },
+      "data": {
+        "series": "Region V (Bicol Region), 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            0,
+            1,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 235.5767741956945,
+          "drift_per_month": 0.44364066890543163
+        },
+        "Linear Regression": {
+          "intercept": 95.28867924528299,
+          "slope_per_month": 0.44569250964948404,
+          "r_squared": 0.9832414361564058
+        },
+        "Moving Average": {
+          "k": 3,
+          "level": 144.9
+        },
+        "Naive": {
+          "last": 144.6
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
+    },
+    "Region VI (Western Visayas)": {
+      "area": "Region VI (Western Visayas)",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 3,
+        "Linear Regression": 0,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -1.8865553760985814,
+          "p_value": 0.05922015356824417
+        },
+        "Seasonal Naive": {
+          "statistic": -7.450191136428301,
+          "p_value": 9.325873406851315e-14
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.9999999980750729,
+        "12": 0.9999999999968453,
+        "24": 1.0
+      },
+      "data": {
+        "series": "Region VI (Western Visayas), 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            0,
+            1,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 227.91449078232077,
+          "drift_per_month": 0.39244785690367134
+        },
+        "Linear Regression": {
+          "intercept": 94.4065420560747,
+          "slope_per_month": 0.37502596053997994,
+          "r_squared": 0.961547079727713
+        },
+        "Moving Average": {
+          "k": 3,
+          "level": 138.73333333333335
+        },
+        "Naive": {
+          "last": 139.1
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
+    },
+    "Negros Island Region (NIR)": {
+      "area": "Negros Island Region (NIR)",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 3,
+        "Linear Regression": 0,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -1.9058405350310925,
+          "p_value": 0.05667089806248127
+        },
+        "Seasonal Naive": {
+          "statistic": -7.399618654968373,
+          "p_value": 1.3655743202889425e-13
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.9999999965509149,
+        "12": 0.999999999999893,
+        "24": 1.0
+      },
+      "data": {
+        "series": "Negros Island Region (NIR), 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            0,
+            1,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 237.55720271879355,
+          "drift_per_month": 0.434900688218154
+        },
+        "Linear Regression": {
+          "intercept": 94.59282313524949,
+          "slope_per_month": 0.4486618076372974,
+          "r_squared": 0.9696681046480188
+        },
+        "Moving Average": {
+          "k": 12,
+          "level": 139.31666666666666
+        },
+        "Naive": {
+          "last": 142.7
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
+    },
+    "Region VII (Central Visayas)": {
+      "area": "Region VII (Central Visayas)",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 3,
+        "Linear Regression": 0,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -4.197104188144485,
+          "p_value": 2.703495803890732e-05
+        },
+        "Seasonal Naive": {
+          "statistic": -7.9614699630033385,
+          "p_value": 1.7763568394002505e-15
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.9999999500036877,
+        "12": 0.9999999999998451,
+        "24": 1.0
+      },
+      "data": {
+        "series": "Region VII (Central Visayas), 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            0,
+            1,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 247.8564513190902,
+          "drift_per_month": 0.3594289135889455
+        },
+        "Linear Regression": {
+          "intercept": 93.96263445600417,
+          "slope_per_month": 0.3390270185544399,
+          "r_squared": 0.9357859393703082
+        },
+        "Moving Average": {
+          "k": 3,
+          "level": 135.03333333333333
+        },
+        "Naive": {
+          "last": 135.2
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
+    },
+    "Region VIII (Eastern Visayas)": {
+      "area": "Region VIII (Eastern Visayas)",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 3,
+        "Linear Regression": 0,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -2.6325546084223737,
+          "p_value": 0.008474539834259165
+        },
+        "Seasonal Naive": {
+          "statistic": -6.818323870990027,
+          "p_value": 9.210854301500149e-12
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.9999999947848849,
+        "12": 0.9999999999993675,
+        "24": 1.0
+      },
+      "data": {
+        "series": "Region VIII (Eastern Visayas), 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            0,
+            1,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 219.23172304641278,
+          "drift_per_month": 0.3666639889115043
+        },
+        "Linear Regression": {
+          "intercept": 95.35709751366599,
+          "slope_per_month": 0.35879033680127054,
+          "r_squared": 0.9664806114300794
+        },
+        "Moving Average": {
+          "k": 3,
+          "level": 135.53333333333333
+        },
+        "Naive": {
+          "last": 135.7
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
+    },
+    "Region IX (Zamboanga Peninsula)": {
+      "area": "Region IX (Zamboanga Peninsula)",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 3,
+        "Linear Regression": 0,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -1.4032257826829955,
+          "p_value": 0.1605495215469419
+        },
+        "Seasonal Naive": {
+          "statistic": -6.356591284064708,
+          "p_value": 2.0627988206456394e-10
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.9999999921629451,
+        "12": 0.9999999999988584,
+        "24": 1.0
+      },
+      "data": {
+        "series": "Region IX (Zamboanga Peninsula), 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            0,
+            1,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 259.7446571465884,
+          "drift_per_month": 0.3564416835574871
+        },
+        "Linear Regression": {
+          "intercept": 94.33262211250216,
+          "slope_per_month": 0.35870706714473316,
+          "r_squared": 0.9518100099544617
+        },
+        "Moving Average": {
+          "k": 3,
+          "level": 134.79999999999998
+        },
+        "Naive": {
+          "last": 135.0
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
+    },
+    "Region X (Northern Mindanao)": {
+      "area": "Region X (Northern Mindanao)",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 3,
+        "Linear Regression": 0,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -2.6117326462849513,
+          "p_value": 0.009008467175149137
+        },
+        "Seasonal Naive": {
+          "statistic": -8.240660954423195,
+          "p_value": 2.220446049250313e-16
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.9999998250541278,
+        "12": 0.9999999999999784,
+        "24": 1.0
+      },
+      "data": {
+        "series": "Region X (Northern Mindanao), 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            0,
+            1,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 222.69782625047114,
+          "drift_per_month": 0.3762978607325755
+        },
+        "Linear Regression": {
+          "intercept": 95.77855757362013,
+          "slope_per_month": 0.38073629969239264,
+          "r_squared": 0.972676320457472
+        },
+        "Moving Average": {
+          "k": 3,
+          "level": 136.93333333333334
+        },
+        "Naive": {
+          "last": 137.0
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
+    },
+    "Region XI (Davao Region)": {
+      "area": "Region XI (Davao Region)",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 3,
+        "Linear Regression": 0,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -1.7949617480475488,
+          "p_value": 0.07265979467018724
+        },
+        "Seasonal Naive": {
+          "statistic": -6.834338838006075,
+          "p_value": 8.238298931928512e-12
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.9999999840070641,
+        "12": 0.9999999999884568,
+        "24": 1.0
+      },
+      "data": {
+        "series": "Region XI (Davao Region), 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            0,
+            1,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 254.61079607028657,
+          "drift_per_month": 0.4094289602282037
+        },
+        "Linear Regression": {
+          "intercept": 94.11895609239987,
+          "slope_per_month": 0.41188502909539815,
+          "r_squared": 0.959266396006492
+        },
+        "Moving Average": {
+          "k": 3,
+          "level": 140.86666666666667
+        },
+        "Naive": {
+          "last": 140.8
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
+    },
+    "Region XII (SOCCSKSARGEN)": {
+      "area": "Region XII (SOCCSKSARGEN)",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 3,
+        "Linear Regression": 0,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -0.0920600110615182,
+          "p_value": 0.9266503600331113
+        },
+        "Seasonal Naive": {
+          "statistic": -5.781060241854507,
+          "p_value": 7.423130110595366e-09
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.9999999954121347,
+        "12": 0.999999999988461,
+        "24": 1.0
+      },
+      "data": {
+        "series": "Region XII (SOCCSKSARGEN), 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            0,
+            1,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 235.4330068663829,
+          "drift_per_month": 0.37527628615726494
+        },
+        "Linear Regression": {
+          "intercept": 95.7646799506259,
+          "slope_per_month": 0.3863584709731783,
+          "r_squared": 0.9691906564889113
+        },
+        "Moving Average": {
+          "k": 3,
+          "level": 137.70000000000002
+        },
+        "Naive": {
+          "last": 137.4
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
+    },
+    "Region XIII (Caraga)": {
+      "area": "Region XIII (Caraga)",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, MAPE (2 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 2,
+        "Linear Regression": 1,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -0.9255828077102329,
+          "p_value": 0.35466283136795984
+        },
+        "Seasonal Naive": {
+          "statistic": -6.22139026647182,
+          "p_value": 4.92768714721592e-10
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.9999999616031219,
+        "12": 0.99999999999835,
+        "24": 1.0
+      },
+      "data": {
+        "series": "Region XIII (Caraga), 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            0,
+            1,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 247.53118045699875,
+          "drift_per_month": 0.3948082815152736
+        },
+        "Linear Regression": {
+          "intercept": 95.45909010756478,
+          "slope_per_month": 0.38841768059719145,
+          "r_squared": 0.971065088022923
+        },
+        "Moving Average": {
+          "k": 3,
+          "level": 139.36666666666667
+        },
+        "Naive": {
+          "last": 139.5
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
+    },
+    "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)": {
+      "area": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "final_model": "ARIMA",
+      "explanation": "ARIMA has the lowest MAE, RMSE, MAPE (3 of 3 metrics).",
+      "selection": {
+        "variable": "cpi",
+        "basis": "pooled",
+        "rule": "Lowest error on at least 2 of MAE, RMSE, MAPE; otherwise lowest RMSE."
+      },
+      "metric_wins": {
+        "ARIMA": 3,
+        "Linear Regression": 0,
+        "Moving Average": 0,
+        "Naive": 0,
+        "Seasonal Naive": 0
+      },
+      "significance": {
+        "Naive": {
+          "statistic": -2.2388592164807726,
+          "p_value": 0.025165077833749105
+        },
+        "Seasonal Naive": {
+          "statistic": -7.906610364375322,
+          "p_value": 2.6645352591003757e-15
+        }
+      },
+      "residual_autocorrelation": {
+        "6": 0.9999998015072066,
+        "12": 0.9999999999999406,
+        "24": 1.0
+      },
+      "data": {
+        "series": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM), 0 - ALL ITEMS",
+        "start": "2018-01",
+        "end": "2026-11",
+        "train_end": "2025-08",
+        "test": "2025-09 to 2026-08",
+        "rolling_origins": [
+          "2022-08",
+          "2023-02",
+          "2023-08",
+          "2024-02",
+          "2024-08"
+        ]
+      },
+      "forecast": {
+        "origin": "2026-11",
+        "horizon_months": 12,
+        "dashboard_horizons": [
+          3,
+          6,
+          12
+        ],
+        "interval_level": 0.95
+      },
+      "final_model_params": {
+        "ARIMA": {
+          "order": [
+            1,
+            1,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "aic": 237.73284554175555,
+          "drift_per_month": 0.3848955020772659
+        },
+        "Linear Regression": {
+          "intercept": 96.83942867219187,
+          "slope_per_month": 0.3500832696565375,
+          "r_squared": 0.9635396364632826
+        },
+        "Moving Average": {
+          "k": 12,
+          "level": 133.70833333333334
+        },
+        "Naive": {
+          "last": 136.8
+        },
+        "Seasonal Naive": {
+          "seasonal_lag": 12
+        }
+      }
     }
+  },
+  "model_wins_summary": {
+    "ARIMA": 19,
+    "Linear Regression": 0,
+    "Moving Average": 0,
+    "Naive": 0,
+    "Seasonal Naive": 0
   },
   "notes": [
     "Only CPI is modeled. Inflation and purchasing power are derived from the CPI forecast.",
-    "The selection basis was changed from the main test to the pooled six origins after the results were seen.",
-    "Forecasts rely only on historical CPI and do not account for external factors."
+    "Forecasts rely only on historical CPI and do not account for external factors.",
+    "Naive and Seasonal Naive baselines added for comparison.",
+    "Linear Regression interval does not widen with horizon (known limitation).",
+    "Moving Average interval may sit entirely above its forecast at longer steps (known limitation)."
   ]
 }

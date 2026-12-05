@@ -2168,9 +2168,9 @@ main_test,2025-08-01,ARIMA,cpi,2026-02-01,6,129.900355,125.945908,133.854802,130
 main_test,2025-08-01,ARIMA,cpi,2026-03-01,7,130.234777,125.904486,134.565068,132.200000,1.965223,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,ARIMA,cpi,2026-04-01,8,130.569199,125.893177,135.245221,136.000000,5.430801,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,ARIMA,cpi,2026-05-01,9,130.903622,125.905727,135.901516,135.400000,4.496378,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,ARIMA,cpi,2026-06-01,10,131.238044,125.937788,136.538300,134.900000,3.661956,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,ARIMA,cpi,2026-07-01,11,131.572466,125.986190,137.158742,135.200000,3.627534,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,ARIMA,cpi,2026-08-01,12,131.906888,126.048540,137.765237,136.000000,4.093112,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,ARIMA,cpi,2026-06-01,10,131.238044,125.937788,136.538300,135.100000,3.861956,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,ARIMA,cpi,2026-07-01,11,131.572466,125.986190,137.158742,135.300000,3.727534,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,ARIMA,cpi,2026-08-01,12,131.906888,126.048540,137.765237,136.100000,4.193112,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,ARIMA,inflation,2025-09-01,1,2.800000,2.000000,3.600000,2.200000,-0.600000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,ARIMA,inflation,2025-10-01,2,2.900000,1.400000,4.300000,1.800000,-1.100000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,ARIMA,inflation,2025-11-01,3,2.100000,0.100000,4.100000,1.100000,-1.000000,Cordillera Administrative Region (CAR)
@@ -2180,8 +2180,8 @@ main_test,2025-08-01,ARIMA,inflation,2026-02-01,6,2.400000,-0.700000,5.600000,3.
 main_test,2025-08-01,ARIMA,inflation,2026-03-01,7,3.000000,-0.500000,6.400000,4.500000,1.500000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,ARIMA,inflation,2026-04-01,8,3.300000,-0.400000,7.000000,7.600000,4.300000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,ARIMA,inflation,2026-05-01,9,3.200000,-0.700000,7.200000,6.800000,3.600000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,ARIMA,inflation,2026-06-01,10,3.600000,-0.600000,7.800000,6.500000,2.900000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,ARIMA,inflation,2026-07-01,11,3.900000,-0.500000,8.300000,6.800000,2.900000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,ARIMA,inflation,2026-06-01,10,3.600000,-0.600000,7.800000,6.600000,3.000000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,ARIMA,inflation,2026-07-01,11,3.900000,-0.500000,8.300000,6.900000,3.000000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,ARIMA,inflation,2026-08-01,12,3.500000,-1.100000,8.100000,6.800000,3.300000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,ARIMA,purchasing_power,2025-09-01,1,0.780000,0.780000,0.790000,0.790000,0.010000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,ARIMA,purchasing_power,2025-10-01,2,0.780000,0.770000,0.790000,0.790000,0.010000,Cordillera Administrative Region (CAR)
@@ -2194,7 +2194,7 @@ main_test,2025-08-01,ARIMA,purchasing_power,2026-04-01,8,0.770000,0.740000,0.790
 main_test,2025-08-01,ARIMA,purchasing_power,2026-05-01,9,0.760000,0.740000,0.790000,0.740000,-0.020000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,ARIMA,purchasing_power,2026-06-01,10,0.760000,0.730000,0.790000,0.740000,-0.020000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,ARIMA,purchasing_power,2026-07-01,11,0.760000,0.730000,0.790000,0.740000,-0.020000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,ARIMA,purchasing_power,2026-08-01,12,0.760000,0.730000,0.790000,0.740000,-0.020000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,ARIMA,purchasing_power,2026-08-01,12,0.760000,0.730000,0.790000,0.730000,-0.030000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Linear Regression,cpi,2025-09-01,1,128.840922,125.225677,132.456167,127.200000,-1.640922,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Linear Regression,cpi,2025-10-01,2,129.199236,125.581484,132.816987,127.200000,-1.999236,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Linear Regression,cpi,2025-11-01,3,129.557549,125.937238,133.177859,127.600000,-1.957549,Cordillera Administrative Region (CAR)
@@ -2204,9 +2204,9 @@ main_test,2025-08-01,Linear Regression,cpi,2026-02-01,6,130.632489,127.004195,13
 main_test,2025-08-01,Linear Regression,cpi,2026-03-01,7,130.990803,127.359744,134.621861,132.200000,1.209197,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Linear Regression,cpi,2026-04-01,8,131.349116,127.715243,134.982989,136.000000,4.650884,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Linear Regression,cpi,2026-05-01,9,131.707430,128.070691,135.344168,135.400000,3.692570,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Linear Regression,cpi,2026-06-01,10,132.065743,128.426088,135.705398,134.900000,2.834257,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Linear Regression,cpi,2026-07-01,11,132.424056,128.781434,136.066678,135.200000,2.775944,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Linear Regression,cpi,2026-08-01,12,132.782370,129.136730,136.428009,136.000000,3.217630,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Linear Regression,cpi,2026-06-01,10,132.065743,128.426088,135.705398,135.100000,3.034257,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Linear Regression,cpi,2026-07-01,11,132.424056,128.781434,136.066678,135.300000,2.875944,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Linear Regression,cpi,2026-08-01,12,132.782370,129.136730,136.428009,136.100000,3.317630,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Linear Regression,inflation,2025-09-01,1,3.500000,0.600000,6.400000,2.200000,-1.300000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Linear Regression,inflation,2025-10-01,2,3.400000,0.500000,6.300000,1.800000,-1.600000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Linear Regression,inflation,2025-11-01,3,2.700000,-0.200000,5.500000,1.100000,-1.600000,Cordillera Administrative Region (CAR)
@@ -2216,8 +2216,8 @@ main_test,2025-08-01,Linear Regression,inflation,2026-02-01,6,3.000000,0.200000,
 main_test,2025-08-01,Linear Regression,inflation,2026-03-01,7,3.600000,0.700000,6.400000,4.500000,0.900000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Linear Regression,inflation,2026-04-01,8,3.900000,1.000000,6.800000,7.600000,3.700000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Linear Regression,inflation,2026-05-01,9,3.900000,1.000000,6.700000,6.800000,2.900000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Linear Regression,inflation,2026-06-01,10,4.200000,1.400000,7.100000,6.500000,2.300000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Linear Regression,inflation,2026-07-01,11,4.600000,1.700000,7.500000,6.800000,2.200000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Linear Regression,inflation,2026-06-01,10,4.200000,1.400000,7.100000,6.600000,2.400000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Linear Regression,inflation,2026-07-01,11,4.600000,1.700000,7.500000,6.900000,2.300000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Linear Regression,inflation,2026-08-01,12,4.200000,1.400000,7.100000,6.800000,2.600000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Linear Regression,purchasing_power,2025-09-01,1,0.780000,0.750000,0.800000,0.790000,0.010000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Linear Regression,purchasing_power,2025-10-01,2,0.770000,0.750000,0.800000,0.790000,0.020000,Cordillera Administrative Region (CAR)
@@ -2230,7 +2230,7 @@ main_test,2025-08-01,Linear Regression,purchasing_power,2026-04-01,8,0.760000,0.
 main_test,2025-08-01,Linear Regression,purchasing_power,2026-05-01,9,0.760000,0.740000,0.780000,0.740000,-0.020000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Linear Regression,purchasing_power,2026-06-01,10,0.760000,0.740000,0.780000,0.740000,-0.020000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Linear Regression,purchasing_power,2026-07-01,11,0.760000,0.730000,0.780000,0.740000,-0.020000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Linear Regression,purchasing_power,2026-08-01,12,0.750000,0.730000,0.770000,0.740000,-0.010000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Linear Regression,purchasing_power,2026-08-01,12,0.750000,0.730000,0.770000,0.730000,-0.020000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Moving Average,cpi,2025-09-01,1,126.900000,125.920000,129.280000,127.200000,0.300000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Moving Average,cpi,2025-10-01,2,126.900000,125.966667,130.051667,127.200000,0.300000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Moving Average,cpi,2025-11-01,3,126.900000,125.755000,130.828333,127.600000,0.700000,Cordillera Administrative Region (CAR)
@@ -2240,9 +2240,9 @@ main_test,2025-08-01,Moving Average,cpi,2026-02-01,6,126.900000,126.581667,132.2
 main_test,2025-08-01,Moving Average,cpi,2026-03-01,7,126.900000,127.001667,133.043333,132.200000,5.300000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Moving Average,cpi,2026-04-01,8,126.900000,127.068333,133.750833,136.000000,9.100000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Moving Average,cpi,2026-05-01,9,126.900000,127.266667,134.400000,135.400000,8.500000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Moving Average,cpi,2026-06-01,10,126.900000,127.659167,134.936667,134.900000,8.000000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Moving Average,cpi,2026-07-01,11,126.900000,128.078333,135.276667,135.200000,8.300000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Moving Average,cpi,2026-08-01,12,126.900000,128.436667,135.684167,136.000000,9.100000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Moving Average,cpi,2026-06-01,10,126.900000,127.659167,134.936667,135.100000,8.200000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Moving Average,cpi,2026-07-01,11,126.900000,128.078333,135.276667,135.300000,8.400000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Moving Average,cpi,2026-08-01,12,126.900000,128.436667,135.684167,136.100000,9.200000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Moving Average,inflation,2025-09-01,1,1.900000,1.100000,3.800000,2.200000,0.300000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Moving Average,inflation,2025-10-01,2,1.500000,0.800000,4.000000,1.800000,0.300000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Moving Average,inflation,2025-11-01,3,0.600000,-0.400000,3.700000,1.100000,0.500000,Cordillera Administrative Region (CAR)
@@ -2252,8 +2252,8 @@ main_test,2025-08-01,Moving Average,inflation,2026-02-01,6,0.100000,-0.200000,4.
 main_test,2025-08-01,Moving Average,inflation,2026-03-01,7,0.300000,0.400000,5.200000,4.500000,4.200000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Moving Average,inflation,2026-04-01,8,0.400000,0.500000,5.800000,7.600000,7.200000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Moving Average,inflation,2026-05-01,9,0.100000,0.400000,6.000000,6.800000,6.700000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Moving Average,inflation,2026-06-01,10,0.200000,0.800000,6.500000,6.500000,6.300000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Moving Average,inflation,2026-07-01,11,0.200000,1.200000,6.900000,6.800000,6.600000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Moving Average,inflation,2026-06-01,10,0.200000,0.800000,6.500000,6.600000,6.400000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Moving Average,inflation,2026-07-01,11,0.200000,1.200000,6.900000,6.900000,6.700000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Moving Average,inflation,2026-08-01,12,-0.400000,0.800000,6.500000,6.800000,7.200000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Moving Average,purchasing_power,2025-09-01,1,0.790000,0.770000,0.790000,0.790000,0.000000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Moving Average,purchasing_power,2025-10-01,2,0.790000,0.770000,0.790000,0.790000,0.000000,Cordillera Administrative Region (CAR)
@@ -2266,7 +2266,7 @@ main_test,2025-08-01,Moving Average,purchasing_power,2026-04-01,8,0.790000,0.750
 main_test,2025-08-01,Moving Average,purchasing_power,2026-05-01,9,0.790000,0.740000,0.790000,0.740000,-0.050000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Moving Average,purchasing_power,2026-06-01,10,0.790000,0.740000,0.780000,0.740000,-0.050000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Moving Average,purchasing_power,2026-07-01,11,0.790000,0.740000,0.780000,0.740000,-0.050000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Moving Average,purchasing_power,2026-08-01,12,0.790000,0.740000,0.780000,0.740000,-0.050000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Moving Average,purchasing_power,2026-08-01,12,0.790000,0.740000,0.780000,0.730000,-0.060000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Naive,cpi,2025-09-01,1,127.400000,126.283474,128.516526,127.200000,-0.200000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Naive,cpi,2025-10-01,2,127.400000,125.820994,128.979006,127.200000,-0.200000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Naive,cpi,2025-11-01,3,127.400000,125.466121,129.333879,127.600000,0.200000,Cordillera Administrative Region (CAR)
@@ -2276,9 +2276,9 @@ main_test,2025-08-01,Naive,cpi,2026-02-01,6,127.400000,124.665082,130.134918,130
 main_test,2025-08-01,Naive,cpi,2026-03-01,7,127.400000,124.445951,130.354049,132.200000,4.800000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Naive,cpi,2026-04-01,8,127.400000,124.241988,130.558012,136.000000,8.600000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Naive,cpi,2026-05-01,9,127.400000,124.050423,130.749577,135.400000,8.000000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Naive,cpi,2026-06-01,10,127.400000,123.869236,130.930764,134.900000,7.500000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Naive,cpi,2026-07-01,11,127.400000,123.696903,131.103097,135.200000,7.800000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Naive,cpi,2026-08-01,12,127.400000,123.532241,131.267759,136.000000,8.600000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Naive,cpi,2026-06-01,10,127.400000,123.869236,130.930764,135.100000,7.700000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Naive,cpi,2026-07-01,11,127.400000,123.696903,131.103097,135.300000,7.900000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Naive,cpi,2026-08-01,12,127.400000,123.532241,131.267759,136.100000,8.700000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Naive,inflation,2025-09-01,1,2.300000,1.400000,3.200000,2.200000,-0.100000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Naive,inflation,2025-10-01,2,1.900000,0.700000,3.200000,1.800000,-0.100000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Naive,inflation,2025-11-01,3,1.000000,-0.600000,2.500000,1.100000,0.100000,Cordillera Administrative Region (CAR)
@@ -2288,8 +2288,8 @@ main_test,2025-08-01,Naive,inflation,2026-02-01,6,0.500000,-1.700000,2.600000,3.
 main_test,2025-08-01,Naive,inflation,2026-03-01,7,0.700000,-1.600000,3.000000,4.500000,3.800000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Naive,inflation,2026-04-01,8,0.800000,-1.700000,3.300000,7.600000,6.800000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Naive,inflation,2026-05-01,9,0.500000,-2.200000,3.100000,6.800000,6.300000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Naive,inflation,2026-06-01,10,0.600000,-2.200000,3.300000,6.500000,5.900000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Naive,inflation,2026-07-01,11,0.600000,-2.300000,3.600000,6.800000,6.200000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Naive,inflation,2026-06-01,10,0.600000,-2.200000,3.300000,6.600000,6.000000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Naive,inflation,2026-07-01,11,0.600000,-2.300000,3.600000,6.900000,6.300000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Naive,inflation,2026-08-01,12,0.000000,-3.000000,3.000000,6.800000,6.800000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Naive,purchasing_power,2025-09-01,1,0.780000,0.780000,0.790000,0.790000,0.010000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Naive,purchasing_power,2025-10-01,2,0.780000,0.780000,0.790000,0.790000,0.010000,Cordillera Administrative Region (CAR)
@@ -2302,7 +2302,7 @@ main_test,2025-08-01,Naive,purchasing_power,2026-04-01,8,0.780000,0.770000,0.800
 main_test,2025-08-01,Naive,purchasing_power,2026-05-01,9,0.780000,0.760000,0.810000,0.740000,-0.040000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Naive,purchasing_power,2026-06-01,10,0.780000,0.760000,0.810000,0.740000,-0.040000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Naive,purchasing_power,2026-07-01,11,0.780000,0.760000,0.810000,0.740000,-0.040000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Naive,purchasing_power,2026-08-01,12,0.780000,0.760000,0.810000,0.740000,-0.040000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Naive,purchasing_power,2026-08-01,12,0.780000,0.760000,0.810000,0.730000,-0.050000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Seasonal Naive,cpi,2025-09-01,1,124.500000,120.482893,128.517107,127.200000,2.700000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Seasonal Naive,cpi,2025-10-01,2,125.000000,120.982893,129.017107,127.200000,2.200000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Seasonal Naive,cpi,2025-11-01,3,126.200000,122.182893,130.217107,127.600000,1.400000,Cordillera Administrative Region (CAR)
@@ -2312,9 +2312,9 @@ main_test,2025-08-01,Seasonal Naive,cpi,2026-02-01,6,126.800000,122.782893,130.8
 main_test,2025-08-01,Seasonal Naive,cpi,2026-03-01,7,126.500000,122.482893,130.517107,132.200000,5.700000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Seasonal Naive,cpi,2026-04-01,8,126.400000,122.382893,130.417107,136.000000,9.600000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Seasonal Naive,cpi,2026-05-01,9,126.800000,122.782893,130.817107,135.400000,8.600000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Seasonal Naive,cpi,2026-06-01,10,126.700000,122.682893,130.717107,134.900000,8.200000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Seasonal Naive,cpi,2026-07-01,11,126.600000,122.582893,130.617107,135.200000,8.600000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Seasonal Naive,cpi,2026-08-01,12,127.400000,123.382893,131.417107,136.000000,8.600000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Seasonal Naive,cpi,2026-06-01,10,126.700000,122.682893,130.717107,135.100000,8.400000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Seasonal Naive,cpi,2026-07-01,11,126.600000,122.582893,130.617107,135.300000,8.700000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Seasonal Naive,cpi,2026-08-01,12,127.400000,123.382893,131.417107,136.100000,8.700000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Seasonal Naive,inflation,2025-09-01,1,0.000000,-3.200000,3.200000,2.200000,2.200000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Seasonal Naive,inflation,2025-10-01,2,0.000000,-3.200000,3.200000,1.800000,1.800000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Seasonal Naive,inflation,2025-11-01,3,0.000000,-3.200000,3.200000,1.100000,1.100000,Cordillera Administrative Region (CAR)
@@ -2324,8 +2324,8 @@ main_test,2025-08-01,Seasonal Naive,inflation,2026-02-01,6,0.000000,-3.200000,3.
 main_test,2025-08-01,Seasonal Naive,inflation,2026-03-01,7,0.000000,-3.200000,3.200000,4.500000,4.500000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Seasonal Naive,inflation,2026-04-01,8,0.000000,-3.200000,3.200000,7.600000,7.600000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Seasonal Naive,inflation,2026-05-01,9,0.000000,-3.200000,3.200000,6.800000,6.800000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Seasonal Naive,inflation,2026-06-01,10,0.000000,-3.200000,3.200000,6.500000,6.500000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Seasonal Naive,inflation,2026-07-01,11,0.000000,-3.200000,3.200000,6.800000,6.800000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Seasonal Naive,inflation,2026-06-01,10,0.000000,-3.200000,3.200000,6.600000,6.600000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Seasonal Naive,inflation,2026-07-01,11,0.000000,-3.200000,3.200000,6.900000,6.900000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Seasonal Naive,inflation,2026-08-01,12,0.000000,-3.200000,3.200000,6.800000,6.800000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Seasonal Naive,purchasing_power,2025-09-01,1,0.800000,0.780000,0.830000,0.790000,-0.010000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Seasonal Naive,purchasing_power,2025-10-01,2,0.800000,0.780000,0.830000,0.790000,-0.010000,Cordillera Administrative Region (CAR)
@@ -2338,7 +2338,7 @@ main_test,2025-08-01,Seasonal Naive,purchasing_power,2026-04-01,8,0.790000,0.770
 main_test,2025-08-01,Seasonal Naive,purchasing_power,2026-05-01,9,0.790000,0.760000,0.810000,0.740000,-0.050000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Seasonal Naive,purchasing_power,2026-06-01,10,0.790000,0.770000,0.820000,0.740000,-0.050000,Cordillera Administrative Region (CAR)
 main_test,2025-08-01,Seasonal Naive,purchasing_power,2026-07-01,11,0.790000,0.770000,0.820000,0.740000,-0.050000,Cordillera Administrative Region (CAR)
-main_test,2025-08-01,Seasonal Naive,purchasing_power,2026-08-01,12,0.780000,0.760000,0.810000,0.740000,-0.040000,Cordillera Administrative Region (CAR)
+main_test,2025-08-01,Seasonal Naive,purchasing_power,2026-08-01,12,0.780000,0.760000,0.810000,0.730000,-0.050000,Cordillera Administrative Region (CAR)
 rolling_origin,2022-08-01,ARIMA,cpi,2022-09-01,1,116.342353,115.621939,117.062768,116.900000,0.557647,Cordillera Administrative Region (CAR)
 rolling_origin,2022-08-01,ARIMA,cpi,2022-10-01,2,116.678420,115.360029,117.996811,117.800000,1.121580,Cordillera Administrative Region (CAR)
 rolling_origin,2022-08-01,ARIMA,cpi,2022-11-01,3,117.014486,115.294802,118.734171,119.400000,2.385514,Cordillera Administrative Region (CAR)
@@ -7570,7 +7570,7 @@ main_test,2025-08-01,ARIMA,cpi,2026-04-01,8,138.326975,133.993339,142.660611,142
 main_test,2025-08-01,ARIMA,cpi,2026-05-01,9,138.739074,134.125540,143.352607,141.900000,3.160926,MIMAROPA Region
 main_test,2025-08-01,ARIMA,cpi,2026-06-01,10,139.151172,134.273777,144.028568,142.100000,2.948828,MIMAROPA Region
 main_test,2025-08-01,ARIMA,cpi,2026-07-01,11,139.563271,134.435574,144.690968,142.000000,2.436729,MIMAROPA Region
-main_test,2025-08-01,ARIMA,cpi,2026-08-01,12,139.975369,134.609033,145.341706,142.400000,2.424631,MIMAROPA Region
+main_test,2025-08-01,ARIMA,cpi,2026-08-01,12,139.975369,134.609033,145.341706,142.300000,2.324631,MIMAROPA Region
 main_test,2025-08-01,ARIMA,inflation,2025-09-01,1,1.900000,1.100000,2.800000,1.800000,-0.100000,MIMAROPA Region
 main_test,2025-08-01,ARIMA,inflation,2025-10-01,2,2.200000,0.800000,3.700000,1.700000,-0.500000,MIMAROPA Region
 main_test,2025-08-01,ARIMA,inflation,2025-11-01,3,2.200000,0.300000,4.100000,1.600000,-0.600000,MIMAROPA Region
@@ -7582,7 +7582,7 @@ main_test,2025-08-01,ARIMA,inflation,2026-04-01,8,3.200000,-0.100000,6.400000,5.
 main_test,2025-08-01,ARIMA,inflation,2026-05-01,9,3.600000,0.200000,7.100000,6.000000,2.400000,MIMAROPA Region
 main_test,2025-08-01,ARIMA,inflation,2026-06-01,10,3.500000,-0.200000,7.100000,5.700000,2.200000,MIMAROPA Region
 main_test,2025-08-01,ARIMA,inflation,2026-07-01,11,3.500000,-0.300000,7.300000,5.300000,1.800000,MIMAROPA Region
-main_test,2025-08-01,ARIMA,inflation,2026-08-01,12,3.600000,-0.400000,7.600000,5.400000,1.800000,MIMAROPA Region
+main_test,2025-08-01,ARIMA,inflation,2026-08-01,12,3.600000,-0.400000,7.600000,5.300000,1.700000,MIMAROPA Region
 main_test,2025-08-01,ARIMA,purchasing_power,2025-09-01,1,0.740000,0.730000,0.740000,0.740000,0.000000,MIMAROPA Region
 main_test,2025-08-01,ARIMA,purchasing_power,2025-10-01,2,0.740000,0.730000,0.750000,0.740000,0.000000,MIMAROPA Region
 main_test,2025-08-01,ARIMA,purchasing_power,2025-11-01,3,0.730000,0.720000,0.750000,0.740000,0.010000,MIMAROPA Region
@@ -7606,7 +7606,7 @@ main_test,2025-08-01,Linear Regression,cpi,2026-04-01,8,141.022025,137.389417,14
 main_test,2025-08-01,Linear Regression,cpi,2026-05-01,9,141.477943,137.842470,145.113415,141.900000,0.422057,MIMAROPA Region
 main_test,2025-08-01,Linear Regression,cpi,2026-06-01,10,141.933860,138.295473,145.572248,142.100000,0.166140,MIMAROPA Region
 main_test,2025-08-01,Linear Regression,cpi,2026-07-01,11,142.389778,138.748424,146.031131,142.000000,-0.389778,MIMAROPA Region
-main_test,2025-08-01,Linear Regression,cpi,2026-08-01,12,142.845695,139.201325,146.490065,142.400000,-0.445695,MIMAROPA Region
+main_test,2025-08-01,Linear Regression,cpi,2026-08-01,12,142.845695,139.201325,146.490065,142.300000,-0.545695,MIMAROPA Region
 main_test,2025-08-01,Linear Regression,inflation,2025-09-01,1,3.700000,1.000000,6.400000,1.800000,-1.900000,MIMAROPA Region
 main_test,2025-08-01,Linear Regression,inflation,2025-10-01,2,4.100000,1.300000,6.800000,1.700000,-2.400000,MIMAROPA Region
 main_test,2025-08-01,Linear Regression,inflation,2025-11-01,3,4.100000,1.400000,6.800000,1.600000,-2.500000,MIMAROPA Region
@@ -7618,7 +7618,7 @@ main_test,2025-08-01,Linear Regression,inflation,2026-04-01,8,5.200000,2.500000,
 main_test,2025-08-01,Linear Regression,inflation,2026-05-01,9,5.700000,2.900000,8.400000,6.000000,0.300000,MIMAROPA Region
 main_test,2025-08-01,Linear Regression,inflation,2026-06-01,10,5.500000,2.800000,8.200000,5.700000,0.200000,MIMAROPA Region
 main_test,2025-08-01,Linear Regression,inflation,2026-07-01,11,5.600000,2.900000,8.300000,5.300000,-0.300000,MIMAROPA Region
-main_test,2025-08-01,Linear Regression,inflation,2026-08-01,12,5.700000,3.000000,8.400000,5.400000,-0.300000,MIMAROPA Region
+main_test,2025-08-01,Linear Regression,inflation,2026-08-01,12,5.700000,3.000000,8.400000,5.300000,-0.400000,MIMAROPA Region
 main_test,2025-08-01,Linear Regression,purchasing_power,2025-09-01,1,0.730000,0.710000,0.750000,0.740000,0.010000,MIMAROPA Region
 main_test,2025-08-01,Linear Regression,purchasing_power,2025-10-01,2,0.720000,0.700000,0.740000,0.740000,0.020000,MIMAROPA Region
 main_test,2025-08-01,Linear Regression,purchasing_power,2025-11-01,3,0.720000,0.700000,0.740000,0.740000,0.020000,MIMAROPA Region
@@ -7642,7 +7642,7 @@ main_test,2025-08-01,Moving Average,cpi,2026-04-01,8,134.833333,135.368333,142.7
 main_test,2025-08-01,Moving Average,cpi,2026-05-01,9,134.833333,136.033333,143.766667,141.900000,7.066667,MIMAROPA Region
 main_test,2025-08-01,Moving Average,cpi,2026-06-01,10,134.833333,136.425000,144.442500,142.100000,7.266667,MIMAROPA Region
 main_test,2025-08-01,Moving Average,cpi,2026-07-01,11,134.833333,136.498333,145.078333,142.000000,7.166667,MIMAROPA Region
-main_test,2025-08-01,Moving Average,cpi,2026-08-01,12,134.833333,136.697500,145.758333,142.400000,7.566667,MIMAROPA Region
+main_test,2025-08-01,Moving Average,cpi,2026-08-01,12,134.833333,136.697500,145.758333,142.300000,7.466667,MIMAROPA Region
 main_test,2025-08-01,Moving Average,inflation,2025-09-01,1,1.500000,1.100000,3.500000,1.800000,0.300000,MIMAROPA Region
 main_test,2025-08-01,Moving Average,inflation,2025-10-01,2,1.500000,1.000000,4.200000,1.700000,0.200000,MIMAROPA Region
 main_test,2025-08-01,Moving Average,inflation,2025-11-01,3,1.200000,0.600000,4.600000,1.600000,0.400000,MIMAROPA Region
@@ -7654,7 +7654,7 @@ main_test,2025-08-01,Moving Average,inflation,2026-04-01,8,0.500000,0.900000,6.4
 main_test,2025-08-01,Moving Average,inflation,2026-05-01,9,0.700000,1.600000,7.400000,6.000000,5.300000,MIMAROPA Region
 main_test,2025-08-01,Moving Average,inflation,2026-06-01,10,0.200000,1.400000,7.400000,5.700000,5.500000,MIMAROPA Region
 main_test,2025-08-01,Moving Average,inflation,2026-07-01,11,-0.000000,1.200000,7.500000,5.300000,5.300000,MIMAROPA Region
-main_test,2025-08-01,Moving Average,inflation,2026-08-01,12,-0.200000,1.200000,7.900000,5.400000,5.600000,MIMAROPA Region
+main_test,2025-08-01,Moving Average,inflation,2026-08-01,12,-0.200000,1.200000,7.900000,5.300000,5.500000,MIMAROPA Region
 main_test,2025-08-01,Moving Average,purchasing_power,2025-09-01,1,0.740000,0.730000,0.740000,0.740000,0.000000,MIMAROPA Region
 main_test,2025-08-01,Moving Average,purchasing_power,2025-10-01,2,0.740000,0.720000,0.750000,0.740000,0.000000,MIMAROPA Region
 main_test,2025-08-01,Moving Average,purchasing_power,2025-11-01,3,0.740000,0.720000,0.750000,0.740000,0.000000,MIMAROPA Region
@@ -7678,7 +7678,7 @@ main_test,2025-08-01,Naive,cpi,2026-04-01,8,135.100000,131.660143,138.539857,142
 main_test,2025-08-01,Naive,cpi,2026-05-01,9,135.100000,131.451481,138.748519,141.900000,6.800000,MIMAROPA Region
 main_test,2025-08-01,Naive,cpi,2026-06-01,10,135.100000,131.254123,138.945877,142.100000,7.000000,MIMAROPA Region
 main_test,2025-08-01,Naive,cpi,2026-07-01,11,135.100000,131.066410,139.133590,142.000000,6.900000,MIMAROPA Region
-main_test,2025-08-01,Naive,cpi,2026-08-01,12,135.100000,130.887053,139.312947,142.400000,7.300000,MIMAROPA Region
+main_test,2025-08-01,Naive,cpi,2026-08-01,12,135.100000,130.887053,139.312947,142.300000,7.200000,MIMAROPA Region
 main_test,2025-08-01,Naive,inflation,2025-09-01,1,1.700000,0.700000,2.600000,1.800000,0.100000,MIMAROPA Region
 main_test,2025-08-01,Naive,inflation,2025-10-01,2,1.700000,0.400000,2.900000,1.700000,0.000000,MIMAROPA Region
 main_test,2025-08-01,Naive,inflation,2025-11-01,3,1.400000,-0.200000,2.900000,1.600000,0.200000,MIMAROPA Region
@@ -7690,7 +7690,7 @@ main_test,2025-08-01,Naive,inflation,2026-04-01,8,0.700000,-1.800000,3.300000,5.
 main_test,2025-08-01,Naive,inflation,2026-05-01,9,0.900000,-1.800000,3.600000,6.000000,5.100000,MIMAROPA Region
 main_test,2025-08-01,Naive,inflation,2026-06-01,10,0.400000,-2.400000,3.300000,5.700000,5.300000,MIMAROPA Region
 main_test,2025-08-01,Naive,inflation,2026-07-01,11,0.100000,-2.800000,3.100000,5.300000,5.200000,MIMAROPA Region
-main_test,2025-08-01,Naive,inflation,2026-08-01,12,0.000000,-3.100000,3.100000,5.400000,5.400000,MIMAROPA Region
+main_test,2025-08-01,Naive,inflation,2026-08-01,12,0.000000,-3.100000,3.100000,5.300000,5.300000,MIMAROPA Region
 main_test,2025-08-01,Naive,purchasing_power,2025-09-01,1,0.740000,0.730000,0.750000,0.740000,0.000000,MIMAROPA Region
 main_test,2025-08-01,Naive,purchasing_power,2025-10-01,2,0.740000,0.730000,0.750000,0.740000,0.000000,MIMAROPA Region
 main_test,2025-08-01,Naive,purchasing_power,2025-11-01,3,0.740000,0.730000,0.750000,0.740000,0.000000,MIMAROPA Region
@@ -7714,7 +7714,7 @@ main_test,2025-08-01,Seasonal Naive,cpi,2026-04-01,8,134.100000,129.574623,138.6
 main_test,2025-08-01,Seasonal Naive,cpi,2026-05-01,9,133.900000,129.374623,138.425377,141.900000,8.000000,MIMAROPA Region
 main_test,2025-08-01,Seasonal Naive,cpi,2026-06-01,10,134.500000,129.974623,139.025377,142.100000,7.600000,MIMAROPA Region
 main_test,2025-08-01,Seasonal Naive,cpi,2026-07-01,11,134.900000,130.374623,139.425377,142.000000,7.100000,MIMAROPA Region
-main_test,2025-08-01,Seasonal Naive,cpi,2026-08-01,12,135.100000,130.574623,139.625377,142.400000,7.300000,MIMAROPA Region
+main_test,2025-08-01,Seasonal Naive,cpi,2026-08-01,12,135.100000,130.574623,139.625377,142.300000,7.200000,MIMAROPA Region
 main_test,2025-08-01,Seasonal Naive,inflation,2025-09-01,1,0.000000,-3.400000,3.400000,1.800000,1.800000,MIMAROPA Region
 main_test,2025-08-01,Seasonal Naive,inflation,2025-10-01,2,0.000000,-3.400000,3.400000,1.700000,1.700000,MIMAROPA Region
 main_test,2025-08-01,Seasonal Naive,inflation,2025-11-01,3,0.000000,-3.400000,3.400000,1.600000,1.600000,MIMAROPA Region
@@ -7726,7 +7726,7 @@ main_test,2025-08-01,Seasonal Naive,inflation,2026-04-01,8,0.000000,-3.400000,3.
 main_test,2025-08-01,Seasonal Naive,inflation,2026-05-01,9,0.000000,-3.400000,3.400000,6.000000,6.000000,MIMAROPA Region
 main_test,2025-08-01,Seasonal Naive,inflation,2026-06-01,10,0.000000,-3.400000,3.400000,5.700000,5.700000,MIMAROPA Region
 main_test,2025-08-01,Seasonal Naive,inflation,2026-07-01,11,0.000000,-3.400000,3.400000,5.300000,5.300000,MIMAROPA Region
-main_test,2025-08-01,Seasonal Naive,inflation,2026-08-01,12,0.000000,-3.300000,3.300000,5.400000,5.400000,MIMAROPA Region
+main_test,2025-08-01,Seasonal Naive,inflation,2026-08-01,12,0.000000,-3.300000,3.300000,5.300000,5.300000,MIMAROPA Region
 main_test,2025-08-01,Seasonal Naive,purchasing_power,2025-09-01,1,0.750000,0.730000,0.780000,0.740000,-0.010000,MIMAROPA Region
 main_test,2025-08-01,Seasonal Naive,purchasing_power,2025-10-01,2,0.750000,0.730000,0.780000,0.740000,-0.010000,MIMAROPA Region
 main_test,2025-08-01,Seasonal Naive,purchasing_power,2025-11-01,3,0.750000,0.730000,0.780000,0.740000,-0.010000,MIMAROPA Region
@@ -8650,7 +8650,7 @@ main_test,2025-08-01,ARIMA,cpi,2026-04-01,8,136.021433,131.719372,140.323494,142
 main_test,2025-08-01,ARIMA,cpi,2026-05-01,9,136.413763,131.838404,140.989122,142.700000,6.286237,Region V (Bicol Region)
 main_test,2025-08-01,ARIMA,cpi,2026-06-01,10,136.806094,131.972866,141.639321,142.700000,5.893906,Region V (Bicol Region)
 main_test,2025-08-01,ARIMA,cpi,2026-07-01,11,137.198424,132.120406,142.276442,142.900000,5.701576,Region V (Bicol Region)
-main_test,2025-08-01,ARIMA,cpi,2026-08-01,12,137.590755,132.279216,142.902294,143.300000,5.709245,Region V (Bicol Region)
+main_test,2025-08-01,ARIMA,cpi,2026-08-01,12,137.590755,132.279216,142.902294,143.200000,5.609245,Region V (Bicol Region)
 main_test,2025-08-01,ARIMA,inflation,2025-09-01,1,1.100000,0.200000,2.100000,1.100000,0.000000,Region V (Bicol Region)
 main_test,2025-08-01,ARIMA,inflation,2025-10-01,2,1.100000,-0.400000,2.600000,0.800000,-0.300000,Region V (Bicol Region)
 main_test,2025-08-01,ARIMA,inflation,2025-11-01,3,1.100000,-0.800000,3.000000,0.600000,-0.500000,Region V (Bicol Region)
@@ -8686,7 +8686,7 @@ main_test,2025-08-01,Linear Regression,cpi,2026-04-01,8,139.800658,136.412542,14
 main_test,2025-08-01,Linear Regression,cpi,2026-05-01,9,140.245043,136.854255,143.635830,142.700000,2.454957,Region V (Bicol Region)
 main_test,2025-08-01,Linear Regression,cpi,2026-06-01,10,140.689427,137.295920,144.082934,142.700000,2.010573,Region V (Bicol Region)
 main_test,2025-08-01,Linear Regression,cpi,2026-07-01,11,141.133812,137.737539,144.530085,142.900000,1.766188,Region V (Bicol Region)
-main_test,2025-08-01,Linear Regression,cpi,2026-08-01,12,141.578196,138.179110,144.977282,143.300000,1.721804,Region V (Bicol Region)
+main_test,2025-08-01,Linear Regression,cpi,2026-08-01,12,141.578196,138.179110,144.977282,143.200000,1.621804,Region V (Bicol Region)
 main_test,2025-08-01,Linear Regression,inflation,2025-09-01,1,3.700000,1.200000,6.300000,1.100000,-2.600000,Region V (Bicol Region)
 main_test,2025-08-01,Linear Regression,inflation,2025-10-01,2,3.700000,1.200000,6.300000,0.800000,-2.900000,Region V (Bicol Region)
 main_test,2025-08-01,Linear Regression,inflation,2025-11-01,3,3.800000,1.200000,6.300000,0.600000,-3.200000,Region V (Bicol Region)
@@ -8722,7 +8722,7 @@ main_test,2025-08-01,Moving Average,cpi,2026-04-01,8,132.866667,133.400000,140.9
 main_test,2025-08-01,Moving Average,cpi,2026-05-01,9,132.866667,133.400000,141.000000,142.700000,9.833333,Region V (Bicol Region)
 main_test,2025-08-01,Moving Average,cpi,2026-06-01,10,132.866667,133.885000,140.932500,142.700000,9.833333,Region V (Bicol Region)
 main_test,2025-08-01,Moving Average,cpi,2026-07-01,11,132.866667,134.165000,141.501667,142.900000,10.033333,Region V (Bicol Region)
-main_test,2025-08-01,Moving Average,cpi,2026-08-01,12,132.866667,134.170000,142.053333,143.300000,10.433333,Region V (Bicol Region)
+main_test,2025-08-01,Moving Average,cpi,2026-08-01,12,132.866667,134.170000,142.053333,143.200000,10.333333,Region V (Bicol Region)
 main_test,2025-08-01,Moving Average,inflation,2025-09-01,1,0.800000,0.400000,3.200000,1.100000,0.300000,Region V (Bicol Region)
 main_test,2025-08-01,Moving Average,inflation,2025-10-01,2,0.500000,-0.100000,3.500000,0.800000,0.300000,Region V (Bicol Region)
 main_test,2025-08-01,Moving Average,inflation,2025-11-01,3,0.200000,-0.300000,3.700000,0.600000,0.400000,Region V (Bicol Region)
@@ -8758,7 +8758,7 @@ main_test,2025-08-01,Naive,cpi,2026-04-01,8,133.000000,129.356483,136.643517,142
 main_test,2025-08-01,Naive,cpi,2026-05-01,9,133.000000,129.135466,136.864534,142.700000,9.700000,Region V (Bicol Region)
 main_test,2025-08-01,Naive,cpi,2026-06-01,10,133.000000,128.926424,137.073576,142.700000,9.700000,Region V (Bicol Region)
 main_test,2025-08-01,Naive,cpi,2026-07-01,11,133.000000,128.727597,137.272403,142.900000,9.900000,Region V (Bicol Region)
-main_test,2025-08-01,Naive,cpi,2026-08-01,12,133.000000,128.537621,137.462379,143.300000,10.300000,Region V (Bicol Region)
+main_test,2025-08-01,Naive,cpi,2026-08-01,12,133.000000,128.537621,137.462379,143.200000,10.200000,Region V (Bicol Region)
 main_test,2025-08-01,Naive,inflation,2025-09-01,1,0.900000,-0.100000,1.900000,1.100000,0.200000,Region V (Bicol Region)
 main_test,2025-08-01,Naive,inflation,2025-10-01,2,0.600000,-0.800000,2.000000,0.800000,0.200000,Region V (Bicol Region)
 main_test,2025-08-01,Naive,inflation,2025-11-01,3,0.300000,-1.400000,2.000000,0.600000,0.300000,Region V (Bicol Region)
@@ -8794,7 +8794,7 @@ main_test,2025-08-01,Seasonal Naive,cpi,2026-04-01,8,132.400000,128.206878,136.5
 main_test,2025-08-01,Seasonal Naive,cpi,2026-05-01,9,132.900000,128.706878,137.093122,142.700000,9.800000,Region V (Bicol Region)
 main_test,2025-08-01,Seasonal Naive,cpi,2026-06-01,10,132.600000,128.406878,136.793122,142.700000,10.100000,Region V (Bicol Region)
 main_test,2025-08-01,Seasonal Naive,cpi,2026-07-01,11,133.000000,128.806878,137.193122,142.900000,9.900000,Region V (Bicol Region)
-main_test,2025-08-01,Seasonal Naive,cpi,2026-08-01,12,133.000000,128.806878,137.193122,143.300000,10.300000,Region V (Bicol Region)
+main_test,2025-08-01,Seasonal Naive,cpi,2026-08-01,12,133.000000,128.806878,137.193122,143.200000,10.200000,Region V (Bicol Region)
 main_test,2025-08-01,Seasonal Naive,inflation,2025-09-01,1,0.000000,-3.200000,3.200000,1.100000,1.100000,Region V (Bicol Region)
 main_test,2025-08-01,Seasonal Naive,inflation,2025-10-01,2,0.000000,-3.200000,3.200000,0.800000,0.800000,Region V (Bicol Region)
 main_test,2025-08-01,Seasonal Naive,inflation,2025-11-01,3,0.000000,-3.200000,3.200000,0.600000,0.600000,Region V (Bicol Region)
@@ -11890,7 +11890,7 @@ main_test,2025-08-01,ARIMA,cpi,2026-04-01,8,125.938191,122.230777,129.645605,134
 main_test,2025-08-01,ARIMA,cpi,2026-05-01,9,126.163082,122.230775,130.095388,134.400000,8.236918,Region VII (Central Visayas)
 main_test,2025-08-01,ARIMA,cpi,2026-06-01,10,126.435786,122.290770,130.580801,133.800000,7.364214,Region VII (Central Visayas)
 main_test,2025-08-01,ARIMA,cpi,2026-07-01,11,126.899744,122.552416,131.247072,133.200000,6.300256,Region VII (Central Visayas)
-main_test,2025-08-01,ARIMA,cpi,2026-08-01,12,127.459330,122.918693,131.999966,133.900000,6.440670,Region VII (Central Visayas)
+main_test,2025-08-01,ARIMA,cpi,2026-08-01,12,127.459330,122.918693,131.999966,133.800000,6.340670,Region VII (Central Visayas)
 main_test,2025-08-01,ARIMA,inflation,2025-09-01,1,3.900000,2.800000,5.000000,4.100000,0.200000,Region VII (Central Visayas)
 main_test,2025-08-01,ARIMA,inflation,2025-10-01,2,3.100000,1.600000,4.600000,2.600000,-0.500000,Region VII (Central Visayas)
 main_test,2025-08-01,ARIMA,inflation,2025-11-01,3,3.400000,1.500000,5.200000,3.300000,-0.100000,Region VII (Central Visayas)
@@ -11902,7 +11902,7 @@ main_test,2025-08-01,ARIMA,inflation,2026-04-01,8,3.800000,0.800000,6.900000,10.
 main_test,2025-08-01,ARIMA,inflation,2026-05-01,9,4.000000,0.800000,7.300000,10.800000,6.800000,Region VII (Central Visayas)
 main_test,2025-08-01,ARIMA,inflation,2026-06-01,10,4.100000,0.700000,7.500000,10.100000,6.000000,Region VII (Central Visayas)
 main_test,2025-08-01,ARIMA,inflation,2026-07-01,11,3.600000,0.000000,7.100000,8.700000,5.100000,Region VII (Central Visayas)
-main_test,2025-08-01,ARIMA,inflation,2026-08-01,12,2.900000,-0.800000,6.500000,8.100000,5.200000,Region VII (Central Visayas)
+main_test,2025-08-01,ARIMA,inflation,2026-08-01,12,2.900000,-0.800000,6.500000,8.000000,5.100000,Region VII (Central Visayas)
 main_test,2025-08-01,ARIMA,purchasing_power,2025-09-01,1,0.810000,0.800000,0.820000,0.810000,0.000000,Region VII (Central Visayas)
 main_test,2025-08-01,ARIMA,purchasing_power,2025-10-01,2,0.800000,0.790000,0.820000,0.810000,0.010000,Region VII (Central Visayas)
 main_test,2025-08-01,ARIMA,purchasing_power,2025-11-01,3,0.800000,0.790000,0.820000,0.800000,0.000000,Region VII (Central Visayas)
@@ -11926,7 +11926,7 @@ main_test,2025-08-01,Linear Regression,cpi,2026-04-01,8,125.165202,120.832796,12
 main_test,2025-08-01,Linear Regression,cpi,2026-05-01,9,125.463272,121.127449,129.799094,134.400000,8.936728,Region VII (Central Visayas)
 main_test,2025-08-01,Linear Regression,cpi,2026-06-01,10,125.761341,121.422042,130.100640,133.800000,8.038659,Region VII (Central Visayas)
 main_test,2025-08-01,Linear Regression,cpi,2026-07-01,11,126.059411,121.716574,130.402247,133.200000,7.140589,Region VII (Central Visayas)
-main_test,2025-08-01,Linear Regression,cpi,2026-08-01,12,126.357480,122.011046,130.703914,133.900000,7.542520,Region VII (Central Visayas)
+main_test,2025-08-01,Linear Regression,cpi,2026-08-01,12,126.357480,122.011046,130.703914,133.800000,7.442520,Region VII (Central Visayas)
 main_test,2025-08-01,Linear Regression,inflation,2025-09-01,1,3.300000,-0.400000,6.900000,4.100000,0.800000,Region VII (Central Visayas)
 main_test,2025-08-01,Linear Regression,inflation,2025-10-01,2,2.200000,-1.400000,5.800000,2.600000,0.400000,Region VII (Central Visayas)
 main_test,2025-08-01,Linear Regression,inflation,2025-11-01,3,2.500000,-1.000000,6.100000,3.300000,0.800000,Region VII (Central Visayas)
@@ -11938,7 +11938,7 @@ main_test,2025-08-01,Linear Regression,inflation,2026-04-01,8,3.200000,-0.400000
 main_test,2025-08-01,Linear Regression,inflation,2026-05-01,9,3.400000,-0.100000,7.000000,10.800000,7.400000,Region VII (Central Visayas)
 main_test,2025-08-01,Linear Regression,inflation,2026-06-01,10,3.500000,-0.100000,7.100000,10.100000,6.600000,Region VII (Central Visayas)
 main_test,2025-08-01,Linear Regression,inflation,2026-07-01,11,2.900000,-0.600000,6.500000,8.700000,5.800000,Region VII (Central Visayas)
-main_test,2025-08-01,Linear Regression,inflation,2026-08-01,12,2.000000,-1.500000,5.500000,8.100000,6.100000,Region VII (Central Visayas)
+main_test,2025-08-01,Linear Regression,inflation,2026-08-01,12,2.000000,-1.500000,5.500000,8.000000,6.000000,Region VII (Central Visayas)
 main_test,2025-08-01,Linear Regression,purchasing_power,2025-09-01,1,0.810000,0.780000,0.840000,0.810000,0.000000,Region VII (Central Visayas)
 main_test,2025-08-01,Linear Regression,purchasing_power,2025-10-01,2,0.810000,0.780000,0.840000,0.810000,0.000000,Region VII (Central Visayas)
 main_test,2025-08-01,Linear Regression,purchasing_power,2025-11-01,3,0.810000,0.780000,0.840000,0.800000,-0.010000,Region VII (Central Visayas)
@@ -11962,7 +11962,7 @@ main_test,2025-08-01,Moving Average,cpi,2026-04-01,8,122.633333,122.503333,129.6
 main_test,2025-08-01,Moving Average,cpi,2026-05-01,9,122.633333,122.600000,130.133333,134.400000,11.766667,Region VII (Central Visayas)
 main_test,2025-08-01,Moving Average,cpi,2026-06-01,10,122.633333,122.399167,130.505000,133.800000,11.166667,Region VII (Central Visayas)
 main_test,2025-08-01,Moving Average,cpi,2026-07-01,11,122.633333,122.688333,131.378333,133.200000,10.566667,Region VII (Central Visayas)
-main_test,2025-08-01,Moving Average,cpi,2026-08-01,12,122.633333,122.777500,131.838333,133.900000,11.266667,Region VII (Central Visayas)
+main_test,2025-08-01,Moving Average,cpi,2026-08-01,12,122.633333,122.777500,131.838333,133.800000,11.166667,Region VII (Central Visayas)
 main_test,2025-08-01,Moving Average,inflation,2025-09-01,1,2.900000,2.200000,4.700000,4.100000,1.200000,Region VII (Central Visayas)
 main_test,2025-08-01,Moving Average,inflation,2025-10-01,2,1.600000,0.800000,4.200000,2.600000,1.000000,Region VII (Central Visayas)
 main_test,2025-08-01,Moving Average,inflation,2025-11-01,3,1.700000,0.900000,4.900000,3.300000,1.600000,Region VII (Central Visayas)
@@ -11974,7 +11974,7 @@ main_test,2025-08-01,Moving Average,inflation,2026-04-01,8,1.100000,1.000000,6.9
 main_test,2025-08-01,Moving Average,inflation,2026-05-01,9,1.100000,1.100000,7.300000,10.800000,9.700000,Region VII (Central Visayas)
 main_test,2025-08-01,Moving Average,inflation,2026-06-01,10,0.900000,0.700000,7.400000,10.100000,9.200000,Region VII (Central Visayas)
 main_test,2025-08-01,Moving Average,inflation,2026-07-01,11,0.100000,0.200000,7.200000,8.700000,8.600000,Region VII (Central Visayas)
-main_test,2025-08-01,Moving Average,inflation,2026-08-01,12,-1.000000,-0.900000,6.400000,8.100000,9.100000,Region VII (Central Visayas)
+main_test,2025-08-01,Moving Average,inflation,2026-08-01,12,-1.000000,-0.900000,6.400000,8.000000,9.000000,Region VII (Central Visayas)
 main_test,2025-08-01,Moving Average,purchasing_power,2025-09-01,1,0.820000,0.800000,0.820000,0.810000,-0.010000,Region VII (Central Visayas)
 main_test,2025-08-01,Moving Average,purchasing_power,2025-10-01,2,0.820000,0.800000,0.820000,0.810000,-0.010000,Region VII (Central Visayas)
 main_test,2025-08-01,Moving Average,purchasing_power,2025-11-01,3,0.820000,0.790000,0.820000,0.800000,-0.020000,Region VII (Central Visayas)
@@ -11998,7 +11998,7 @@ main_test,2025-08-01,Naive,cpi,2026-04-01,8,123.900000,120.063325,127.736675,134
 main_test,2025-08-01,Naive,cpi,2026-05-01,9,123.900000,119.830592,127.969408,134.400000,10.500000,Region VII (Central Visayas)
 main_test,2025-08-01,Naive,cpi,2026-06-01,10,123.900000,119.610467,128.189533,133.800000,9.900000,Region VII (Central Visayas)
 main_test,2025-08-01,Naive,cpi,2026-07-01,11,123.900000,119.401100,128.398900,133.200000,9.300000,Region VII (Central Visayas)
-main_test,2025-08-01,Naive,cpi,2026-08-01,12,123.900000,119.201052,128.598948,133.900000,10.000000,Region VII (Central Visayas)
+main_test,2025-08-01,Naive,cpi,2026-08-01,12,123.900000,119.201052,128.598948,133.800000,9.900000,Region VII (Central Visayas)
 main_test,2025-08-01,Naive,inflation,2025-09-01,1,3.900000,2.800000,5.100000,4.100000,0.200000,Region VII (Central Visayas)
 main_test,2025-08-01,Naive,inflation,2025-10-01,2,2.700000,1.100000,4.200000,2.600000,-0.100000,Region VII (Central Visayas)
 main_test,2025-08-01,Naive,inflation,2025-11-01,3,2.700000,0.800000,4.700000,3.300000,0.600000,Region VII (Central Visayas)
@@ -12010,7 +12010,7 @@ main_test,2025-08-01,Naive,inflation,2026-04-01,8,2.100000,-1.000000,5.300000,10
 main_test,2025-08-01,Naive,inflation,2026-05-01,9,2.100000,-1.200000,5.500000,10.800000,8.700000,Region VII (Central Visayas)
 main_test,2025-08-01,Naive,inflation,2026-06-01,10,2.000000,-1.600000,5.500000,10.100000,8.100000,Region VII (Central Visayas)
 main_test,2025-08-01,Naive,inflation,2026-07-01,11,1.100000,-2.500000,4.800000,8.700000,7.600000,Region VII (Central Visayas)
-main_test,2025-08-01,Naive,inflation,2026-08-01,12,0.000000,-3.800000,3.800000,8.100000,8.100000,Region VII (Central Visayas)
+main_test,2025-08-01,Naive,inflation,2026-08-01,12,0.000000,-3.800000,3.800000,8.000000,8.000000,Region VII (Central Visayas)
 main_test,2025-08-01,Naive,purchasing_power,2025-09-01,1,0.810000,0.800000,0.820000,0.810000,0.000000,Region VII (Central Visayas)
 main_test,2025-08-01,Naive,purchasing_power,2025-10-01,2,0.810000,0.790000,0.820000,0.810000,0.000000,Region VII (Central Visayas)
 main_test,2025-08-01,Naive,purchasing_power,2025-11-01,3,0.810000,0.790000,0.820000,0.800000,-0.010000,Region VII (Central Visayas)
@@ -12034,7 +12034,7 @@ main_test,2025-08-01,Seasonal Naive,cpi,2026-04-01,8,121.300000,116.653953,125.9
 main_test,2025-08-01,Seasonal Naive,cpi,2026-05-01,9,121.300000,116.653953,125.946047,134.400000,13.100000,Region VII (Central Visayas)
 main_test,2025-08-01,Seasonal Naive,cpi,2026-06-01,10,121.500000,116.853953,126.146047,133.800000,12.300000,Region VII (Central Visayas)
 main_test,2025-08-01,Seasonal Naive,cpi,2026-07-01,11,122.500000,117.853953,127.146047,133.200000,10.700000,Region VII (Central Visayas)
-main_test,2025-08-01,Seasonal Naive,cpi,2026-08-01,12,123.900000,119.253953,128.546047,133.900000,10.000000,Region VII (Central Visayas)
+main_test,2025-08-01,Seasonal Naive,cpi,2026-08-01,12,123.900000,119.253953,128.546047,133.800000,9.900000,Region VII (Central Visayas)
 main_test,2025-08-01,Seasonal Naive,inflation,2025-09-01,1,0.000000,-3.900000,3.900000,4.100000,4.100000,Region VII (Central Visayas)
 main_test,2025-08-01,Seasonal Naive,inflation,2025-10-01,2,0.000000,-3.800000,3.800000,2.600000,2.600000,Region VII (Central Visayas)
 main_test,2025-08-01,Seasonal Naive,inflation,2025-11-01,3,0.000000,-3.900000,3.900000,3.300000,3.300000,Region VII (Central Visayas)
@@ -12046,7 +12046,7 @@ main_test,2025-08-01,Seasonal Naive,inflation,2026-04-01,8,0.000000,-3.800000,3.
 main_test,2025-08-01,Seasonal Naive,inflation,2026-05-01,9,0.000000,-3.800000,3.800000,10.800000,10.800000,Region VII (Central Visayas)
 main_test,2025-08-01,Seasonal Naive,inflation,2026-06-01,10,0.000000,-3.800000,3.800000,10.100000,10.100000,Region VII (Central Visayas)
 main_test,2025-08-01,Seasonal Naive,inflation,2026-07-01,11,0.000000,-3.800000,3.800000,8.700000,8.700000,Region VII (Central Visayas)
-main_test,2025-08-01,Seasonal Naive,inflation,2026-08-01,12,0.000000,-3.700000,3.700000,8.100000,8.100000,Region VII (Central Visayas)
+main_test,2025-08-01,Seasonal Naive,inflation,2026-08-01,12,0.000000,-3.700000,3.700000,8.000000,8.000000,Region VII (Central Visayas)
 main_test,2025-08-01,Seasonal Naive,purchasing_power,2025-09-01,1,0.840000,0.810000,0.870000,0.810000,-0.030000,Region VII (Central Visayas)
 main_test,2025-08-01,Seasonal Naive,purchasing_power,2025-10-01,2,0.830000,0.800000,0.860000,0.810000,-0.020000,Region VII (Central Visayas)
 main_test,2025-08-01,Seasonal Naive,purchasing_power,2025-11-01,3,0.830000,0.800000,0.860000,0.800000,-0.030000,Region VII (Central Visayas)

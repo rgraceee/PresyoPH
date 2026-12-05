@@ -299,36 +299,36 @@ National Capital Region (NCR),rolling_average,mean of five folds,Naive,purchasin
 National Capital Region (NCR),rolling_average,mean of five folds,Seasonal Naive,cpi,4.725201,4.845389,3.933473,,False,False
 National Capital Region (NCR),rolling_average,mean of five folds,Seasonal Naive,inflation,4.140000,4.256056,100.000000,,False,False
 National Capital Region (NCR),rolling_average,mean of five folds,Seasonal Naive,purchasing_power,0.035000,0.036080,4.203773,,False,False
-Cordillera Administrative Region (CAR),pooled,all six origins,ARIMA,cpi,1.251270,1.636461,0.993117,72.000000,True,True
-Cordillera Administrative Region (CAR),pooled,all six origins,ARIMA,inflation,1.043056,1.351388,28.962021,72.000000,True,True
-Cordillera Administrative Region (CAR),pooled,all six origins,ARIMA,purchasing_power,0.007361,0.009930,0.926453,72.000000,True,True
-Cordillera Administrative Region (CAR),pooled,all six origins,Linear Regression,cpi,2.259450,2.710923,1.828538,72.000000,False,True
-Cordillera Administrative Region (CAR),pooled,all six origins,Linear Regression,inflation,1.923611,2.332768,49.808975,72.000000,False,True
-Cordillera Administrative Region (CAR),pooled,all six origins,Linear Regression,purchasing_power,0.015278,0.019003,1.883546,72.000000,False,True
-Cordillera Administrative Region (CAR),pooled,all six origins,Moving Average,cpi,3.149074,3.754849,2.503619,72.000000,False,True
-Cordillera Administrative Region (CAR),pooled,all six origins,Moving Average,inflation,2.623611,3.096974,71.153171,72.000000,False,True
-Cordillera Administrative Region (CAR),pooled,all six origins,Moving Average,purchasing_power,0.020833,0.025055,2.610607,72.000000,False,True
-Cordillera Administrative Region (CAR),pooled,all six origins,Naive,cpi,2.702778,3.317881,2.145080,72.000000,False,True
-Cordillera Administrative Region (CAR),pooled,all six origins,Naive,inflation,2.244444,2.725140,59.973010,72.000000,False,True
-Cordillera Administrative Region (CAR),pooled,all six origins,Naive,purchasing_power,0.016389,0.019437,2.057342,72.000000,False,True
-Cordillera Administrative Region (CAR),pooled,all six origins,Seasonal Naive,cpi,4.584722,5.023155,3.684029,72.000000,False,True
-Cordillera Administrative Region (CAR),pooled,all six origins,Seasonal Naive,inflation,3.861111,4.248954,100.000000,72.000000,False,True
-Cordillera Administrative Region (CAR),pooled,all six origins,Seasonal Naive,purchasing_power,0.030833,0.033993,3.824517,72.000000,False,True
-Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),ARIMA,cpi,2.402568,2.924701,1.794612,12.000000,True,False
-Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),ARIMA,inflation,1.916667,2.329521,45.494368,12.000000,True,False
-Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),ARIMA,purchasing_power,0.012500,0.015546,1.666196,12.000000,True,False
-Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Linear Regression,cpi,2.107282,2.493443,1.582675,12.000000,False,False
-Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Linear Regression,inflation,1.683333,1.988299,48.626095,12.000000,False,False
-Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Linear Regression,purchasing_power,0.011667,0.014142,1.543644,12.000000,False,False
-Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Moving Average,cpi,4.900000,5.984842,3.652118,12.000000,False,False
-Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Moving Average,inflation,3.883333,4.734448,84.458907,12.000000,False,False
-Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Moving Average,purchasing_power,0.028333,0.034641,3.790838,12.000000,False,False
-Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Naive,cpi,4.466667,5.582861,3.324907,12.000000,False,False
-Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Naive,inflation,3.516667,4.412293,71.371749,12.000000,False,False
-Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Naive,purchasing_power,0.021667,0.027080,2.898971,12.000000,False,False
-Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,cpi,5.308333,6.137793,3.971366,12.000000,False,False
-Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,inflation,4.208333,4.860127,100.000000,12.000000,False,False
-Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,purchasing_power,0.028333,0.033417,3.780971,12.000000,False,False
+Cordillera Administrative Region (CAR),pooled,all six origins,ARIMA,cpi,1.256826,1.649433,0.997106,72.000000,True,True
+Cordillera Administrative Region (CAR),pooled,all six origins,ARIMA,inflation,1.045833,1.357438,28.985221,72.000000,True,True
+Cordillera Administrative Region (CAR),pooled,all six origins,ARIMA,purchasing_power,0.007500,0.010274,0.945993,72.000000,True,True
+Cordillera Administrative Region (CAR),pooled,all six origins,Linear Regression,cpi,2.265006,2.717045,1.832552,72.000000,False,True
+Cordillera Administrative Region (CAR),pooled,all six origins,Linear Regression,inflation,1.926389,2.335505,49.836189,72.000000,False,True
+Cordillera Administrative Region (CAR),pooled,all six origins,Linear Regression,purchasing_power,0.015417,0.019112,1.902829,72.000000,False,True
+Cordillera Administrative Region (CAR),pooled,all six origins,Moving Average,cpi,3.154630,3.767293,2.507468,72.000000,False,True
+Cordillera Administrative Region (CAR),pooled,all six origins,Moving Average,inflation,2.626389,3.102799,71.154411,72.000000,False,True
+Cordillera Administrative Region (CAR),pooled,all six origins,Moving Average,purchasing_power,0.020972,0.025359,2.630919,72.000000,False,True
+Cordillera Administrative Region (CAR),pooled,all six origins,Naive,cpi,2.708333,3.331124,2.148945,72.000000,False,True
+Cordillera Administrative Region (CAR),pooled,all six origins,Naive,inflation,2.247222,2.731351,59.976728,72.000000,False,True
+Cordillera Administrative Region (CAR),pooled,all six origins,Naive,purchasing_power,0.016528,0.019755,2.077396,72.000000,False,True
+Cordillera Administrative Region (CAR),pooled,all six origins,Seasonal Naive,cpi,4.590278,5.032519,3.687877,72.000000,False,True
+Cordillera Administrative Region (CAR),pooled,all six origins,Seasonal Naive,inflation,3.863889,4.253332,100.000000,72.000000,False,True
+Cordillera Administrative Region (CAR),pooled,all six origins,Seasonal Naive,purchasing_power,0.030972,0.034177,3.844571,72.000000,False,True
+Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),ARIMA,cpi,2.435902,2.968100,1.818546,12.000000,True,False
+Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),ARIMA,inflation,1.933333,2.350532,45.633565,12.000000,True,False
+Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),ARIMA,purchasing_power,0.013333,0.016833,1.783436,12.000000,True,False
+Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Linear Regression,cpi,2.140616,2.533106,1.606764,12.000000,False,False
+Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Linear Regression,inflation,1.700000,2.007486,48.789380,12.000000,False,False
+Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Linear Regression,purchasing_power,0.012500,0.015000,1.659342,12.000000,False,False
+Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Moving Average,cpi,4.933333,6.031584,3.675217,12.000000,False,False
+Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Moving Average,inflation,3.900000,4.757275,84.466344,12.000000,False,False
+Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Moving Average,purchasing_power,0.029167,0.035940,3.912707,12.000000,False,False
+Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Naive,cpi,4.500000,5.629979,3.348097,12.000000,False,False
+Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Naive,inflation,3.533333,4.435275,71.394061,12.000000,False,False
+Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Naive,purchasing_power,0.022500,0.028431,3.019297,12.000000,False,False
+Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,cpi,5.341667,6.183648,3.994456,12.000000,False,False
+Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,inflation,4.225000,4.883049,100.000000,12.000000,False,False
+Cordillera Administrative Region (CAR),main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,purchasing_power,0.029167,0.034521,3.901297,12.000000,False,False
 Cordillera Administrative Region (CAR),main_test,before shock (Sep 2025 - Feb 2026),ARIMA,cpi,0.925969,0.979021,0.721240,6.000000,True,False
 Cordillera Administrative Region (CAR),main_test,before shock (Sep 2025 - Feb 2026),ARIMA,inflation,0.750000,0.786342,44.547851,6.000000,True,False
 Cordillera Administrative Region (CAR),main_test,before shock (Sep 2025 - Feb 2026),ARIMA,purchasing_power,0.005000,0.007071,0.635616,6.000000,True,False
@@ -344,21 +344,21 @@ Cordillera Administrative Region (CAR),main_test,before shock (Sep 2025 - Feb 20
 Cordillera Administrative Region (CAR),main_test,before shock (Sep 2025 - Feb 2026),Seasonal Naive,cpi,2.400000,2.526526,1.861886,6.000000,False,False
 Cordillera Administrative Region (CAR),main_test,before shock (Sep 2025 - Feb 2026),Seasonal Naive,inflation,1.916667,2.019488,100.000000,6.000000,False,False
 Cordillera Administrative Region (CAR),main_test,before shock (Sep 2025 - Feb 2026),Seasonal Naive,purchasing_power,0.011667,0.012247,1.498642,6.000000,False,False
-Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),ARIMA,cpi,3.879167,4.018615,2.867983,6.000000,True,False
-Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),ARIMA,inflation,3.083333,3.199219,46.440885,6.000000,True,False
-Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),ARIMA,purchasing_power,0.020000,0.020817,2.696776,6.000000,True,False
-Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,cpi,3.063414,3.235737,2.263620,6.000000,False,False
-Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,inflation,2.433333,2.575526,36.217353,6.000000,False,False
-Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,purchasing_power,0.015000,0.016833,2.027027,6.000000,False,False
-Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Moving Average,cpi,8.050000,8.153220,5.956416,6.000000,False,False
-Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Moving Average,inflation,6.366667,6.447997,97.743973,6.000000,False,False
-Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Moving Average,purchasing_power,0.046667,0.047258,6.288525,6.000000,False,False
-Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Naive,cpi,7.550000,7.659961,5.585874,6.000000,False,False
-Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Naive,inflation,5.966667,6.053374,91.418481,6.000000,False,False
-Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Naive,purchasing_power,0.036667,0.037417,4.943101,6.000000,False,False
-Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,cpi,8.216667,8.304316,6.080846,6.000000,False,False
-Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,inflation,6.500000,6.569881,100.000000,6.000000,False,False
-Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,purchasing_power,0.045000,0.045644,6.063300,6.000000,False,False
+Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),ARIMA,cpi,3.945834,4.081759,2.915852,6.000000,True,False
+Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),ARIMA,inflation,3.116667,3.229809,46.719279,6.000000,True,False
+Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),ARIMA,purchasing_power,0.021667,0.022730,2.931257,6.000000,True,False
+Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,cpi,3.130080,3.296776,2.311796,6.000000,False,False
+Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,inflation,2.466667,2.605123,36.543922,6.000000,False,False
+Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,purchasing_power,0.016667,0.018257,2.258423,6.000000,False,False
+Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Moving Average,cpi,8.116667,8.221821,6.002615,6.000000,False,False
+Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Moving Average,inflation,6.400000,6.481512,97.758848,6.000000,False,False
+Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Moving Average,purchasing_power,0.048333,0.049160,6.532262,6.000000,False,False
+Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Naive,cpi,7.616667,7.728626,5.632255,6.000000,False,False
+Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Naive,inflation,6.000000,6.086871,91.463104,6.000000,False,False
+Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Naive,purchasing_power,0.038333,0.039370,5.183753,6.000000,False,False
+Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,cpi,8.283333,8.372077,6.127026,6.000000,False,False
+Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,inflation,6.533333,6.603787,100.000000,6.000000,False,False
+Cordillera Administrative Region (CAR),main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,purchasing_power,0.046667,0.047258,6.303952,6.000000,False,False
 Cordillera Administrative Region (CAR),rolling_fold,origin 2022-08,ARIMA,cpi,1.191893,1.473435,0.998162,12.000000,True,False
 Cordillera Administrative Region (CAR),rolling_fold,origin 2022-08,ARIMA,inflation,1.058333,1.313075,17.491259,12.000000,True,False
 Cordillera Administrative Region (CAR),rolling_fold,origin 2022-08,ARIMA,purchasing_power,0.005833,0.009574,0.698058,12.000000,True,False
@@ -1049,35 +1049,35 @@ Region IV-A (CALABARZON),rolling_average,mean of five folds,Naive,purchasing_pow
 Region IV-A (CALABARZON),rolling_average,mean of five folds,Seasonal Naive,cpi,4.810000,4.928598,3.892752,,False,False
 Region IV-A (CALABARZON),rolling_average,mean of five folds,Seasonal Naive,inflation,4.083333,4.192969,100.000000,,False,False
 Region IV-A (CALABARZON),rolling_average,mean of five folds,Seasonal Naive,purchasing_power,0.033167,0.034032,4.094193,,False,False
-MIMAROPA Region,pooled,all six origins,ARIMA,cpi,1.606863,1.972066,1.218364,72.000000,True,True
-MIMAROPA Region,pooled,all six origins,ARIMA,inflation,1.281944,1.570872,41.412726,72.000000,True,True
+MIMAROPA Region,pooled,all six origins,ARIMA,cpi,1.605474,1.970392,1.217405,72.000000,True,True
+MIMAROPA Region,pooled,all six origins,ARIMA,inflation,1.280556,1.569324,41.395256,72.000000,True,True
 MIMAROPA Region,pooled,all six origins,ARIMA,purchasing_power,0.009583,0.012416,1.264302,72.000000,True,True
-MIMAROPA Region,pooled,all six origins,Linear Regression,cpi,2.636706,3.061489,2.027644,72.000000,False,True
-MIMAROPA Region,pooled,all six origins,Linear Regression,inflation,2.137500,2.507129,59.199270,72.000000,False,True
+MIMAROPA Region,pooled,all six origins,Linear Regression,cpi,2.638095,3.061714,2.028623,72.000000,False,True
+MIMAROPA Region,pooled,all six origins,Linear Regression,inflation,2.138889,2.507323,59.226931,72.000000,False,True
 MIMAROPA Region,pooled,all six origins,Linear Regression,purchasing_power,0.016111,0.019221,2.093937,72.000000,False,True
-MIMAROPA Region,pooled,all six origins,Moving Average,cpi,3.425463,4.296936,2.608356,72.000000,False,True
-MIMAROPA Region,pooled,all six origins,Moving Average,inflation,2.752778,3.482775,60.634190,72.000000,False,True
+MIMAROPA Region,pooled,all six origins,Moving Average,cpi,3.424074,4.294506,2.607431,72.000000,False,True
+MIMAROPA Region,pooled,all six origins,Moving Average,inflation,2.751389,3.480561,60.635160,72.000000,False,True
 MIMAROPA Region,pooled,all six origins,Moving Average,purchasing_power,0.018889,0.025000,2.484527,72.000000,False,True
-MIMAROPA Region,pooled,all six origins,Naive,cpi,2.662500,3.457179,2.015292,72.000000,False,True
-MIMAROPA Region,pooled,all six origins,Naive,inflation,2.119444,2.759579,47.769343,72.000000,False,True
+MIMAROPA Region,pooled,all six origins,Naive,cpi,2.661111,3.454265,2.014366,72.000000,False,True
+MIMAROPA Region,pooled,all six origins,Naive,inflation,2.118056,2.756885,47.769343,72.000000,False,True
 MIMAROPA Region,pooled,all six origins,Naive,purchasing_power,0.015556,0.021344,2.053780,72.000000,False,True
-MIMAROPA Region,pooled,all six origins,Seasonal Naive,cpi,5.623611,6.202923,4.309500,72.000000,False,True
-MIMAROPA Region,pooled,all six origins,Seasonal Naive,inflation,4.548611,5.098298,100.000000,72.000000,False,True
+MIMAROPA Region,pooled,all six origins,Seasonal Naive,cpi,5.622222,6.201299,4.308574,72.000000,False,True
+MIMAROPA Region,pooled,all six origins,Seasonal Naive,inflation,4.547222,5.096840,100.000000,72.000000,False,True
 MIMAROPA Region,pooled,all six origins,Seasonal Naive,purchasing_power,0.035000,0.039826,4.564108,72.000000,False,True
-MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),ARIMA,cpi,1.722038,2.057624,1.228551,12.000000,True,False
-MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),ARIMA,inflation,1.291667,1.538127,41.680480,12.000000,True,False
+MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),ARIMA,cpi,1.713704,2.047984,1.222795,12.000000,True,False
+MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),ARIMA,inflation,1.283333,1.528616,41.575658,12.000000,True,False
 MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),ARIMA,purchasing_power,0.010833,0.013229,1.525007,12.000000,True,False
-MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Linear Regression,cpi,2.107511,2.570548,1.545204,12.000000,False,False
-MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Linear Regression,inflation,1.583333,1.929594,93.271791,12.000000,False,False
+MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Linear Regression,cpi,2.115844,2.572154,1.551078,12.000000,False,False
+MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Linear Regression,inflation,1.591667,1.931105,93.437759,12.000000,False,False
 MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Linear Regression,purchasing_power,0.011667,0.014142,1.595660,12.000000,False,False
-MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Moving Average,cpi,3.658333,4.818627,2.591811,12.000000,False,False
-MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Moving Average,inflation,2.716667,3.601157,63.289247,12.000000,False,False
+MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Moving Average,cpi,3.650000,4.805610,2.586266,12.000000,False,False
+MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Moving Average,inflation,2.708333,3.588291,63.295071,12.000000,False,False
 MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Moving Average,purchasing_power,0.019167,0.026615,2.726589,12.000000,False,False
-MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Naive,cpi,3.391667,4.619434,2.399162,12.000000,False,False
-MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Naive,inflation,2.525000,3.465184,54.857309,12.000000,False,False
+MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Naive,cpi,3.383333,4.606336,2.393606,12.000000,False,False
+MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Naive,inflation,2.516667,3.452294,54.857309,12.000000,False,False
 MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Naive,purchasing_power,0.019167,0.026615,2.726589,12.000000,False,False
-MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,cpi,4.516667,5.232112,3.220615,12.000000,False,False
-MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,inflation,3.375000,3.908005,100.000000,12.000000,False,False
+MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,cpi,4.508333,5.220552,3.215059,12.000000,False,False
+MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,inflation,3.366667,3.896580,100.000000,12.000000,False,False
 MIMAROPA Region,main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,purchasing_power,0.025833,0.030414,3.641903,12.000000,False,False
 MIMAROPA Region,main_test,before shock (Sep 2025 - Feb 2026),ARIMA,cpi,0.939198,1.053789,0.692677,6.000000,True,False
 MIMAROPA Region,main_test,before shock (Sep 2025 - Feb 2026),ARIMA,inflation,0.716667,0.809321,49.566641,6.000000,True,False
@@ -1094,20 +1094,20 @@ MIMAROPA Region,main_test,before shock (Sep 2025 - Feb 2026),Naive,purchasing_po
 MIMAROPA Region,main_test,before shock (Sep 2025 - Feb 2026),Seasonal Naive,cpi,2.116667,2.147479,1.561406,6.000000,False,False
 MIMAROPA Region,main_test,before shock (Sep 2025 - Feb 2026),Seasonal Naive,inflation,1.583333,1.603642,100.000000,6.000000,False,False
 MIMAROPA Region,main_test,before shock (Sep 2025 - Feb 2026),Seasonal Naive,purchasing_power,0.011667,0.012247,1.582747,6.000000,False,False
-MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),ARIMA,cpi,2.504877,2.712408,1.764426,6.000000,True,False
-MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),ARIMA,inflation,1.866667,2.019076,33.794319,6.000000,True,False
+MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),ARIMA,cpi,2.488210,2.697778,1.752913,6.000000,True,False
+MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),ARIMA,inflation,1.850000,2.004578,33.584675,6.000000,True,False
 MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),ARIMA,purchasing_power,0.016667,0.017321,2.374339,6.000000,True,False
-MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,cpi,0.777959,1.052615,0.554848,6.000000,False,False
-MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,inflation,0.583333,0.784219,15.758679,6.000000,False,False
+MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,cpi,0.794625,1.060434,0.566597,6.000000,False,False
+MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,inflation,0.600000,0.791623,16.090615,6.000000,False,False
 MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,purchasing_power,0.005000,0.007071,0.707672,6.000000,False,False
-MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Moving Average,cpi,6.616667,6.766790,4.668000,6.000000,False,False
-MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Moving Average,inflation,4.950000,5.061456,96.058331,6.000000,False,False
+MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Moving Average,cpi,6.600000,6.748251,4.656910,6.000000,False,False
+MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Moving Average,inflation,4.933333,5.043147,96.069978,6.000000,False,False
 MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Moving Average,purchasing_power,0.036667,0.037417,5.224868,6.000000,False,False
-MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Naive,cpi,6.350000,6.506279,4.479457,6.000000,False,False
-MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Naive,inflation,4.766667,4.883646,92.186691,6.000000,False,False
+MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Naive,cpi,6.333333,6.487681,4.468345,6.000000,False,False
+MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Naive,inflation,4.750000,4.865354,92.186691,6.000000,False,False
 MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Naive,purchasing_power,0.036667,0.037417,5.224868,6.000000,False,False
-MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,cpi,6.916667,7.080843,4.879823,6.000000,False,False
-MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,inflation,5.166667,5.288982,100.000000,6.000000,False,False
+MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,cpi,6.900000,7.063757,4.868712,6.000000,False,False
+MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,inflation,5.150000,5.272096,100.000000,6.000000,False,False
 MIMAROPA Region,main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,purchasing_power,0.040000,0.041231,5.701058,6.000000,False,False
 MIMAROPA Region,rolling_fold,origin 2022-08,ARIMA,cpi,2.308772,2.495181,1.829086,12.000000,True,False
 MIMAROPA Region,rolling_fold,origin 2022-08,ARIMA,inflation,1.966667,2.123284,25.168363,12.000000,True,False
@@ -1199,34 +1199,34 @@ MIMAROPA Region,rolling_average,mean of five folds,Naive,purchasing_power,0.0148
 MIMAROPA Region,rolling_average,mean of five folds,Seasonal Naive,cpi,5.845000,5.979820,4.527277,,False,False
 MIMAROPA Region,rolling_average,mean of five folds,Seasonal Naive,inflation,4.783333,4.907048,100.000000,,False,False
 MIMAROPA Region,rolling_average,mean of five folds,Seasonal Naive,purchasing_power,0.036833,0.038057,4.748549,,False,False
-Region V (Bicol Region),pooled,all six origins,ARIMA,cpi,1.798316,2.377762,1.353595,72.000000,True,True
+Region V (Bicol Region),pooled,all six origins,ARIMA,cpi,1.796927,2.374454,1.352664,72.000000,True,True
 Region V (Bicol Region),pooled,all six origins,ARIMA,inflation,1.411111,1.843080,41.506256,72.000000,True,True
 Region V (Bicol Region),pooled,all six origins,ARIMA,purchasing_power,0.010139,0.013894,1.346439,72.000000,True,True
-Region V (Bicol Region),pooled,all six origins,Linear Regression,cpi,1.926279,2.345101,1.483121,72.000000,False,True
+Region V (Bicol Region),pooled,all six origins,Linear Regression,cpi,1.924890,2.344110,1.482163,72.000000,False,True
 Region V (Bicol Region),pooled,all six origins,Linear Regression,inflation,1.558333,1.911151,54.467248,72.000000,False,True
 Region V (Bicol Region),pooled,all six origins,Linear Regression,purchasing_power,0.010972,0.014289,1.424473,72.000000,False,True
-Region V (Bicol Region),pooled,all six origins,Moving Average,cpi,3.449074,4.287158,2.609241,72.000000,False,True
+Region V (Bicol Region),pooled,all six origins,Moving Average,cpi,3.447685,4.283793,2.608341,72.000000,False,True
 Region V (Bicol Region),pooled,all six origins,Moving Average,inflation,2.740278,3.381424,68.595075,72.000000,False,True
 Region V (Bicol Region),pooled,all six origins,Moving Average,purchasing_power,0.020833,0.025055,2.750610,72.000000,False,True
-Region V (Bicol Region),pooled,all six origins,Naive,cpi,2.808333,3.742288,2.115345,72.000000,False,True
+Region V (Bicol Region),pooled,all six origins,Naive,cpi,2.806944,3.738482,2.114445,72.000000,False,True
 Region V (Bicol Region),pooled,all six origins,Naive,inflation,2.226389,2.927005,53.211517,72.000000,False,True
 Region V (Bicol Region),pooled,all six origins,Naive,purchasing_power,0.017222,0.021858,2.274581,72.000000,False,True
-Region V (Bicol Region),pooled,all six origins,Seasonal Naive,cpi,5.341667,5.844038,4.098829,72.000000,False,True
+Region V (Bicol Region),pooled,all six origins,Seasonal Naive,cpi,5.340278,5.841601,4.097928,72.000000,False,True
 Region V (Bicol Region),pooled,all six origins,Seasonal Naive,inflation,4.316667,4.753303,100.000000,72.000000,False,True
 Region V (Bicol Region),pooled,all six origins,Seasonal Naive,purchasing_power,0.032639,0.036075,4.245654,72.000000,False,True
-Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),ARIMA,cpi,3.246601,4.065660,2.296230,12.000000,True,False
+Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),ARIMA,cpi,3.238268,4.054044,2.290643,12.000000,True,False
 Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),ARIMA,inflation,2.433333,3.052595,53.380904,12.000000,True,False
 Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),ARIMA,purchasing_power,0.016667,0.021985,2.364554,12.000000,True,False
-Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),Linear Regression,cpi,2.384559,2.571847,1.734917,12.000000,False,False
+Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),Linear Regression,cpi,2.376225,2.566424,1.729167,12.000000,False,False
 Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),Linear Regression,inflation,1.808333,1.954269,121.179719,12.000000,False,False
 Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),Linear Regression,purchasing_power,0.013333,0.014720,1.834488,12.000000,False,False
-Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),Moving Average,cpi,5.641667,6.882889,3.995197,12.000000,False,False
+Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),Moving Average,cpi,5.633333,6.870306,3.989802,12.000000,False,False
 Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),Moving Average,inflation,4.233333,5.168494,92.003076,12.000000,False,False
 Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),Moving Average,purchasing_power,0.027500,0.034521,3.892646,12.000000,False,False
-Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),Naive,cpi,5.508333,6.774031,3.898855,12.000000,False,False
+Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),Naive,cpi,5.500000,6.761410,3.893454,12.000000,False,False
 Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),Naive,inflation,4.133333,5.086911,86.921012,12.000000,False,False
 Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),Naive,purchasing_power,0.027500,0.034521,3.892646,12.000000,False,False
-Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,cpi,5.650000,6.845558,4.004008,12.000000,False,False
+Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,cpi,5.641667,6.833069,3.998606,12.000000,False,False
 Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,inflation,4.241667,5.146925,100.000000,12.000000,False,False
 Region V (Bicol Region),main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,purchasing_power,0.030000,0.036056,4.233916,12.000000,False,False
 Region V (Bicol Region),main_test,before shock (Sep 2025 - Feb 2026),ARIMA,cpi,0.986465,1.216570,0.725310,6.000000,True,False
@@ -1244,19 +1244,19 @@ Region V (Bicol Region),main_test,before shock (Sep 2025 - Feb 2026),Naive,purch
 Region V (Bicol Region),main_test,before shock (Sep 2025 - Feb 2026),Seasonal Naive,cpi,2.033333,2.233831,1.499874,6.000000,False,False
 Region V (Bicol Region),main_test,before shock (Sep 2025 - Feb 2026),Seasonal Naive,inflation,1.516667,1.670828,100.000000,6.000000,False,False
 Region V (Bicol Region),main_test,before shock (Sep 2025 - Feb 2026),Seasonal Naive,purchasing_power,0.011667,0.013540,1.582912,6.000000,False,False
-Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),ARIMA,cpi,5.506738,5.619533,3.867151,6.000000,True,False
+Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),ARIMA,cpi,5.490072,5.602723,3.855976,6.000000,True,False
 Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),ARIMA,inflation,4.133333,4.222558,59.105510,6.000000,True,False
 Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),ARIMA,purchasing_power,0.030000,0.030551,4.272487,6.000000,True,False
-Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,cpi,1.868190,1.972330,1.310892,6.000000,False,False
+Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,cpi,1.851523,1.958152,1.299393,6.000000,False,False
 Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,inflation,1.416667,1.499444,19.729019,6.000000,False,False
 Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,purchasing_power,0.010000,0.011547,1.428571,6.000000,False,False
-Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),Moving Average,cpi,9.250000,9.379262,6.497382,6.000000,False,False
+Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),Moving Average,cpi,9.233333,9.360793,6.486591,6.000000,False,False
 Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),Moving Average,inflation,6.950000,7.045211,100.345398,6.000000,False,False
 Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),Moving Average,purchasing_power,0.046667,0.047258,6.646825,6.000000,False,False
-Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),Naive,cpi,9.116667,9.247793,6.403551,6.000000,False,False
+Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),Naive,cpi,9.100000,9.229301,6.392749,6.000000,False,False
 Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),Naive,inflation,6.850000,6.946582,98.833397,6.000000,False,False
 Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),Naive,purchasing_power,0.046667,0.047258,6.646825,6.000000,False,False
-Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,cpi,9.266667,9.419837,6.508141,6.000000,False,False
+Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,cpi,9.250000,9.401684,6.497339,6.000000,False,False
 Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,inflation,6.966667,7.084490,100.000000,6.000000,False,False
 Region V (Bicol Region),main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,purchasing_power,0.048333,0.049160,6.884921,6.000000,False,False
 Region V (Bicol Region),rolling_fold,origin 2022-08,ARIMA,cpi,0.848537,1.120168,0.676392,12.000000,True,False
@@ -1649,35 +1649,35 @@ Negros Island Region (NIR),rolling_average,mean of five folds,Naive,purchasing_p
 Negros Island Region (NIR),rolling_average,mean of five folds,Seasonal Naive,cpi,5.980000,6.204996,4.645155,,False,False
 Negros Island Region (NIR),rolling_average,mean of five folds,Seasonal Naive,inflation,4.943333,5.144871,100.000000,,False,False
 Negros Island Region (NIR),rolling_average,mean of five folds,Seasonal Naive,purchasing_power,0.038333,0.040201,4.927790,,False,False
-Region VII (Central Visayas),pooled,all six origins,ARIMA,cpi,1.703036,2.565628,1.373944,72.000000,True,True
-Region VII (Central Visayas),pooled,all six origins,ARIMA,inflation,1.456944,2.142655,47.484691,72.000000,True,True
+Region VII (Central Visayas),pooled,all six origins,ARIMA,cpi,1.701647,2.562166,1.372956,72.000000,True,True
+Region VII (Central Visayas),pooled,all six origins,ARIMA,inflation,1.455556,2.139315,47.478475,72.000000,True,True
 Region VII (Central Visayas),pooled,all six origins,ARIMA,purchasing_power,0.011111,0.016330,1.374473,72.000000,True,True
-Region VII (Central Visayas),pooled,all six origins,Linear Regression,cpi,3.714432,4.285983,3.072257,72.000000,False,True
-Region VII (Central Visayas),pooled,all six origins,Linear Regression,inflation,3.243056,3.737033,75.130963,72.000000,False,True
+Region VII (Central Visayas),pooled,all six origins,Linear Regression,cpi,3.713043,4.283554,3.071277,72.000000,False,True
+Region VII (Central Visayas),pooled,all six origins,Linear Regression,inflation,3.241667,3.734784,75.126676,72.000000,False,True
 Region VII (Central Visayas),pooled,all six origins,Linear Regression,purchasing_power,0.026806,0.031114,3.235336,72.000000,False,True
-Region VII (Central Visayas),pooled,all six origins,Moving Average,cpi,3.090741,4.237094,2.499602,72.000000,False,True
-Region VII (Central Visayas),pooled,all six origins,Moving Average,inflation,2.641667,3.565498,61.717077,72.000000,False,True
+Region VII (Central Visayas),pooled,all six origins,Moving Average,cpi,3.089352,4.233415,2.498651,72.000000,False,True
+Region VII (Central Visayas),pooled,all six origins,Moving Average,inflation,2.640278,3.561971,61.719220,72.000000,False,True
 Region VII (Central Visayas),pooled,all six origins,Moving Average,purchasing_power,0.021667,0.029392,2.681580,72.000000,False,True
-Region VII (Central Visayas),pooled,all six origins,Naive,cpi,2.736111,3.740098,2.212368,72.000000,False,True
-Region VII (Central Visayas),pooled,all six origins,Naive,inflation,2.337500,3.146007,60.889534,72.000000,False,True
+Region VII (Central Visayas),pooled,all six origins,Naive,cpi,2.734722,3.736401,2.211408,72.000000,False,True
+Region VII (Central Visayas),pooled,all six origins,Naive,inflation,2.336111,3.142451,60.889534,72.000000,False,True
 Region VII (Central Visayas),pooled,all six origins,Naive,purchasing_power,0.018333,0.025055,2.273120,72.000000,False,True
-Region VII (Central Visayas),pooled,all six origins,Seasonal Naive,cpi,5.008333,5.668627,4.128161,72.000000,False,True
-Region VII (Central Visayas),pooled,all six origins,Seasonal Naive,inflation,4.359722,4.924499,100.000000,72.000000,False,True
+Region VII (Central Visayas),pooled,all six origins,Seasonal Naive,cpi,5.006944,5.666189,4.127200,72.000000,False,True
+Region VII (Central Visayas),pooled,all six origins,Seasonal Naive,inflation,4.358333,4.922228,100.000000,72.000000,False,True
 Region VII (Central Visayas),pooled,all six origins,Seasonal Naive,purchasing_power,0.035972,0.040535,4.356442,72.000000,False,True
-Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),ARIMA,cpi,4.398166,5.327608,3.315404,12.000000,True,False
-Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),ARIMA,inflation,3.591667,4.356509,45.093355,12.000000,True,False
+Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),ARIMA,cpi,4.389833,5.317602,3.309475,12.000000,True,False
+Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),ARIMA,inflation,3.583333,4.346646,45.056061,12.000000,True,False
 Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),ARIMA,purchasing_power,0.025833,0.030957,3.426787,12.000000,True,False
-Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Linear Regression,cpi,5.265236,6.104760,3.980452,12.000000,False,False
-Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Linear Regression,inflation,4.316667,5.003166,57.192822,12.000000,False,False
+Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Linear Regression,cpi,5.256902,6.094524,3.974575,12.000000,False,False
+Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Linear Regression,inflation,4.308333,4.993079,57.167102,12.000000,False,False
 Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Linear Regression,purchasing_power,0.031667,0.037417,4.198880,12.000000,False,False
-Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Moving Average,cpi,7.350000,8.382654,5.562628,12.000000,False,False
-Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Moving Average,inflation,6.016667,6.861730,81.853851,12.000000,False,False
+Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Moving Average,cpi,7.341667,8.371496,5.556924,12.000000,False,False
+Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Moving Average,inflation,6.008333,6.850730,81.866711,12.000000,False,False
 Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Moving Average,purchasing_power,0.050000,0.055976,6.605831,12.000000,False,False
-Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Naive,cpi,6.100000,7.297488,4.600657,12.000000,False,False
-Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Naive,inflation,4.991667,5.973902,63.307109,12.000000,False,False
+Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Naive,cpi,6.091667,7.286117,4.594894,12.000000,False,False
+Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Naive,inflation,4.983333,5.962662,63.307109,12.000000,False,False
 Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Naive,purchasing_power,0.040000,0.047258,5.305760,12.000000,False,False
-Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,cpi,8.266667,8.965303,6.285560,12.000000,False,False
-Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,inflation,6.775000,7.346258,100.000000,12.000000,False,False
+Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,cpi,8.258333,8.956050,6.279797,12.000000,False,False
+Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,inflation,6.766667,7.337120,100.000000,12.000000,False,False
 Region VII (Central Visayas),main_test,full test (Sep 2025 - Aug 2026),Seasonal Naive,purchasing_power,0.052500,0.056199,6.907529,12.000000,False,False
 Region VII (Central Visayas),main_test,before shock (Sep 2025 - Feb 2026),ARIMA,cpi,1.716369,2.363922,1.334432,6.000000,True,False
 Region VII (Central Visayas),main_test,before shock (Sep 2025 - Feb 2026),ARIMA,inflation,1.400000,1.927866,28.159361,6.000000,True,False
@@ -1694,20 +1694,20 @@ Region VII (Central Visayas),main_test,before shock (Sep 2025 - Feb 2026),Naive,
 Region VII (Central Visayas),main_test,before shock (Sep 2025 - Feb 2026),Seasonal Naive,cpi,5.150000,5.365165,4.054818,6.000000,False,False
 Region VII (Central Visayas),main_test,before shock (Sep 2025 - Feb 2026),Seasonal Naive,inflation,4.233333,4.401894,100.000000,6.000000,False,False
 Region VII (Central Visayas),main_test,before shock (Sep 2025 - Feb 2026),Seasonal Naive,purchasing_power,0.035000,0.036742,4.451220,6.000000,False,False
-Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),ARIMA,cpi,7.079963,7.153928,5.296376,6.000000,True,False
-Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),ARIMA,inflation,5.783333,5.851638,62.027350,6.000000,True,False
+Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),ARIMA,cpi,7.063296,7.139024,5.284518,6.000000,True,False
+Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),ARIMA,inflation,5.766667,5.836951,61.952762,6.000000,True,False
 Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),ARIMA,purchasing_power,0.040000,0.040825,5.354591,6.000000,True,False
-Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,cpi,7.954360,8.003461,5.951734,6.000000,False,False
-Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,inflation,6.516667,6.561123,70.314401,6.000000,False,False
+Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,cpi,7.937694,7.987843,5.939980,6.000000,False,False
+Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,inflation,6.500000,6.545737,70.262961,6.000000,False,False
 Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Linear Regression,purchasing_power,0.048333,0.049160,6.468785,6.000000,False,False
-Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Moving Average,cpi,10.933333,10.972693,8.181203,6.000000,False,False
-Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Moving Average,inflation,8.950000,8.984709,96.985832,6.000000,False,False
+Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Moving Average,cpi,10.916667,10.955643,8.169794,6.000000,False,False
+Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Moving Average,inflation,8.933333,8.967906,97.011552,6.000000,False,False
 Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Moving Average,purchasing_power,0.071667,0.071995,9.586060,6.000000,False,False
-Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Naive,cpi,9.666667,9.711162,7.232816,6.000000,False,False
-Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Naive,inflation,7.916667,7.958748,85.633431,6.000000,False,False
+Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Naive,cpi,9.650000,9.694070,7.221290,6.000000,False,False
+Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Naive,inflation,7.900000,7.941872,85.633431,6.000000,False,False
 Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Naive,purchasing_power,0.061667,0.062048,8.249644,6.000000,False,False
-Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,cpi,11.383333,11.487747,8.516301,6.000000,False,False
-Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,inflation,9.316667,9.410544,100.000000,6.000000,False,False
+Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,cpi,11.366667,11.473302,8.504775,6.000000,False,False
+Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,inflation,9.300000,9.396276,100.000000,6.000000,False,False
 Region VII (Central Visayas),main_test,after shock (Mar 2026 - Aug 2026),Seasonal Naive,purchasing_power,0.070000,0.070475,9.363838,6.000000,False,False
 Region VII (Central Visayas),rolling_fold,origin 2022-08,ARIMA,cpi,1.227305,1.460045,1.061797,12.000000,True,False
 Region VII (Central Visayas),rolling_fold,origin 2022-08,ARIMA,inflation,1.150000,1.358921,18.681412,12.000000,True,False

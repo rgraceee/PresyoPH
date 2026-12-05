@@ -368,9 +368,9 @@ Cordillera Administrative Region (CAR),cpi,6,ARIMA,1.001720
 Cordillera Administrative Region (CAR),cpi,7,ARIMA,1.054219
 Cordillera Administrative Region (CAR),cpi,8,ARIMA,1.642769
 Cordillera Administrative Region (CAR),cpi,9,ARIMA,1.427867
-Cordillera Administrative Region (CAR),cpi,10,ARIMA,1.197548
-Cordillera Administrative Region (CAR),cpi,11,ARIMA,1.151634
-Cordillera Administrative Region (CAR),cpi,12,ARIMA,1.419001
+Cordillera Administrative Region (CAR),cpi,10,ARIMA,1.230881
+Cordillera Administrative Region (CAR),cpi,11,ARIMA,1.168301
+Cordillera Administrative Region (CAR),cpi,12,ARIMA,1.435667
 Cordillera Administrative Region (CAR),cpi,1,Linear Regression,2.162704
 Cordillera Administrative Region (CAR),cpi,2,Linear Regression,2.169484
 Cordillera Administrative Region (CAR),cpi,3,Linear Regression,2.320494
@@ -380,9 +380,9 @@ Cordillera Administrative Region (CAR),cpi,6,Linear Regression,1.929362
 Cordillera Administrative Region (CAR),cpi,7,Linear Regression,2.090359
 Cordillera Administrative Region (CAR),cpi,8,Linear Regression,2.625020
 Cordillera Administrative Region (CAR),cpi,9,Linear Regression,2.409680
-Cordillera Administrative Region (CAR),cpi,10,Linear Regression,2.277674
-Cordillera Administrative Region (CAR),cpi,11,Linear Regression,2.479001
-Cordillera Administrative Region (CAR),cpi,12,Linear Regression,2.413661
+Cordillera Administrative Region (CAR),cpi,10,Linear Regression,2.311007
+Cordillera Administrative Region (CAR),cpi,11,Linear Regression,2.495668
+Cordillera Administrative Region (CAR),cpi,12,Linear Regression,2.430328
 Cordillera Administrative Region (CAR),cpi,1,Moving Average,1.166667
 Cordillera Administrative Region (CAR),cpi,2,Moving Average,1.550000
 Cordillera Administrative Region (CAR),cpi,3,Moving Average,2.050000
@@ -392,9 +392,9 @@ Cordillera Administrative Region (CAR),cpi,6,Moving Average,2.805556
 Cordillera Administrative Region (CAR),cpi,7,Moving Average,3.222222
 Cordillera Administrative Region (CAR),cpi,8,Moving Average,3.938889
 Cordillera Administrative Region (CAR),cpi,9,Moving Average,4.072222
-Cordillera Administrative Region (CAR),cpi,10,Moving Average,4.122222
-Cordillera Administrative Region (CAR),cpi,11,Moving Average,4.505556
-Cordillera Administrative Region (CAR),cpi,12,Moving Average,4.922222
+Cordillera Administrative Region (CAR),cpi,10,Moving Average,4.155556
+Cordillera Administrative Region (CAR),cpi,11,Moving Average,4.522222
+Cordillera Administrative Region (CAR),cpi,12,Moving Average,4.938889
 Cordillera Administrative Region (CAR),cpi,1,Naive,0.800000
 Cordillera Administrative Region (CAR),cpi,2,Naive,1.150000
 Cordillera Administrative Region (CAR),cpi,3,Naive,1.583333
@@ -404,9 +404,9 @@ Cordillera Administrative Region (CAR),cpi,6,Naive,2.350000
 Cordillera Administrative Region (CAR),cpi,7,Naive,2.766667
 Cordillera Administrative Region (CAR),cpi,8,Naive,3.483333
 Cordillera Administrative Region (CAR),cpi,9,Naive,3.616667
-Cordillera Administrative Region (CAR),cpi,10,Naive,3.666667
-Cordillera Administrative Region (CAR),cpi,11,Naive,4.050000
-Cordillera Administrative Region (CAR),cpi,12,Naive,4.466667
+Cordillera Administrative Region (CAR),cpi,10,Naive,3.700000
+Cordillera Administrative Region (CAR),cpi,11,Naive,4.066667
+Cordillera Administrative Region (CAR),cpi,12,Naive,4.483333
 Cordillera Administrative Region (CAR),cpi,1,Seasonal Naive,4.766667
 Cordillera Administrative Region (CAR),cpi,2,Seasonal Naive,4.500000
 Cordillera Administrative Region (CAR),cpi,3,Seasonal Naive,4.366667
@@ -416,9 +416,9 @@ Cordillera Administrative Region (CAR),cpi,6,Seasonal Naive,4.550000
 Cordillera Administrative Region (CAR),cpi,7,Seasonal Naive,4.533333
 Cordillera Administrative Region (CAR),cpi,8,Seasonal Naive,4.933333
 Cordillera Administrative Region (CAR),cpi,9,Seasonal Naive,4.683333
-Cordillera Administrative Region (CAR),cpi,10,Seasonal Naive,4.566667
-Cordillera Administrative Region (CAR),cpi,11,Seasonal Naive,4.516667
-Cordillera Administrative Region (CAR),cpi,12,Seasonal Naive,4.466667
+Cordillera Administrative Region (CAR),cpi,10,Seasonal Naive,4.600000
+Cordillera Administrative Region (CAR),cpi,11,Seasonal Naive,4.533333
+Cordillera Administrative Region (CAR),cpi,12,Seasonal Naive,4.483333
 Cordillera Administrative Region (CAR),inflation,1,ARIMA,0.683333
 Cordillera Administrative Region (CAR),inflation,2,ARIMA,0.883333
 Cordillera Administrative Region (CAR),inflation,3,ARIMA,1.233333
@@ -428,8 +428,8 @@ Cordillera Administrative Region (CAR),inflation,6,ARIMA,0.833333
 Cordillera Administrative Region (CAR),inflation,7,ARIMA,0.866667
 Cordillera Administrative Region (CAR),inflation,8,ARIMA,1.316667
 Cordillera Administrative Region (CAR),inflation,9,ARIMA,1.150000
-Cordillera Administrative Region (CAR),inflation,10,ARIMA,0.983333
-Cordillera Administrative Region (CAR),inflation,11,ARIMA,0.933333
+Cordillera Administrative Region (CAR),inflation,10,ARIMA,1.000000
+Cordillera Administrative Region (CAR),inflation,11,ARIMA,0.950000
 Cordillera Administrative Region (CAR),inflation,12,ARIMA,1.183333
 Cordillera Administrative Region (CAR),inflation,1,Linear Regression,1.883333
 Cordillera Administrative Region (CAR),inflation,2,Linear Regression,1.883333
@@ -440,8 +440,8 @@ Cordillera Administrative Region (CAR),inflation,6,Linear Regression,1.683333
 Cordillera Administrative Region (CAR),inflation,7,Linear Regression,1.783333
 Cordillera Administrative Region (CAR),inflation,8,Linear Regression,2.216667
 Cordillera Administrative Region (CAR),inflation,9,Linear Regression,2.016667
-Cordillera Administrative Region (CAR),inflation,10,Linear Regression,1.883333
-Cordillera Administrative Region (CAR),inflation,11,Linear Regression,2.050000
+Cordillera Administrative Region (CAR),inflation,10,Linear Regression,1.900000
+Cordillera Administrative Region (CAR),inflation,11,Linear Regression,2.066667
 Cordillera Administrative Region (CAR),inflation,12,Linear Regression,2.016667
 Cordillera Administrative Region (CAR),inflation,1,Moving Average,1.016667
 Cordillera Administrative Region (CAR),inflation,2,Moving Average,1.383333
@@ -452,8 +452,8 @@ Cordillera Administrative Region (CAR),inflation,6,Moving Average,2.350000
 Cordillera Administrative Region (CAR),inflation,7,Moving Average,2.666667
 Cordillera Administrative Region (CAR),inflation,8,Moving Average,3.250000
 Cordillera Administrative Region (CAR),inflation,9,Moving Average,3.383333
-Cordillera Administrative Region (CAR),inflation,10,Moving Average,3.383333
-Cordillera Administrative Region (CAR),inflation,11,Moving Average,3.700000
+Cordillera Administrative Region (CAR),inflation,10,Moving Average,3.400000
+Cordillera Administrative Region (CAR),inflation,11,Moving Average,3.716667
 Cordillera Administrative Region (CAR),inflation,12,Moving Average,4.016667
 Cordillera Administrative Region (CAR),inflation,1,Naive,0.700000
 Cordillera Administrative Region (CAR),inflation,2,Naive,0.983333
@@ -464,8 +464,8 @@ Cordillera Administrative Region (CAR),inflation,6,Naive,1.966667
 Cordillera Administrative Region (CAR),inflation,7,Naive,2.300000
 Cordillera Administrative Region (CAR),inflation,8,Naive,2.866667
 Cordillera Administrative Region (CAR),inflation,9,Naive,2.983333
-Cordillera Administrative Region (CAR),inflation,10,Naive,2.983333
-Cordillera Administrative Region (CAR),inflation,11,Naive,3.316667
+Cordillera Administrative Region (CAR),inflation,10,Naive,3.000000
+Cordillera Administrative Region (CAR),inflation,11,Naive,3.333333
 Cordillera Administrative Region (CAR),inflation,12,Naive,3.650000
 Cordillera Administrative Region (CAR),inflation,1,Seasonal Naive,4.133333
 Cordillera Administrative Region (CAR),inflation,2,Seasonal Naive,3.900000
@@ -476,8 +476,8 @@ Cordillera Administrative Region (CAR),inflation,6,Seasonal Naive,3.850000
 Cordillera Administrative Region (CAR),inflation,7,Seasonal Naive,3.800000
 Cordillera Administrative Region (CAR),inflation,8,Seasonal Naive,4.100000
 Cordillera Administrative Region (CAR),inflation,9,Seasonal Naive,3.883333
-Cordillera Administrative Region (CAR),inflation,10,Seasonal Naive,3.750000
-Cordillera Administrative Region (CAR),inflation,11,Seasonal Naive,3.700000
+Cordillera Administrative Region (CAR),inflation,10,Seasonal Naive,3.766667
+Cordillera Administrative Region (CAR),inflation,11,Seasonal Naive,3.716667
 Cordillera Administrative Region (CAR),inflation,12,Seasonal Naive,3.650000
 Cordillera Administrative Region (CAR),purchasing_power,1,ARIMA,0.006667
 Cordillera Administrative Region (CAR),purchasing_power,2,ARIMA,0.008333
@@ -490,7 +490,7 @@ Cordillera Administrative Region (CAR),purchasing_power,8,ARIMA,0.010000
 Cordillera Administrative Region (CAR),purchasing_power,9,ARIMA,0.006667
 Cordillera Administrative Region (CAR),purchasing_power,10,ARIMA,0.008333
 Cordillera Administrative Region (CAR),purchasing_power,11,ARIMA,0.005000
-Cordillera Administrative Region (CAR),purchasing_power,12,ARIMA,0.006667
+Cordillera Administrative Region (CAR),purchasing_power,12,ARIMA,0.008333
 Cordillera Administrative Region (CAR),purchasing_power,1,Linear Regression,0.015000
 Cordillera Administrative Region (CAR),purchasing_power,2,Linear Regression,0.016667
 Cordillera Administrative Region (CAR),purchasing_power,3,Linear Regression,0.015000
@@ -502,7 +502,7 @@ Cordillera Administrative Region (CAR),purchasing_power,8,Linear Regression,0.01
 Cordillera Administrative Region (CAR),purchasing_power,9,Linear Regression,0.018333
 Cordillera Administrative Region (CAR),purchasing_power,10,Linear Regression,0.016667
 Cordillera Administrative Region (CAR),purchasing_power,11,Linear Regression,0.018333
-Cordillera Administrative Region (CAR),purchasing_power,12,Linear Regression,0.011667
+Cordillera Administrative Region (CAR),purchasing_power,12,Linear Regression,0.013333
 Cordillera Administrative Region (CAR),purchasing_power,1,Moving Average,0.008333
 Cordillera Administrative Region (CAR),purchasing_power,2,Moving Average,0.010000
 Cordillera Administrative Region (CAR),purchasing_power,3,Moving Average,0.015000
@@ -514,7 +514,7 @@ Cordillera Administrative Region (CAR),purchasing_power,8,Moving Average,0.02500
 Cordillera Administrative Region (CAR),purchasing_power,9,Moving Average,0.026667
 Cordillera Administrative Region (CAR),purchasing_power,10,Moving Average,0.026667
 Cordillera Administrative Region (CAR),purchasing_power,11,Moving Average,0.030000
-Cordillera Administrative Region (CAR),purchasing_power,12,Moving Average,0.031667
+Cordillera Administrative Region (CAR),purchasing_power,12,Moving Average,0.033333
 Cordillera Administrative Region (CAR),purchasing_power,1,Naive,0.006667
 Cordillera Administrative Region (CAR),purchasing_power,2,Naive,0.008333
 Cordillera Administrative Region (CAR),purchasing_power,3,Naive,0.010000
@@ -526,7 +526,7 @@ Cordillera Administrative Region (CAR),purchasing_power,8,Naive,0.020000
 Cordillera Administrative Region (CAR),purchasing_power,9,Naive,0.021667
 Cordillera Administrative Region (CAR),purchasing_power,10,Naive,0.021667
 Cordillera Administrative Region (CAR),purchasing_power,11,Naive,0.025000
-Cordillera Administrative Region (CAR),purchasing_power,12,Naive,0.026667
+Cordillera Administrative Region (CAR),purchasing_power,12,Naive,0.028333
 Cordillera Administrative Region (CAR),purchasing_power,1,Seasonal Naive,0.033333
 Cordillera Administrative Region (CAR),purchasing_power,2,Seasonal Naive,0.030000
 Cordillera Administrative Region (CAR),purchasing_power,3,Seasonal Naive,0.031667
@@ -538,7 +538,7 @@ Cordillera Administrative Region (CAR),purchasing_power,8,Seasonal Naive,0.03166
 Cordillera Administrative Region (CAR),purchasing_power,9,Seasonal Naive,0.031667
 Cordillera Administrative Region (CAR),purchasing_power,10,Seasonal Naive,0.030000
 Cordillera Administrative Region (CAR),purchasing_power,11,Seasonal Naive,0.030000
-Cordillera Administrative Region (CAR),purchasing_power,12,Seasonal Naive,0.026667
+Cordillera Administrative Region (CAR),purchasing_power,12,Seasonal Naive,0.028333
 Region I (Ilocos Region),cpi,1,ARIMA,0.466952
 Region I (Ilocos Region),cpi,2,ARIMA,0.640207
 Region I (Ilocos Region),cpi,3,ARIMA,1.230120
@@ -1270,7 +1270,7 @@ MIMAROPA Region,cpi,8,ARIMA,2.148460
 MIMAROPA Region,cpi,9,ARIMA,2.278122
 MIMAROPA Region,cpi,10,ARIMA,2.268060
 MIMAROPA Region,cpi,11,ARIMA,2.202737
-MIMAROPA Region,cpi,12,ARIMA,2.527385
+MIMAROPA Region,cpi,12,ARIMA,2.510718
 MIMAROPA Region,cpi,1,Linear Regression,2.500592
 MIMAROPA Region,cpi,2,Linear Regression,2.470878
 MIMAROPA Region,cpi,3,Linear Regression,2.524497
@@ -1282,7 +1282,7 @@ MIMAROPA Region,cpi,8,Linear Regression,2.453580
 MIMAROPA Region,cpi,9,Linear Regression,2.374973
 MIMAROPA Region,cpi,10,Linear Regression,2.329699
 MIMAROPA Region,cpi,11,Linear Regression,2.514351
-MIMAROPA Region,cpi,12,Linear Regression,2.654383
+MIMAROPA Region,cpi,12,Linear Regression,2.671050
 MIMAROPA Region,cpi,1,Moving Average,1.338889
 MIMAROPA Region,cpi,2,Moving Average,1.405556
 MIMAROPA Region,cpi,3,Moving Average,1.677778
@@ -1294,7 +1294,7 @@ MIMAROPA Region,cpi,8,Moving Average,4.377778
 MIMAROPA Region,cpi,9,Moving Average,4.494444
 MIMAROPA Region,cpi,10,Moving Average,4.944444
 MIMAROPA Region,cpi,11,Moving Average,5.261111
-MIMAROPA Region,cpi,12,Moving Average,5.577778
+MIMAROPA Region,cpi,12,Moving Average,5.561111
 MIMAROPA Region,cpi,1,Naive,0.633333
 MIMAROPA Region,cpi,2,Naive,0.800000
 MIMAROPA Region,cpi,3,Naive,0.983333
@@ -1306,7 +1306,7 @@ MIMAROPA Region,cpi,8,Naive,3.583333
 MIMAROPA Region,cpi,9,Naive,3.700000
 MIMAROPA Region,cpi,10,Naive,4.150000
 MIMAROPA Region,cpi,11,Naive,4.466667
-MIMAROPA Region,cpi,12,Naive,4.783333
+MIMAROPA Region,cpi,12,Naive,4.766667
 MIMAROPA Region,cpi,1,Seasonal Naive,6.316667
 MIMAROPA Region,cpi,2,Seasonal Naive,6.183333
 MIMAROPA Region,cpi,3,Seasonal Naive,6.000000
@@ -1318,7 +1318,7 @@ MIMAROPA Region,cpi,8,Seasonal Naive,5.883333
 MIMAROPA Region,cpi,9,Seasonal Naive,5.600000
 MIMAROPA Region,cpi,10,Seasonal Naive,5.466667
 MIMAROPA Region,cpi,11,Seasonal Naive,4.883333
-MIMAROPA Region,cpi,12,Seasonal Naive,4.783333
+MIMAROPA Region,cpi,12,Seasonal Naive,4.766667
 MIMAROPA Region,inflation,1,ARIMA,0.366667
 MIMAROPA Region,inflation,2,ARIMA,0.616667
 MIMAROPA Region,inflation,3,ARIMA,0.833333
@@ -1330,7 +1330,7 @@ MIMAROPA Region,inflation,8,ARIMA,1.666667
 MIMAROPA Region,inflation,9,ARIMA,1.783333
 MIMAROPA Region,inflation,10,ARIMA,1.766667
 MIMAROPA Region,inflation,11,ARIMA,1.683333
-MIMAROPA Region,inflation,12,ARIMA,1.966667
+MIMAROPA Region,inflation,12,ARIMA,1.950000
 MIMAROPA Region,inflation,1,Linear Regression,2.050000
 MIMAROPA Region,inflation,2,Linear Regression,2.050000
 MIMAROPA Region,inflation,3,Linear Regression,2.066667
@@ -1342,7 +1342,7 @@ MIMAROPA Region,inflation,8,Linear Regression,1.983333
 MIMAROPA Region,inflation,9,Linear Regression,1.933333
 MIMAROPA Region,inflation,10,Linear Regression,1.883333
 MIMAROPA Region,inflation,11,Linear Regression,2.016667
-MIMAROPA Region,inflation,12,Linear Regression,2.100000
+MIMAROPA Region,inflation,12,Linear Regression,2.116667
 MIMAROPA Region,inflation,1,Moving Average,1.100000
 MIMAROPA Region,inflation,2,Moving Average,1.183333
 MIMAROPA Region,inflation,3,Moving Average,1.416667
@@ -1354,7 +1354,7 @@ MIMAROPA Region,inflation,8,Moving Average,3.500000
 MIMAROPA Region,inflation,9,Moving Average,3.583333
 MIMAROPA Region,inflation,10,Moving Average,3.950000
 MIMAROPA Region,inflation,11,Moving Average,4.133333
-MIMAROPA Region,inflation,12,Moving Average,4.333333
+MIMAROPA Region,inflation,12,Moving Average,4.316667
 MIMAROPA Region,inflation,1,Naive,0.483333
 MIMAROPA Region,inflation,2,Naive,0.683333
 MIMAROPA Region,inflation,3,Naive,0.833333
@@ -1366,7 +1366,7 @@ MIMAROPA Region,inflation,8,Naive,2.850000
 MIMAROPA Region,inflation,9,Naive,2.933333
 MIMAROPA Region,inflation,10,Naive,3.266667
 MIMAROPA Region,inflation,11,Naive,3.516667
-MIMAROPA Region,inflation,12,Naive,3.716667
+MIMAROPA Region,inflation,12,Naive,3.700000
 MIMAROPA Region,inflation,1,Seasonal Naive,5.233333
 MIMAROPA Region,inflation,2,Seasonal Naive,5.133333
 MIMAROPA Region,inflation,3,Seasonal Naive,4.966667
@@ -1378,7 +1378,7 @@ MIMAROPA Region,inflation,8,Seasonal Naive,4.700000
 MIMAROPA Region,inflation,9,Seasonal Naive,4.450000
 MIMAROPA Region,inflation,10,Seasonal Naive,4.333333
 MIMAROPA Region,inflation,11,Seasonal Naive,3.833333
-MIMAROPA Region,inflation,12,Seasonal Naive,3.716667
+MIMAROPA Region,inflation,12,Seasonal Naive,3.700000
 MIMAROPA Region,purchasing_power,1,ARIMA,0.003333
 MIMAROPA Region,purchasing_power,2,ARIMA,0.001667
 MIMAROPA Region,purchasing_power,3,ARIMA,0.006667
@@ -1450,7 +1450,7 @@ Region V (Bicol Region),cpi,8,ARIMA,2.448167
 Region V (Bicol Region),cpi,9,ARIMA,2.406721
 Region V (Bicol Region),cpi,10,ARIMA,2.585187
 Region V (Bicol Region),cpi,11,ARIMA,2.463636
-Region V (Bicol Region),cpi,12,ARIMA,2.475413
+Region V (Bicol Region),cpi,12,ARIMA,2.458746
 Region V (Bicol Region),cpi,1,Linear Regression,2.060424
 Region V (Bicol Region),cpi,2,Linear Regression,1.805222
 Region V (Bicol Region),cpi,3,Linear Regression,1.879241
@@ -1462,7 +1462,7 @@ Region V (Bicol Region),cpi,8,Linear Regression,2.080364
 Region V (Bicol Region),cpi,9,Linear Regression,1.945837
 Region V (Bicol Region),cpi,10,Linear Regression,2.044644
 Region V (Bicol Region),cpi,11,Linear Regression,1.880469
-Region V (Bicol Region),cpi,12,Linear Regression,2.142258
+Region V (Bicol Region),cpi,12,Linear Regression,2.125591
 Region V (Bicol Region),cpi,1,Moving Average,1.072222
 Region V (Bicol Region),cpi,2,Moving Average,1.088889
 Region V (Bicol Region),cpi,3,Moving Average,1.455556
@@ -1474,7 +1474,7 @@ Region V (Bicol Region),cpi,8,Moving Average,4.355556
 Region V (Bicol Region),cpi,9,Moving Average,4.655556
 Region V (Bicol Region),cpi,10,Moving Average,4.788889
 Region V (Bicol Region),cpi,11,Moving Average,5.288889
-Region V (Bicol Region),cpi,12,Moving Average,5.722222
+Region V (Bicol Region),cpi,12,Moving Average,5.705556
 Region V (Bicol Region),cpi,1,Naive,0.583333
 Region V (Bicol Region),cpi,2,Naive,0.666667
 Region V (Bicol Region),cpi,3,Naive,1.133333
@@ -1486,7 +1486,7 @@ Region V (Bicol Region),cpi,8,Naive,3.533333
 Region V (Bicol Region),cpi,9,Naive,3.833333
 Region V (Bicol Region),cpi,10,Naive,3.966667
 Region V (Bicol Region),cpi,11,Naive,4.466667
-Region V (Bicol Region),cpi,12,Naive,4.900000
+Region V (Bicol Region),cpi,12,Naive,4.883333
 Region V (Bicol Region),cpi,1,Seasonal Naive,5.400000
 Region V (Bicol Region),cpi,2,Seasonal Naive,5.383333
 Region V (Bicol Region),cpi,3,Seasonal Naive,5.116667
@@ -1498,7 +1498,7 @@ Region V (Bicol Region),cpi,8,Seasonal Naive,5.850000
 Region V (Bicol Region),cpi,9,Seasonal Naive,5.650000
 Region V (Bicol Region),cpi,10,Seasonal Naive,5.516667
 Region V (Bicol Region),cpi,11,Seasonal Naive,5.183333
-Region V (Bicol Region),cpi,12,Seasonal Naive,4.900000
+Region V (Bicol Region),cpi,12,Seasonal Naive,4.883333
 Region V (Bicol Region),inflation,1,ARIMA,0.566667
 Region V (Bicol Region),inflation,2,ARIMA,0.650000
 Region V (Bicol Region),inflation,3,ARIMA,0.850000
@@ -1990,7 +1990,7 @@ Region VII (Central Visayas),cpi,8,ARIMA,2.380074
 Region VII (Central Visayas),cpi,9,ARIMA,2.651301
 Region VII (Central Visayas),cpi,10,ARIMA,2.549478
 Region VII (Central Visayas),cpi,11,ARIMA,2.263966
-Region VII (Central Visayas),cpi,12,ARIMA,1.764471
+Region VII (Central Visayas),cpi,12,ARIMA,1.747804
 Region VII (Central Visayas),cpi,1,Linear Regression,2.512074
 Region VII (Central Visayas),cpi,2,Linear Regression,2.456496
 Region VII (Central Visayas),cpi,3,Linear Regression,2.734250
@@ -2002,7 +2002,7 @@ Region VII (Central Visayas),cpi,8,Linear Regression,4.089692
 Region VII (Central Visayas),cpi,9,Linear Regression,4.133874
 Region VII (Central Visayas),cpi,10,Linear Regression,4.425240
 Region VII (Central Visayas),cpi,11,Linear Regression,4.339623
-Region VII (Central Visayas),cpi,12,Linear Regression,4.384045
+Region VII (Central Visayas),cpi,12,Linear Regression,4.367378
 Region VII (Central Visayas),cpi,1,Moving Average,1.016667
 Region VII (Central Visayas),cpi,2,Moving Average,0.727778
 Region VII (Central Visayas),cpi,3,Moving Average,1.361111
@@ -2014,7 +2014,7 @@ Region VII (Central Visayas),cpi,8,Moving Average,3.783333
 Region VII (Central Visayas),cpi,9,Moving Average,4.033333
 Region VII (Central Visayas),cpi,10,Moving Average,4.550000
 Region VII (Central Visayas),cpi,11,Moving Average,4.800000
-Region VII (Central Visayas),cpi,12,Moving Average,5.100000
+Region VII (Central Visayas),cpi,12,Moving Average,5.083333
 Region VII (Central Visayas),cpi,1,Naive,0.600000
 Region VII (Central Visayas),cpi,2,Naive,0.566667
 Region VII (Central Visayas),cpi,3,Naive,1.033333
@@ -2026,7 +2026,7 @@ Region VII (Central Visayas),cpi,8,Naive,3.366667
 Region VII (Central Visayas),cpi,9,Naive,3.616667
 Region VII (Central Visayas),cpi,10,Naive,4.133333
 Region VII (Central Visayas),cpi,11,Naive,4.383333
-Region VII (Central Visayas),cpi,12,Naive,4.683333
+Region VII (Central Visayas),cpi,12,Naive,4.666667
 Region VII (Central Visayas),cpi,1,Seasonal Naive,5.000000
 Region VII (Central Visayas),cpi,2,Seasonal Naive,4.766667
 Region VII (Central Visayas),cpi,3,Seasonal Naive,5.000000
@@ -2038,7 +2038,7 @@ Region VII (Central Visayas),cpi,8,Seasonal Naive,5.416667
 Region VII (Central Visayas),cpi,9,Seasonal Naive,5.233333
 Region VII (Central Visayas),cpi,10,Seasonal Naive,5.200000
 Region VII (Central Visayas),cpi,11,Seasonal Naive,4.566667
-Region VII (Central Visayas),cpi,12,Seasonal Naive,4.683333
+Region VII (Central Visayas),cpi,12,Seasonal Naive,4.666667
 Region VII (Central Visayas),inflation,1,ARIMA,0.550000
 Region VII (Central Visayas),inflation,2,ARIMA,0.533333
 Region VII (Central Visayas),inflation,3,ARIMA,0.766667
@@ -2050,7 +2050,7 @@ Region VII (Central Visayas),inflation,8,ARIMA,2.016667
 Region VII (Central Visayas),inflation,9,ARIMA,2.250000
 Region VII (Central Visayas),inflation,10,ARIMA,2.116667
 Region VII (Central Visayas),inflation,11,ARIMA,1.900000
-Region VII (Central Visayas),inflation,12,ARIMA,1.466667
+Region VII (Central Visayas),inflation,12,ARIMA,1.450000
 Region VII (Central Visayas),inflation,1,Linear Regression,2.266667
 Region VII (Central Visayas),inflation,2,Linear Regression,2.233333
 Region VII (Central Visayas),inflation,3,Linear Regression,2.483333
@@ -2062,7 +2062,7 @@ Region VII (Central Visayas),inflation,8,Linear Regression,3.533333
 Region VII (Central Visayas),inflation,9,Linear Regression,3.566667
 Region VII (Central Visayas),inflation,10,Linear Regression,3.816667
 Region VII (Central Visayas),inflation,11,Linear Regression,3.716667
-Region VII (Central Visayas),inflation,12,Linear Regression,3.733333
+Region VII (Central Visayas),inflation,12,Linear Regression,3.716667
 Region VII (Central Visayas),inflation,1,Moving Average,0.900000
 Region VII (Central Visayas),inflation,2,Moving Average,0.633333
 Region VII (Central Visayas),inflation,3,Moving Average,1.216667
@@ -2074,7 +2074,7 @@ Region VII (Central Visayas),inflation,8,Moving Average,3.216667
 Region VII (Central Visayas),inflation,9,Moving Average,3.450000
 Region VII (Central Visayas),inflation,10,Moving Average,3.866667
 Region VII (Central Visayas),inflation,11,Moving Average,4.050000
-Region VII (Central Visayas),inflation,12,Moving Average,4.300000
+Region VII (Central Visayas),inflation,12,Moving Average,4.283333
 Region VII (Central Visayas),inflation,1,Naive,0.533333
 Region VII (Central Visayas),inflation,2,Naive,0.500000
 Region VII (Central Visayas),inflation,3,Naive,0.933333
@@ -2086,7 +2086,7 @@ Region VII (Central Visayas),inflation,8,Naive,2.883333
 Region VII (Central Visayas),inflation,9,Naive,3.083333
 Region VII (Central Visayas),inflation,10,Naive,3.500000
 Region VII (Central Visayas),inflation,11,Naive,3.716667
-Region VII (Central Visayas),inflation,12,Naive,3.950000
+Region VII (Central Visayas),inflation,12,Naive,3.933333
 Region VII (Central Visayas),inflation,1,Seasonal Naive,4.500000
 Region VII (Central Visayas),inflation,2,Seasonal Naive,4.300000
 Region VII (Central Visayas),inflation,3,Seasonal Naive,4.483333
@@ -2098,7 +2098,7 @@ Region VII (Central Visayas),inflation,8,Seasonal Naive,4.650000
 Region VII (Central Visayas),inflation,9,Seasonal Naive,4.483333
 Region VII (Central Visayas),inflation,10,Seasonal Naive,4.433333
 Region VII (Central Visayas),inflation,11,Seasonal Naive,3.866667
-Region VII (Central Visayas),inflation,12,Seasonal Naive,3.950000
+Region VII (Central Visayas),inflation,12,Seasonal Naive,3.933333
 Region VII (Central Visayas),purchasing_power,1,ARIMA,0.003333
 Region VII (Central Visayas),purchasing_power,2,ARIMA,0.006667
 Region VII (Central Visayas),purchasing_power,3,ARIMA,0.008333
