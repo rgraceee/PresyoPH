@@ -37,13 +37,18 @@ python3 -m venv .venv
 
    To re-import, drop the old database first (`DROP DATABASE presyoph_db;`),
    since the dump does not overwrite existing tables.
+
+   The data runs to **November 2026**. If you already have an older copy of
+   `presyoph_db` (data to August 2026), either drop it and re-import the dump,
+   or update it in place with `python data_pipeline/load_database.py`, which
+   adds the new months and applies PSA's revisions.
 3. Check the import. These row counts should match:
 
    | Table              | Rows    |
    |--------------------|---------|
-   | `cpi`              | 174,720 |
-   | `inflation`        | 154,560 |
-   | `purchasing_power` | 12,480  |
+   | `cpi`              | 179,760 |
+   | `inflation`        | 159,600 |
+   | `purchasing_power` | 12,840  |
    | `fies`             | 4,554   |
    | `areas`            | 120     |
    | `categories`       | 14      |

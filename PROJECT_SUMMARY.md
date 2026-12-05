@@ -171,9 +171,9 @@ PresyoPH/
 **Source**: All data comes from the Philippine Statistics Authority (PSA) via OpenSTAT (statistics.bettergov.ph). The data is public and aggregate; no personal information is used.
 
 **Datasets**:
-- **Consumer Price Index (CPI)**: Monthly, Jan 2018 – Aug 2026; national, 18 regions, 120 areas, 13 commodity groups. Base year 2018 = 100. ~174,720 rows.
-- **Inflation rate**: Monthly, Jan 2019 – Aug 2026; same areas and categories. ~154,560 rows.
-- **Purchasing power of the peso**: Monthly, Jan 2018 – Aug 2026; national and areas. ~12,480 rows.
+- **Consumer Price Index (CPI)**: Monthly, Jan 2018 – Nov 2026; national, 18 regions, 120 areas, 13 commodity groups. Base year 2018 = 100. ~179,760 rows.
+- **Inflation rate**: Monthly, Jan 2019 – Nov 2026; same areas and categories. ~159,600 rows.
+- **Purchasing power of the peso**: Monthly, Jan 2018 – Nov 2026; national and areas. ~12,840 rows.
 - **FIES (Family Income and Expenditure Survey)**: 2023 only; national and regions; 10 income deciles. 4,554 rows.
 
 **Storage**: Data is stored in a MySQL database (`presyoph_db`) with tables: `areas`, `categories`, `cpi`, `inflation`, `purchasing_power`, `fies`. The database is set up using `database/schema.sql` and populated with `database/presyoph_db.sql`. Cleaned CSVs are in `datasets/processed/`, and model outputs are in `datasets/outputs/`.

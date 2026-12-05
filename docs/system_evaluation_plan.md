@@ -35,16 +35,16 @@ Each value below is read off the dashboard and compared with two references: the
 
 | # | Check | Expected (from `presyoph_db`) | PSA reference |
 |---|---|---|---|
-| D1 | National CPI, all items, Aug 2026 | 136.4 (Jul 2026: 135.6) | OpenSTAT CPI, 2018 = 100 |
+| D1 | National CPI, all items, Nov 2026 | 138.5 (Oct 2026: 138.6) | OpenSTAT CPI, 2018 = 100 |
 | D2 | National CPI, all items, Jan 2018 | 97.2 | OpenSTAT CPI, 2018 = 100 |
-| D3 | National inflation, all items, Aug 2026 | 6.1% (Jul 2026: 6.2%) | OpenSTAT inflation rate |
-| D4 | Purchasing power of the peso, Aug 2026 | 0.73 | OpenSTAT purchasing power |
-| D5 | Highest-inflation category, Aug 2026 | 07 – Transport, 13.5% | OpenSTAT inflation by commodity group |
-| D6 | Highest regional inflation, Aug 2026 | Caraga and Davao Region, both 8.9% (tied) | OpenSTAT inflation by region |
-| D7 | Lowest regional inflation, Aug 2026 | NCR, 4.1% | OpenSTAT inflation by region |
+| D3 | National inflation, all items, Nov 2026 | 7.4% (Oct 2026: 7.8%) | OpenSTAT inflation rate |
+| D4 | Purchasing power of the peso, Nov 2026 | 0.72 | OpenSTAT purchasing power |
+| D5 | Highest-inflation category, Nov 2026 | 07 – Transport, 16.1% | OpenSTAT inflation by commodity group |
+| D6 | Highest regional inflation, Nov 2026 | BARMM, 9.8% | OpenSTAT inflation by region |
+| D7 | Lowest regional inflation, Nov 2026 | NCR, 5.5% | OpenSTAT inflation by region |
 | D8 | FIES 2023, Philippines, all income groups | Income 314.82, expenditure 229.99, savings 84.83 (thousand pesos) | PSA FIES 2023 table |
 | D9 | FIES 2023, Philippines, first and tenth decile income | 127.70 and 798.10 | PSA FIES 2023 table |
-| D10 | Next-month CPI forecast (Sep 2026) | 136.9, 95% interval 135.8–138.0, ARIMA | `datasets/outputs/forecasts.csv` |
+| D10 | Next-month CPI forecast (Dec 2026) | 138.7, 95% interval 137.6–139.8, ARIMA | `datasets/outputs/forecasts.csv` |
 | D11 | Selected model and its metrics table | ARIMA; values match `datasets/outputs/metrics.csv` | `datasets/outputs/` |
 
 Also check on every screen: units are labelled (index points, %, pesos, thousand pesos), dates show the correct month, and the PSA source is credited.
@@ -62,7 +62,7 @@ One row per feature in Section III of the proposal. Mark each check Pass / Fail 
 - [ ] Inflation starts in January 2019, as in the proposal's inflation dataset
 
 **2. Purchasing Power Analysis**
-- [ ] Purchasing power chart loads, Jan 2018 – Aug 2026
+- [ ] Purchasing power chart loads, Jan 2018 – Nov 2026
 - [ ] Values fall as CPI rises (purchasing power = 100 ÷ CPI)
 
 **3. Regional Comparison**
@@ -115,15 +115,15 @@ In line with the proposal's data privacy section, no personal information is rec
 
 The tasks follow the two decisions the proposal says PresyoPH supports: household budgeting and regional planning. For each task, note whether it was completed, completed with help, or not completed, and anything the participant found confusing.
 
-| # | For | Task | Answer (Aug 2026 data) |
+| # | For | Task | Answer (Nov 2026 data) |
 |---|---|---|---|
-| T1 | All | "How much have prices risen compared with a year ago?" | Inflation 6.1% |
-| T2 | Household | "Which kind of spending has gone up the most?" | Transport, 13.5% |
-| T3 | Household | "How much is one peso worth today compared with 2018?" | About ₱0.73 |
-| T4 | All | "What are prices expected to do over the next 6 months, and how sure is the forecast?" | CPI rising to about 138.9 by Feb 2027; the participant should mention the range (interval) |
+| T1 | All | "How much have prices risen compared with a year ago?" | Inflation 7.4% |
+| T2 | Household | "Which kind of spending has gone up the most?" | Transport, 16.1% |
+| T3 | Household | "How much is one peso worth today compared with 2018?" | About ₱0.72 |
+| T4 | All | "What are prices expected to do over the next 6 months, and how sure is the forecast?" | CPI rising to about 140.6 by May 2027; the participant should mention the range (interval) |
 | T5 | Household | "Find how much a family in the lowest income group earns and saves in a year." | ₱127,700 income, ₱13,740 savings (2023) |
 | T6 | Student / researcher | "Which forecasting model did the system choose, and why?" | ARIMA: lowest MAE, RMSE and MAPE |
-| T7 | Planner | "Which regions have the highest inflation right now? Where does your own region stand?" | Caraga and Davao Region (8.9%); own region varies |
+| T7 | Planner | "Which regions have the highest inflation right now? Where does your own region stand?" | BARMM (9.8%); own region varies |
 | T8 | Planner | "Compare inflation in your region with NCR over the past year." | Varies by region |
 
 T5, T7 and T8 need screens that are not built yet; drop or adapt them if those screens change.
@@ -159,4 +159,4 @@ For the report:
 - [ ] Keep or drop the optional 1–5 ratings (3.5)
 - [ ] Assign facilitator and note-taker for each session
 - [ ] Set dates: internal testing after the remaining screens are built; walkthroughs after any fixes from internal testing
-- [ ] Update the expected values in 2.2 and 3.4 if the data is refreshed past August 2026
+- [x] Update the expected values in 2.2 and 3.4 for the November 2026 data (done December 2026; update again with the next refresh)

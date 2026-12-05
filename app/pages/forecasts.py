@@ -143,15 +143,21 @@ def main():
 
     latest_month = month_options("cpi")[-1]
     with section_card("Filters", "Set the forecast indicator, horizon, history period, region, and model comparison options below.", icon="trend"):
-        c1, c2, c3, c4, c5 = st.columns([1.3, 1.1, 1.1, 1.4, 1.7], vertical_alignment="top")
-        area = c1.selectbox("Region", areas, format_func=lambda a: "Philippines (national)" if a == data.NATIONAL else a,
-                            index=0, key="fc_area", label_visibility="collapsed")
-        variable = c2.segmented_control("Forecast indicator", VARIABLES, default="cpi",
+        # Row 1: the two button groups get half the width each, so every option stays visible.
+        c1, c2 = st.columns(2, vertical_alignment="top")
+        variable = c1.segmented_control("Forecast indicator", VARIABLES, default="cpi",
                                         format_func=theme.INDICATOR_SHORT_NAMES.get, required=True)
-        horizon = c3.segmented_control("Forecast horizon", HORIZONS, default=6,
+        horizon = c2.segmented_control("Forecast horizon", HORIZONS, default=6,
                                        format_func=lambda h: f"{h} months", required=True)
-        period = period_dropdown("fc_period", default="12M")
+        # Row 2: history period, model toggle, and the projected change.
+        c3, c4, c5, c6 = st.columns([1.8, 1.3, 1.0, 1.1], vertical_alignment="center")
+        with c3:
+            period = period_dropdown("fc_period", default="12M")
         show_other = c4.toggle("Show other models", help="Add the models that were not selected to the chart.")
+        with c6:
+            area = c6.selectbox("Region", areas,
+                                format_func=lambda a: "Philippines (national)" if a == data.NATIONAL else a,
+                                index=0, key="fc_area", label_visibility="collapsed")
         try:
             forecast = data.get_forecast(variable, horizon, area=area)
         except (ValueError, FileNotFoundError):
@@ -173,7 +179,7 @@ def main():
     with right:
         results_card(variable, horizon, forecast, latest, final_model)
 
-    # ── Model comparison: wins summary, significance, residual check, interval notes ──
+    # Model comparison: wins summary, significance, residual check, interval notes
     with section_card("Model comparison notes", "How the selected model was chosen and how it compares to baselines.", icon="chart"):
         wins_summary = data.get_model_wins_summary()
         if wins_summary:
@@ -204,8 +210,9 @@ def main():
            f'Moving Average interval may sit entirely above its forecast at longer steps because CPI has '
            f'historically risen. Treat longer-horizon intervals as indicative only.</div>')
 
-    md(f'<div class="pp-foot-note" style="margin-top:1.5rem">{html.escape(tokens.PSA_ATTRIBUTION)}</div>'
-       f'<div class="pp-disclaimer"><b>Forecast disclaimer:</b> {html.escape(tokens.FORECAST_DISCLAIMER)}</div>')
+    # The PSA source line is shown once, in the shared page footer (shell.footer).
+    md(f'<div class="pp-disclaimer" style="margin-top:1.5rem"><b>Forecast disclaimer:</b> '
+       f'{html.escape(tokens.FORECAST_DISCLAIMER)}</div>')
 
 
 main()

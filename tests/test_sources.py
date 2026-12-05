@@ -19,7 +19,7 @@ def test_series_is_monthly_and_complete(indicator, start):
     assert values.name == indicator
     assert values.index.freqstr == "MS"
     assert values.index[0] == pd.Timestamp(start)
-    assert values.index[-1] == pd.Timestamp("2026-08-01")
+    assert values.index[-1] == pd.Timestamp("2026-11-01")
     assert values.dtype == float
     assert values.notna().all()
 

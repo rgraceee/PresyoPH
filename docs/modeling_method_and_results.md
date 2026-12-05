@@ -4,7 +4,7 @@
 
 This document describes how the CPI forecasting models were built, evaluated, and selected, and what they found. It is written for the team and as source material for the paper. Every number here comes from the notebooks in `notebooks/` and the files in `datasets/outputs/`, which can be regenerated from the raw PSA data (see [Reproducing the results](#9-reproducing-the-results)).
 
-**In short:** national all-items CPI was forecast with ARIMA, Linear Regression, and Moving Average. Evaluated over six forecast periods (72 months per model), **ARIMA was the most accurate on all three metrics** and was selected. Its forecast has CPI rising from 136.4 (August 2026) to about 141.2 by August 2027.
+**In short:** national all-items CPI was forecast with ARIMA, Linear Regression, and Moving Average. Evaluated over six forecast periods (72 months per model), **ARIMA was the most accurate on all three metrics** and was selected. Refit on data to November 2026, its forecast has CPI rising from 138.5 (November 2026) to about 143.0 by November 2027.
 
 ---
 
@@ -15,7 +15,7 @@ This document describes how the CPI forecasting models were built, evaluated, an
   - inflation (%) = (CPI<sub>t</sub> ÷ CPI<sub>t−12</sub> − 1) × 100
   - purchasing power = 100 ÷ CPI<sub>t</sub>
 
-  Applied to the historical data, both formulas reproduce PSA's published series exactly (0 differences over 92 and 104 months). Deriving them keeps the three forecasts consistent with each other and stays within the proposal's scope, since inflation and purchasing power are never used as predictors.
+  Applied to the historical data, both formulas reproduce PSA's published series exactly (0 differences over 95 and 107 months). Deriving them keeps the three forecasts consistent with each other and stays within the proposal's scope, since inflation and purchasing power are never used as predictors.
 - **FIES** (2023 only) is not forecast; it is used descriptively on the dashboard.
 
 ## 2. Data
@@ -24,8 +24,9 @@ This document describes how the CPI forecasting models were built, evaluated, an
 |---|---|
 | Source | `presyoph_db` MySQL database, built by `data_pipeline/` from the PSA OpenSTAT exports in `datasets/raw/` (CPI_1–3.xlsx, Inflation_1–2.xlsx, PurchasingPower.xlsx) |
 | Series | PHILIPPINES, 0 – ALL ITEMS, CPI 2018 = 100 |
-| Period | January 2018 – August 2026, 104 monthly observations, no missing values |
-| Unreleased months | September–December 2026 are marked ".." by PSA and excluded, not imputed |
+| Period | January 2018 – August 2026, 104 monthly observations, no missing values (used for the exploratory analysis and the evaluation in sections 3–6) |
+| Final forecast data | January 2018 – November 2026, 107 monthly observations, after PSA's November 2026 release was added (section 7) |
+| Unreleased months | December 2026 is marked ".." by PSA and excluded, not imputed |
 
 The CPI_2 and CPI_3 exports both contain 2023; their 20,160 overlapping values are identical, so duplicates were dropped without conflict.
 
@@ -146,23 +147,33 @@ ARIMA's error grows steadily with the horizon, so the dashboard's 3-month view i
 ![Error by step](../reports/figures/16_error_by_step.png)
 
 
-## 7. Final forecast (September 2026 – August 2027)
+## 7. Final forecast (December 2026 – November 2027)
 
-The selected model was refit on all 104 months with the same tuning procedure, giving **ARIMA(0, 1, 1) with a drift of 0.383 points per month**. (The order differs from the test-origin model because the tuning is repeated on the longer data; at the test origin the two orders were within 0.1 AIC points.)
+PSA's November 2026 release added September–November 2026 to the data (see `docs/data_preprocessing.md`, section 3.2). The evaluation in sections 5–6 was not redone: its test period stays September 2025 – August 2026, and national all-items CPI was not revised, so its results and the choice of ARIMA are unchanged. Only the final forecast was refit.
+
+The selected model was refit on all 107 months with the same tuning procedure, giving **ARIMA(0, 1, 1) with a drift of 0.389 points per month**. (The order differs from the test-origin model because the tuning is repeated on the longer data; at the test origin the two orders were within 0.1 AIC points.)
 
 | Month | CPI (95% interval) | Inflation, % (95% interval) | Purchasing power (95% interval) |
 |---|---|---|---|
-| Sep 2026 | 136.95 (135.85–138.05) | 6.6 (5.7–7.4) | 0.73 (0.72–0.74) |
-| Nov 2026 | 137.71 (135.38–140.05) | 6.8 (5.0–8.7) | 0.73 (0.71–0.74) |
-| Feb 2027 | 138.86 (135.42–142.31) | 5.8 (3.2–8.5) | 0.72 (0.70–0.74) |
-| Apr 2027 | 139.63 (135.62–143.64) | 2.3 (−0.6–5.2) | 0.72 (0.70–0.74) |
-| Aug 2027 | 141.16 (136.20–146.13) | 3.5 (−0.1–7.1) | 0.71 (0.68–0.73) |
+| Dec 2026 | 138.69 (137.59–139.79) | 6.7 (5.8–7.5) | 0.72 (0.72–0.73) |
+| Feb 2027 | 139.47 (137.10–141.83) | 6.3 (4.5–8.1) | 0.72 (0.71–0.73) |
+| Apr 2027 | 140.24 (137.08–143.40) | 2.7 (0.4–5.1) | 0.71 (0.70–0.73) |
+| Aug 2027 | 141.80 (137.47–146.13) | 4.0 (0.8–7.1) | 0.71 (0.68–0.73) |
+| Nov 2027 | 142.96 (137.93–147.99) | 3.2 (−0.4–6.9) | 0.70 (0.68–0.72) |
 
 All 12 months are in `datasets/outputs/forecasts.csv`.
 
 - CPI is forecast to keep rising at about the long-run average rate.
-- Inflation stays around 6–7% until early 2027, then drops to 2.3% in April 2027. This is a **base effect**: from April 2027 prices are compared with the already-high April 2026 level, so the year-on-year rate falls even though prices keep rising.
-- The intervals widen quickly; by mid-2027 the inflation interval spans roughly 0–7%. The 12-month view should be presented as indicative only.
+- Inflation stays around 6–7% until February 2027, then drops to 2.7% in April 2027. This is a **base effect**: from April 2027 prices are compared with the already-high April 2026 level, so the year-on-year rate falls even though prices keep rising.
+- The intervals widen quickly; by mid-2027 the inflation interval spans roughly 1–7%. The 12-month view should be presented as indicative only.
+
+**How the earlier forecast did.** The forecast made from August 2026 covered September–November 2026, which PSA has now released. All nine values (three months × CPI, inflation, purchasing power) fell inside its 95% intervals, but CPI came in above the forecast every month, by 0.75 to 1.27 points:
+
+| Month | CPI forecast (95% interval) | CPI actual | Inflation forecast | Inflation actual |
+|---|---|---|---|---|
+| Sep 2026 | 136.95 (135.85–138.05) | 137.7 | 6.6% | 7.2% |
+| Oct 2026 | 137.33 (135.51–139.16) | 138.6 | 6.8% | 7.8% |
+| Nov 2026 | 137.71 (135.38–140.05) | 138.5 | 6.8% | 7.4% |
 
 ![Final forecast](../reports/figures/17_final_forecast.png)
 

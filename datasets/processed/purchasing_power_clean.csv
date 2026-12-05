@@ -12362,7 +12362,7 @@ date,area,value,unit,base_year
 2026-08-01,PHILIPPINES,0.73,peso,2018
 2026-08-01,..National Capital Region (NCR),0.76,peso,2018
 2026-08-01,..Areas Outside National Capital Region (AONCR),0.73,peso,2018
-2026-08-01,..Cordillera Administrative Region (CAR),0.74,peso,2018
+2026-08-01,..Cordillera Administrative Region (CAR),0.73,peso,2018
 2026-08-01,....Abra,0.7,peso,2018
 2026-08-01,....Benguet,0.75,peso,2018
 2026-08-01,....Ifugao,0.74,peso,2018
@@ -12399,7 +12399,7 @@ date,area,value,unit,base_year
 2026-08-01,....Rizal,0.68,peso,2018
 2026-08-01,....City of Lucena (Capital),0.76,peso,2018
 2026-08-01,..MIMAROPA Region,0.7,peso,2018
-2026-08-01,....Marinduque,0.71,peso,2018
+2026-08-01,....Marinduque,0.72,peso,2018
 2026-08-01,....Occidental Mindoro,0.68,peso,2018
 2026-08-01,....Oriental Mindoro,0.67,peso,2018
 2026-08-01,....Palawan,0.72,peso,2018
@@ -12479,3 +12479,363 @@ date,area,value,unit,base_year
 2026-08-01,....City of Bacolod (Capital),0.7,peso,2018
 2026-08-01,....Negros Oriental,0.76,peso,2018
 2026-08-01,....Siquijor,0.71,peso,2018
+2026-09-01,PHILIPPINES,0.73,peso,2018
+2026-09-01,..National Capital Region (NCR),0.75,peso,2018
+2026-09-01,..Areas Outside National Capital Region (AONCR),0.72,peso,2018
+2026-09-01,..Cordillera Administrative Region (CAR),0.73,peso,2018
+2026-09-01,....Abra,0.68,peso,2018
+2026-09-01,....Benguet,0.74,peso,2018
+2026-09-01,....Ifugao,0.73,peso,2018
+2026-09-01,....Kalinga,0.74,peso,2018
+2026-09-01,....Mountain Province,0.69,peso,2018
+2026-09-01,....Apayao,0.69,peso,2018
+2026-09-01,....City of Baguio,0.74,peso,2018
+2026-09-01,..Region I (Ilocos Region),0.74,peso,2018
+2026-09-01,....Ilocos Norte,0.76,peso,2018
+2026-09-01,....Ilocos Sur,0.73,peso,2018
+2026-09-01,....La Union,0.76,peso,2018
+2026-09-01,....Pangasinan,0.73,peso,2018
+2026-09-01,..Region II (Cagayan Valley),0.73,peso,2018
+2026-09-01,....Batanes,0.66,peso,2018
+2026-09-01,....Cagayan,0.71,peso,2018
+2026-09-01,....Isabela,0.76,peso,2018
+2026-09-01,....Nueva Vizcaya,0.7,peso,2018
+2026-09-01,....Quirino,0.71,peso,2018
+2026-09-01,..Region III (Central Luzon),0.7,peso,2018
+2026-09-01,....Bataan,0.68,peso,2018
+2026-09-01,....Bulacan,0.72,peso,2018
+2026-09-01,....Nueva Ecija,0.7,peso,2018
+2026-09-01,....Pampanga,0.68,peso,2018
+2026-09-01,....Tarlac,0.71,peso,2018
+2026-09-01,....Zambales,0.71,peso,2018
+2026-09-01,....Aurora,0.7,peso,2018
+2026-09-01,....City of Angeles,0.72,peso,2018
+2026-09-01,....City of Olongapo,0.71,peso,2018
+2026-09-01,..Region IV-A (CALABARZON),0.72,peso,2018
+2026-09-01,....Batangas,0.73,peso,2018
+2026-09-01,....Cavite,0.73,peso,2018
+2026-09-01,....Laguna,0.75,peso,2018
+2026-09-01,....Quezon,0.74,peso,2018
+2026-09-01,....Rizal,0.68,peso,2018
+2026-09-01,....City of Lucena (Capital),0.76,peso,2018
+2026-09-01,..MIMAROPA Region,0.7,peso,2018
+2026-09-01,....Marinduque,0.71,peso,2018
+2026-09-01,....Occidental Mindoro,0.68,peso,2018
+2026-09-01,....Oriental Mindoro,0.67,peso,2018
+2026-09-01,....Palawan,0.72,peso,2018
+2026-09-01,....Romblon,0.73,peso,2018
+2026-09-01,....City of Puerto Princesa (Capital),0.73,peso,2018
+2026-09-01,..Region V (Bicol Region),0.69,peso,2018
+2026-09-01,....Albay,0.69,peso,2018
+2026-09-01,....Camarines Norte,0.69,peso,2018
+2026-09-01,....Camarines Sur,0.67,peso,2018
+2026-09-01,....Catanduanes,0.69,peso,2018
+2026-09-01,....Masbate,0.7,peso,2018
+2026-09-01,....Sorsogon,0.72,peso,2018
+2026-09-01,..Region VI (Western Visayas),0.73,peso,2018
+2026-09-01,....Aklan,0.72,peso,2018
+2026-09-01,....Antique,0.71,peso,2018
+2026-09-01,....Capiz,0.73,peso,2018
+2026-09-01,....Iloilo,0.73,peso,2018
+2026-09-01,....Guimaras,0.72,peso,2018
+2026-09-01,....City of Iloilo (Capital),0.71,peso,2018
+2026-09-01,..Region VII (Central Visayas),0.74,peso,2018
+2026-09-01,....Bohol,0.73,peso,2018
+2026-09-01,....Cebu,0.73,peso,2018
+2026-09-01,....City of Cebu (Capital),0.77,peso,2018
+2026-09-01,....City of Lapu-Lapu,0.77,peso,2018
+2026-09-01,....City of Mandaue,0.76,peso,2018
+2026-09-01,..Region VIII (Eastern Visayas),0.74,peso,2018
+2026-09-01,....Eastern Samar,0.73,peso,2018
+2026-09-01,....Leyte,0.75,peso,2018
+2026-09-01,....Northern Samar,0.74,peso,2018
+2026-09-01,....Samar,0.69,peso,2018
+2026-09-01,....Southern Leyte,0.75,peso,2018
+2026-09-01,....Biliran,0.74,peso,2018
+2026-09-01,....City of Tacloban (Capital),0.79,peso,2018
+2026-09-01,..Region IX (Zamboanga Peninsula),0.74,peso,2018
+2026-09-01,....Zamboanga del Norte,0.74,peso,2018
+2026-09-01,....Zamboanga del Sur,0.73,peso,2018
+2026-09-01,....Zamboanga Sibugay,0.72,peso,2018
+2026-09-01,....City of Zamboanga,0.77,peso,2018
+2026-09-01,....City of Isabela,0.81,peso,2018
+2026-09-01,..Region X (Northern Mindanao),0.73,peso,2018
+2026-09-01,....Bukidnon,0.72,peso,2018
+2026-09-01,....Camiguin,0.73,peso,2018
+2026-09-01,....Lanao del Norte,0.75,peso,2018
+2026-09-01,....Misamis Occidental,0.74,peso,2018
+2026-09-01,....Misamis Oriental,0.72,peso,2018
+2026-09-01,....City of Iligan,0.74,peso,2018
+2026-09-01,....City of Cagayan de Oro (Capital),0.75,peso,2018
+2026-09-01,..Region XI (Davao Region),0.71,peso,2018
+2026-09-01,....Davao del Norte,0.74,peso,2018
+2026-09-01,....Davao del Sur,0.68,peso,2018
+2026-09-01,....Davao Oriental,0.71,peso,2018
+2026-09-01,....Davao de Oro,0.69,peso,2018
+2026-09-01,....Davao Occidental,0.72,peso,2018
+2026-09-01,....City of Davao,0.71,peso,2018
+2026-09-01,..Region XII (SOCCSKSARGEN),0.73,peso,2018
+2026-09-01,....Cotabato,0.7,peso,2018
+2026-09-01,....South Cotabato,0.73,peso,2018
+2026-09-01,....Sultan Kudarat,0.75,peso,2018
+2026-09-01,....Sarangani,0.7,peso,2018
+2026-09-01,....City of General Santos,0.74,peso,2018
+2026-09-01,..Bangsamoro Autonomous Region in Muslim Mindanao (BARMM),0.73,peso,2018
+2026-09-01,....City of Cotabato,0.72,peso,2018
+2026-09-01,....Basilan,0.71,peso,2018
+2026-09-01,....Lanao del Sur,0.73,peso,2018
+2026-09-01,....Maguindanao,0.73,peso,2018
+2026-09-01,....Sulu,0.75,peso,2018
+2026-09-01,....Tawi-tawi,0.73,peso,2018
+2026-09-01,..Region XIII (Caraga),0.72,peso,2018
+2026-09-01,....Agusan del Norte,0.73,peso,2018
+2026-09-01,....Agusan del Sur,0.72,peso,2018
+2026-09-01,....Surigao del Norte,0.72,peso,2018
+2026-09-01,....Surigao del Sur,0.71,peso,2018
+2026-09-01,....Dinagat Islands,0.67,peso,2018
+2026-09-01,....City of Butuan (Capital),0.73,peso,2018
+2026-09-01,..Negros Island Region (NIR),0.7,peso,2018
+2026-09-01,....Negros Occidental,0.68,peso,2018
+2026-09-01,....City of Bacolod (Capital),0.7,peso,2018
+2026-09-01,....Negros Oriental,0.76,peso,2018
+2026-09-01,....Siquijor,0.71,peso,2018
+2026-10-01,PHILIPPINES,0.72,peso,2018
+2026-10-01,..National Capital Region (NCR),0.75,peso,2018
+2026-10-01,..Areas Outside National Capital Region (AONCR),0.72,peso,2018
+2026-10-01,..Cordillera Administrative Region (CAR),0.72,peso,2018
+2026-10-01,....Abra,0.68,peso,2018
+2026-10-01,....Benguet,0.73,peso,2018
+2026-10-01,....Ifugao,0.72,peso,2018
+2026-10-01,....Kalinga,0.73,peso,2018
+2026-10-01,....Mountain Province,0.69,peso,2018
+2026-10-01,....Apayao,0.69,peso,2018
+2026-10-01,....City of Baguio,0.73,peso,2018
+2026-10-01,..Region I (Ilocos Region),0.73,peso,2018
+2026-10-01,....Ilocos Norte,0.75,peso,2018
+2026-10-01,....Ilocos Sur,0.72,peso,2018
+2026-10-01,....La Union,0.76,peso,2018
+2026-10-01,....Pangasinan,0.72,peso,2018
+2026-10-01,..Region II (Cagayan Valley),0.72,peso,2018
+2026-10-01,....Batanes,0.66,peso,2018
+2026-10-01,....Cagayan,0.7,peso,2018
+2026-10-01,....Isabela,0.76,peso,2018
+2026-10-01,....Nueva Vizcaya,0.69,peso,2018
+2026-10-01,....Quirino,0.71,peso,2018
+2026-10-01,..Region III (Central Luzon),0.7,peso,2018
+2026-10-01,....Bataan,0.68,peso,2018
+2026-10-01,....Bulacan,0.71,peso,2018
+2026-10-01,....Nueva Ecija,0.69,peso,2018
+2026-10-01,....Pampanga,0.68,peso,2018
+2026-10-01,....Tarlac,0.71,peso,2018
+2026-10-01,....Zambales,0.72,peso,2018
+2026-10-01,....Aurora,0.7,peso,2018
+2026-10-01,....City of Angeles,0.72,peso,2018
+2026-10-01,....City of Olongapo,0.69,peso,2018
+2026-10-01,..Region IV-A (CALABARZON),0.72,peso,2018
+2026-10-01,....Batangas,0.72,peso,2018
+2026-10-01,....Cavite,0.73,peso,2018
+2026-10-01,....Laguna,0.74,peso,2018
+2026-10-01,....Quezon,0.74,peso,2018
+2026-10-01,....Rizal,0.67,peso,2018
+2026-10-01,....City of Lucena (Capital),0.75,peso,2018
+2026-10-01,..MIMAROPA Region,0.69,peso,2018
+2026-10-01,....Marinduque,0.7,peso,2018
+2026-10-01,....Occidental Mindoro,0.68,peso,2018
+2026-10-01,....Oriental Mindoro,0.66,peso,2018
+2026-10-01,....Palawan,0.72,peso,2018
+2026-10-01,....Romblon,0.73,peso,2018
+2026-10-01,....City of Puerto Princesa (Capital),0.73,peso,2018
+2026-10-01,..Region V (Bicol Region),0.69,peso,2018
+2026-10-01,....Albay,0.69,peso,2018
+2026-10-01,....Camarines Norte,0.69,peso,2018
+2026-10-01,....Camarines Sur,0.67,peso,2018
+2026-10-01,....Catanduanes,0.69,peso,2018
+2026-10-01,....Masbate,0.7,peso,2018
+2026-10-01,....Sorsogon,0.72,peso,2018
+2026-10-01,..Region VI (Western Visayas),0.72,peso,2018
+2026-10-01,....Aklan,0.72,peso,2018
+2026-10-01,....Antique,0.71,peso,2018
+2026-10-01,....Capiz,0.72,peso,2018
+2026-10-01,....Iloilo,0.72,peso,2018
+2026-10-01,....Guimaras,0.71,peso,2018
+2026-10-01,....City of Iloilo (Capital),0.7,peso,2018
+2026-10-01,..Region VII (Central Visayas),0.74,peso,2018
+2026-10-01,....Bohol,0.73,peso,2018
+2026-10-01,....Cebu,0.72,peso,2018
+2026-10-01,....City of Cebu (Capital),0.76,peso,2018
+2026-10-01,....City of Lapu-Lapu,0.77,peso,2018
+2026-10-01,....City of Mandaue,0.75,peso,2018
+2026-10-01,..Region VIII (Eastern Visayas),0.74,peso,2018
+2026-10-01,....Eastern Samar,0.73,peso,2018
+2026-10-01,....Leyte,0.75,peso,2018
+2026-10-01,....Northern Samar,0.73,peso,2018
+2026-10-01,....Samar,0.68,peso,2018
+2026-10-01,....Southern Leyte,0.75,peso,2018
+2026-10-01,....Biliran,0.74,peso,2018
+2026-10-01,....City of Tacloban (Capital),0.79,peso,2018
+2026-10-01,..Region IX (Zamboanga Peninsula),0.74,peso,2018
+2026-10-01,....Zamboanga del Norte,0.74,peso,2018
+2026-10-01,....Zamboanga del Sur,0.74,peso,2018
+2026-10-01,....Zamboanga Sibugay,0.71,peso,2018
+2026-10-01,....City of Zamboanga,0.76,peso,2018
+2026-10-01,....City of Isabela,0.81,peso,2018
+2026-10-01,..Region X (Northern Mindanao),0.73,peso,2018
+2026-10-01,....Bukidnon,0.71,peso,2018
+2026-10-01,....Camiguin,0.72,peso,2018
+2026-10-01,....Lanao del Norte,0.74,peso,2018
+2026-10-01,....Misamis Occidental,0.73,peso,2018
+2026-10-01,....Misamis Oriental,0.71,peso,2018
+2026-10-01,....City of Iligan,0.74,peso,2018
+2026-10-01,....City of Cagayan de Oro (Capital),0.74,peso,2018
+2026-10-01,..Region XI (Davao Region),0.71,peso,2018
+2026-10-01,....Davao del Norte,0.74,peso,2018
+2026-10-01,....Davao del Sur,0.67,peso,2018
+2026-10-01,....Davao Oriental,0.71,peso,2018
+2026-10-01,....Davao de Oro,0.7,peso,2018
+2026-10-01,....Davao Occidental,0.72,peso,2018
+2026-10-01,....City of Davao,0.71,peso,2018
+2026-10-01,..Region XII (SOCCSKSARGEN),0.72,peso,2018
+2026-10-01,....Cotabato,0.71,peso,2018
+2026-10-01,....South Cotabato,0.73,peso,2018
+2026-10-01,....Sultan Kudarat,0.75,peso,2018
+2026-10-01,....Sarangani,0.7,peso,2018
+2026-10-01,....City of General Santos,0.74,peso,2018
+2026-10-01,..Bangsamoro Autonomous Region in Muslim Mindanao (BARMM),0.73,peso,2018
+2026-10-01,....City of Cotabato,0.72,peso,2018
+2026-10-01,....Basilan,0.72,peso,2018
+2026-10-01,....Lanao del Sur,0.73,peso,2018
+2026-10-01,....Maguindanao,0.73,peso,2018
+2026-10-01,....Sulu,0.75,peso,2018
+2026-10-01,....Tawi-tawi,0.73,peso,2018
+2026-10-01,..Region XIII (Caraga),0.72,peso,2018
+2026-10-01,....Agusan del Norte,0.73,peso,2018
+2026-10-01,....Agusan del Sur,0.72,peso,2018
+2026-10-01,....Surigao del Norte,0.73,peso,2018
+2026-10-01,....Surigao del Sur,0.71,peso,2018
+2026-10-01,....Dinagat Islands,0.66,peso,2018
+2026-10-01,....City of Butuan (Capital),0.73,peso,2018
+2026-10-01,..Negros Island Region (NIR),0.7,peso,2018
+2026-10-01,....Negros Occidental,0.68,peso,2018
+2026-10-01,....City of Bacolod (Capital),0.69,peso,2018
+2026-10-01,....Negros Oriental,0.75,peso,2018
+2026-10-01,....Siquijor,0.71,peso,2018
+2026-11-01,PHILIPPINES,0.72,peso,2018
+2026-11-01,..National Capital Region (NCR),0.75,peso,2018
+2026-11-01,..Areas Outside National Capital Region (AONCR),0.72,peso,2018
+2026-11-01,..Cordillera Administrative Region (CAR),0.72,peso,2018
+2026-11-01,....Abra,0.68,peso,2018
+2026-11-01,....Benguet,0.74,peso,2018
+2026-11-01,....Ifugao,0.73,peso,2018
+2026-11-01,....Kalinga,0.73,peso,2018
+2026-11-01,....Mountain Province,0.69,peso,2018
+2026-11-01,....Apayao,0.69,peso,2018
+2026-11-01,....City of Baguio,0.73,peso,2018
+2026-11-01,..Region I (Ilocos Region),0.73,peso,2018
+2026-11-01,....Ilocos Norte,0.75,peso,2018
+2026-11-01,....Ilocos Sur,0.72,peso,2018
+2026-11-01,....La Union,0.76,peso,2018
+2026-11-01,....Pangasinan,0.73,peso,2018
+2026-11-01,..Region II (Cagayan Valley),0.72,peso,2018
+2026-11-01,....Batanes,0.66,peso,2018
+2026-11-01,....Cagayan,0.7,peso,2018
+2026-11-01,....Isabela,0.76,peso,2018
+2026-11-01,....Nueva Vizcaya,0.69,peso,2018
+2026-11-01,....Quirino,0.71,peso,2018
+2026-11-01,..Region III (Central Luzon),0.7,peso,2018
+2026-11-01,....Bataan,0.68,peso,2018
+2026-11-01,....Bulacan,0.71,peso,2018
+2026-11-01,....Nueva Ecija,0.69,peso,2018
+2026-11-01,....Pampanga,0.68,peso,2018
+2026-11-01,....Tarlac,0.71,peso,2018
+2026-11-01,....Zambales,0.72,peso,2018
+2026-11-01,....Aurora,0.71,peso,2018
+2026-11-01,....City of Angeles,0.73,peso,2018
+2026-11-01,....City of Olongapo,0.69,peso,2018
+2026-11-01,..Region IV-A (CALABARZON),0.72,peso,2018
+2026-11-01,....Batangas,0.72,peso,2018
+2026-11-01,....Cavite,0.72,peso,2018
+2026-11-01,....Laguna,0.74,peso,2018
+2026-11-01,....Quezon,0.74,peso,2018
+2026-11-01,....Rizal,0.67,peso,2018
+2026-11-01,....City of Lucena (Capital),0.76,peso,2018
+2026-11-01,..MIMAROPA Region,0.69,peso,2018
+2026-11-01,....Marinduque,0.7,peso,2018
+2026-11-01,....Occidental Mindoro,0.68,peso,2018
+2026-11-01,....Oriental Mindoro,0.65,peso,2018
+2026-11-01,....Palawan,0.72,peso,2018
+2026-11-01,....Romblon,0.74,peso,2018
+2026-11-01,....City of Puerto Princesa (Capital),0.73,peso,2018
+2026-11-01,..Region V (Bicol Region),0.69,peso,2018
+2026-11-01,....Albay,0.69,peso,2018
+2026-11-01,....Camarines Norte,0.69,peso,2018
+2026-11-01,....Camarines Sur,0.68,peso,2018
+2026-11-01,....Catanduanes,0.69,peso,2018
+2026-11-01,....Masbate,0.7,peso,2018
+2026-11-01,....Sorsogon,0.73,peso,2018
+2026-11-01,..Region VI (Western Visayas),0.72,peso,2018
+2026-11-01,....Aklan,0.72,peso,2018
+2026-11-01,....Antique,0.71,peso,2018
+2026-11-01,....Capiz,0.72,peso,2018
+2026-11-01,....Iloilo,0.73,peso,2018
+2026-11-01,....Guimaras,0.7,peso,2018
+2026-11-01,....City of Iloilo (Capital),0.7,peso,2018
+2026-11-01,..Region VII (Central Visayas),0.74,peso,2018
+2026-11-01,....Bohol,0.73,peso,2018
+2026-11-01,....Cebu,0.72,peso,2018
+2026-11-01,....City of Cebu (Capital),0.77,peso,2018
+2026-11-01,....City of Lapu-Lapu,0.77,peso,2018
+2026-11-01,....City of Mandaue,0.75,peso,2018
+2026-11-01,..Region VIII (Eastern Visayas),0.74,peso,2018
+2026-11-01,....Eastern Samar,0.72,peso,2018
+2026-11-01,....Leyte,0.75,peso,2018
+2026-11-01,....Northern Samar,0.73,peso,2018
+2026-11-01,....Samar,0.69,peso,2018
+2026-11-01,....Southern Leyte,0.75,peso,2018
+2026-11-01,....Biliran,0.74,peso,2018
+2026-11-01,....City of Tacloban (Capital),0.79,peso,2018
+2026-11-01,..Region IX (Zamboanga Peninsula),0.74,peso,2018
+2026-11-01,....Zamboanga del Norte,0.74,peso,2018
+2026-11-01,....Zamboanga del Sur,0.73,peso,2018
+2026-11-01,....Zamboanga Sibugay,0.71,peso,2018
+2026-11-01,....City of Zamboanga,0.76,peso,2018
+2026-11-01,....City of Isabela,0.82,peso,2018
+2026-11-01,..Region X (Northern Mindanao),0.73,peso,2018
+2026-11-01,....Bukidnon,0.72,peso,2018
+2026-11-01,....Camiguin,0.72,peso,2018
+2026-11-01,....Lanao del Norte,0.74,peso,2018
+2026-11-01,....Misamis Occidental,0.73,peso,2018
+2026-11-01,....Misamis Oriental,0.71,peso,2018
+2026-11-01,....City of Iligan,0.74,peso,2018
+2026-11-01,....City of Cagayan de Oro (Capital),0.75,peso,2018
+2026-11-01,..Region XI (Davao Region),0.71,peso,2018
+2026-11-01,....Davao del Norte,0.75,peso,2018
+2026-11-01,....Davao del Sur,0.67,peso,2018
+2026-11-01,....Davao Oriental,0.71,peso,2018
+2026-11-01,....Davao de Oro,0.7,peso,2018
+2026-11-01,....Davao Occidental,0.72,peso,2018
+2026-11-01,....City of Davao,0.71,peso,2018
+2026-11-01,..Region XII (SOCCSKSARGEN),0.73,peso,2018
+2026-11-01,....Cotabato,0.71,peso,2018
+2026-11-01,....South Cotabato,0.73,peso,2018
+2026-11-01,....Sultan Kudarat,0.76,peso,2018
+2026-11-01,....Sarangani,0.71,peso,2018
+2026-11-01,....City of General Santos,0.75,peso,2018
+2026-11-01,..Bangsamoro Autonomous Region in Muslim Mindanao (BARMM),0.73,peso,2018
+2026-11-01,....City of Cotabato,0.72,peso,2018
+2026-11-01,....Basilan,0.72,peso,2018
+2026-11-01,....Lanao del Sur,0.72,peso,2018
+2026-11-01,....Maguindanao,0.73,peso,2018
+2026-11-01,....Sulu,0.75,peso,2018
+2026-11-01,....Tawi-tawi,0.73,peso,2018
+2026-11-01,..Region XIII (Caraga),0.72,peso,2018
+2026-11-01,....Agusan del Norte,0.72,peso,2018
+2026-11-01,....Agusan del Sur,0.72,peso,2018
+2026-11-01,....Surigao del Norte,0.72,peso,2018
+2026-11-01,....Surigao del Sur,0.71,peso,2018
+2026-11-01,....Dinagat Islands,0.67,peso,2018
+2026-11-01,....City of Butuan (Capital),0.73,peso,2018
+2026-11-01,..Negros Island Region (NIR),0.7,peso,2018
+2026-11-01,....Negros Occidental,0.68,peso,2018
+2026-11-01,....City of Bacolod (Capital),0.69,peso,2018
+2026-11-01,....Negros Oriental,0.75,peso,2018
+2026-11-01,....Siquijor,0.71,peso,2018

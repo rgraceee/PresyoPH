@@ -1,4 +1,8 @@
-"""Loads cleaned CSVs from datasets/processed/ into presyoph_db."""
+"""Loads cleaned CSVs from datasets/processed/ into presyoph_db.
+
+Safe to re-run on an existing database: new months are added, and CPI,
+inflation and purchasing power values that PSA revised are updated.
+"""
 
 import os
 from pathlib import Path
@@ -83,9 +87,10 @@ cpi_records = [
 ]
 
 cpi_sql = """
-INSERT IGNORE INTO cpi
+INSERT INTO cpi
     (date, area_id, category_id, value, base_year)
 VALUES (%s, %s, %s, %s, %s)
+ON DUPLICATE KEY UPDATE value = VALUES(value)
 """
 load_data_records(cpi_records, cpi_sql, "CPI")
 
@@ -111,9 +116,10 @@ inflation_records = [
 ]
 
 inflation_sql = """
-INSERT IGNORE INTO inflation
+INSERT INTO inflation
     (date, area_id, category_id, value, unit)
 VALUES (%s, %s, %s, %s, %s)
+ON DUPLICATE KEY UPDATE value = VALUES(value)
 """
 load_data_records(inflation_records, inflation_sql, "Inflation")
 
@@ -135,9 +141,10 @@ pp_records = [
 ]
 
 pp_sql = """
-INSERT IGNORE INTO purchasing_power
+INSERT INTO purchasing_power
     (date, area_id, value, unit, base_year)
 VALUES (%s, %s, %s, %s, %s)
+ON DUPLICATE KEY UPDATE value = VALUES(value)
 """
 load_data_records(pp_records, pp_sql, "Purchasing Power")
 

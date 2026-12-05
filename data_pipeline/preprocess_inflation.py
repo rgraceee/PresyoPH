@@ -4,6 +4,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from latest_release import apply_release, read_release
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_DIR = BASE_DIR / "datasets" / "raw"
 PROCESSED_DIR = BASE_DIR / "datasets" / "processed"
@@ -80,6 +82,10 @@ inflation_clean = inflation_clean.sort_values(
     by=["date", "area", "category"]
 ).reset_index(drop=True)
 
+# PSA's November 2026 release adds Sep-Nov 2026 and revises some earlier months.
+inflation_release = read_release(RAW_DIR / "Inflation_Nov2026.csv.gz", ["area", "category"])
+inflation_clean = apply_release(inflation_clean, inflation_release, ["area", "category"])
+
 
 final_duplicates = inflation_clean.duplicated(
     subset=["date", "area", "category"]
@@ -91,7 +97,7 @@ final_coverage = (
     .nunique()
 )
 
-expected_months = 92
+expected_months = 95
 expected_final_rows = (
     inflation_clean["area"].nunique()
     * inflation_clean["category"].nunique()

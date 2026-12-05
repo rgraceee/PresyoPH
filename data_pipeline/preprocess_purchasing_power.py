@@ -3,6 +3,8 @@
 from pathlib import Path
 import pandas as pd
 
+from latest_release import apply_release, read_release
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_DIR = BASE_DIR / "datasets" / "raw"
 PROCESSED_DIR = BASE_DIR / "datasets" / "processed"
@@ -80,6 +82,17 @@ purchasing_power_long = (
     .copy()
 )
 
+# PSA's November 2026 release adds Sep-Nov 2026 and revises some earlier months.
+purchasing_power_release = read_release(
+    RAW_DIR / "PurchasingPower_Nov2026.csv.gz",
+    ["area"]
+)
+purchasing_power_long = apply_release(
+    purchasing_power_long,
+    purchasing_power_release,
+    ["area"]
+)
+
 
 duplicates_ppp = (
     purchasing_power_long
@@ -95,7 +108,7 @@ coverage_ppp = (
     .nunique()
 )
 
-expected_months_ppp = 104
+expected_months_ppp = 107
 
 expected_rows_ppp = (
     len(purchasing_power_data)
