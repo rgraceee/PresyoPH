@@ -27,6 +27,7 @@ ICONS = {
     "calendar": _SVG.format('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>'),
     "users": _SVG.format('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'),
     "info": _SVG.format('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'),
+    "edit": _SVG.format('<path d="M3 17.29V21h3.71L17.8 5.99A8.53 8.53 0 0 1 19 4c0-2.61-3.1-4.96-6.39-5.48l-1.66-.15A7.3 7.3 0 0 0 11 1c-3.11 0-5.83 2.04-6.83 5l-1.16 2.86a8.53 8.53 0 0 1 2.12 6.11L4 17.29Z"/><path d="M13 2L15 4l3 3-2 2-1.5-1.5L13 5.5l-1.5 1.5L11 8l2 2Z"/>'),
 }
 
 
@@ -52,12 +53,17 @@ def page_header(title, subtitle, right_html=""):
 
 
 @contextmanager
-def section_card(title=None, subtitle=None, icon="chart", key=None, right=None):
+def section_card(title=None, subtitle=None, icon="chart", key=None, right=None, right_html=None):
     container = st.container(key=key or f"section_{title or 'card'}")
     with container:
         if title:
             icon_html = ICONS.get(icon, icon)
-            right_html = f'<div class="pp-right">{esc(right)}</div>' if right else ""
+            if right_html is not None:
+                right_html = f'<div class="pp-right">{right_html}</div>'
+            elif right is not None:
+                right_html = f'<div class="pp-right">{esc(right)}</div>'
+            else:
+                right_html = ""
             sub_html = f'<p>{esc(subtitle)}</p>' if subtitle else ""
             # Icon and title sit on one baseline-aligned row (pp-head-row).
             # The subtitle stays below, left-aligned with the title text.
