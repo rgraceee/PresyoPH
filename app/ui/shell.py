@@ -91,6 +91,14 @@ def sidebar(pages):
                 label, icon = _nav_label_icon(key)
                 st.page_link(pages[key], label=label, icon=icon)
 
+            md('<div class="pp-nav-sep"></div>')
+            md('<div class="pp-nav-group">Admin</div>')
+            if "admin" in pages:
+                st.page_link(pages["admin"], label="Admin Dashboard", icon=":material/admin_panel_settings:")
+                st.page_link(pages["admin_records"], label="CPI Records", icon=":material/table_view:")
+            else:
+                st.page_link(pages["login"], label="Login", icon=":material/login:")
+
 
 def _go(target, state):
     st.session_state.update(state)
@@ -126,7 +134,7 @@ def _notices():
 
 def topbar(pages):
     target = st.session_state.pop("_goto", None)
-    if target:
+    if target and target in pages:
         st.switch_page(pages[target])
 
 

@@ -61,14 +61,15 @@ FIES_DECILES = [
 ]
 
 
-def _query(sql, columns):
+def connect():
+    """Open a connection to presyoph_db (settings from DB_* environment variables)."""
     import mysql.connector
 
     host = os.getenv("DB_HOST", "localhost")
     port = int(os.getenv("DB_PORT", "3306"))
     database = os.getenv("DB_NAME", "presyoph_db")
     try:
-        conn = mysql.connector.connect(
+        return mysql.connector.connect(
             host=host,
             port=port,
             user=os.getenv("DB_USER", "root"),
@@ -81,6 +82,10 @@ def _query(sql, columns):
             "Start MySQL in the XAMPP Control Panel and make sure the database is "
             "imported; see 'Database' in README.md."
         ) from err
+
+
+def _query(sql, columns):
+    conn = connect()
     try:
         cursor = conn.cursor()
         try:

@@ -74,6 +74,42 @@ Run the tests:
 .venv\Scripts\python -m pytest
 ```
 
+## Admin Dashboard
+
+The public dashboard needs no login. Administrators sign in with **Login** at
+the bottom of the sidebar to add CPI records; purchasing power and inflation are
+calculated automatically and appear on the public dashboard as soon as a record
+is saved. Submitted records are listed on the **CPI Records** page (sidebar,
+under Admin), where they can be searched, viewed, edited and deleted.
+
+Create an admin account once, on the computer that runs the app:
+
+```powershell
+.venv\Scripts\python -m app.ui.auth add admin
+```
+
+It asks for a password (at least 8 characters) and saves only a hash of it in
+`.streamlit/secrets.toml`, which git ignores, so it is never uploaded. Run it
+again with the same name to change the password, or with another name to add a
+second admin. Restart Streamlit afterwards.
+
+How admin records work:
+
+- Values go into the same `cpi`, `inflation` and `purchasing_power` tables the
+  dashboard reads. The `admin_cpi_records` table (created automatically) only
+  records who entered each row and when.
+- A record must be the month after the latest one for its area and category
+  (no gaps). PSA data cannot be edited or deleted from the admin panel, and only
+  the latest month of a series can be deleted.
+- Purchasing power is saved for All Items only, as PSA publishes it.
+- Rankings across regions or categories use the latest month that is complete
+  for all of them, so a partly entered month never shows a half-empty ranking.
+- Admin records make the row counts in `data_pipeline/validate_database.py`
+  differ from the PSA totals; that is expected. A later PSA release loaded with
+  `load_database.py` replaces admin values for the same months.
+- The forecast is not refit automatically; run `python -m modeling.run_pipeline`
+  to include new national All Items months in it.
+
 ## Project layout
 
 | Path             | Contents                                              |

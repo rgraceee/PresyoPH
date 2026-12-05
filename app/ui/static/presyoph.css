@@ -655,3 +655,21 @@ input[type="number"] { -moz-appearance: textfield; }
     padding: var(--space-4); border-radius: var(--radius);
   }
 }
+
+/* ── Admin Dashboard tables (calculation preview, record details) ── */
+.pp-admin-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 6px 0 10px; }
+.pp-admin-table th { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid #E8EEE9; }
+.pp-admin-table td { padding: 9px 10px; border-bottom: 1px solid #F0F4F1; vertical-align: top; }
+.pp-admin-table tr:last-child td { border-bottom: none; }
+.st-key-adm_header .pp-hero { margin-bottom: 0; }
+.st-key-adm_header { margin-bottom: 1.25rem; }
+.pp-admin-user { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 0.5rem; }
+.pp-admin-latest { margin: 0; padding: 0.85rem 0 1.1rem; }
+/* Admin calculation preview: comparison with last month */
+.pp-cmp { font-weight: 800; margin-right: 2px; }
+.pp-cmp-worse { color: var(--red); }
+.pp-cmp-better { color: var(--accent); }
+.pp-cmp-same, .pp-cmp-none { color: var(--muted); }
+.pp-cmp-warning { background: #FFF6E5; border: 1px solid #F5D08A; color: #8A5A00; border-radius: 10px;
+  padding: 0.6rem 0.8rem; font-size: 13px; margin: 0.25rem 0 1rem; }
