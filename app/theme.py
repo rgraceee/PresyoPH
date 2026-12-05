@@ -10,7 +10,6 @@ MODEL_COLORS = {
     "ARIMA": "#1F6B4A",
     "Linear Regression": "#F0A92E",
     "Moving Average": "#F2762E",
-    "ETS": "#9CA3AF",
 }
 
 ACTUAL_COLOR = "#0F3D36"

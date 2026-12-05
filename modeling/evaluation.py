@@ -2,6 +2,8 @@
 
 import numpy as np
 import pandas as pd
+from scipy import stats as sp_stats
+from statsmodels.stats.diagnostic import acorr_ljungbox
 
 from modeling import config
 from modeling.derive import derive_all, derive_intervals
@@ -159,3 +161,48 @@ def error_by_step(predictions, variable="cpi"):
     rows = predictions[predictions["variable"] == variable].dropna(subset=["actual"])
     rows = rows.assign(abs_error=rows["error"].abs())
     return rows.pivot_table(index="step", columns="model", values="abs_error", aggfunc="mean")
+
+
+def diebold_mariano(selected_errors, baseline_errors, loss="squared"):
+    """Diebold-Mariano test of equal predictive accuracy.
+
+    Compares the selected model's loss against a baseline model's loss on the
+    same pooled rolling-origin errors. Returns (statistic, p_value). Small
+    p-value means the selected model is significantly more accurate.
+    """
+    selected_errors = np.asarray(selected_errors, dtype=float)
+    baseline_errors = np.asarray(baseline_errors, dtype=float)
+    mask = ~(np.isnan(selected_errors) | np.isnan(baseline_errors))
+    selected_errors = selected_errors[mask]
+    baseline_errors = baseline_errors[mask]
+    if len(selected_errors) < 2:
+        return float("nan"), float("nan")
+
+    if loss == "squared":
+        d = selected_errors ** 2 - baseline_errors ** 2
+    elif loss == "absolute":
+        d = np.abs(selected_errors) - np.abs(baseline_errors)
+    else:
+        raise ValueError(f"Unknown loss {loss!r}; use 'squared' or 'absolute'.")
+
+    mean_d = float(np.mean(d))
+    var_d = float(np.var(d, ddof=1))
+    if var_d <= 0:
+        return float(mean_d), 1.0
+    stat = mean_d / np.sqrt(var_d / len(d))
+    p_value = 2 * (1 - sp_stats.norm.cdf(abs(stat)))
+    return float(stat), float(p_value)
+
+
+def arima_residual_autocorrelation(fitted_model, lags=(6, 12, 24)):
+    """Ljung-Box test on ARIMA standardized residuals.
+
+    Returns dict mapping lag -> p-value. High p-values (e.g. > 0.05) mean no
+    remaining autocorrelation, which supports the ARIMA fit.
+    """
+    try:
+        resid = fitted_model.resid
+    except AttributeError:
+        return {}
+    result = acorr_ljungbox(resid, lags=list(lags), return_df=True)
+    return {int(lag): float(p) for lag, p in zip(result.index, result["lb_pvalue"])}

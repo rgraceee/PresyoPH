@@ -1,6 +1,7 @@
 """Data access layer for the PresyoPH dashboard."""
 
 import pandas as pd
+import numpy as np
 
 from backend import sources
 
@@ -263,10 +264,10 @@ def get_model_info():
     return sources.model_info()
 
 
-def get_forecast(variable="cpi", horizon=12, model=None):
+def get_forecast(variable="cpi", horizon=12, model=None, area="PHILIPPINES"):
     _check_indicator(variable)
     _check_horizon(horizon)
-    table = sources.forecasts_table()
+    table = sources.forecasts_table(area)
     if model is None:
         rows = table[table["is_selected"]]
     else:
@@ -277,29 +278,30 @@ def get_forecast(variable="cpi", horizon=12, model=None):
     return rows[["date", "step", "forecast", "lower", "upper"]].sort_values("step").reset_index(drop=True)
 
 
-def get_forecast_origin(variable="cpi"):
+def get_forecast_origin(variable="cpi", area="PHILIPPINES"):
     """Return the latest origin date from the forecast CSV for a variable.
 
     Used to detect staleness: if the origin is older than the latest month in
     the database, the forecasts are based on outdated data.
     """
-    table = sources.forecasts_table()
+    table = sources.forecasts_table(area)
     rows = table[table["variable"] == variable]
     if rows.empty or "origin" not in table.columns:
         return None
     return pd.Timestamp(rows["origin"].max())
 
 
-def get_next_month_forecast(variable="cpi"):
-    row = get_forecast(variable, horizon=1).iloc[0]
+def get_next_month_forecast(variable="cpi", area="PHILIPPINES"):
+    row = get_forecast(variable, horizon=1, area=area).iloc[0]
+    info = get_model_info(area)
     return {"date": row["date"], "forecast": row["forecast"], "lower": row["lower"],
-            "upper": row["upper"], "model": get_final_model()}
+            "upper": row["upper"], "model": info["final_model"]}
 
 
-def get_model_metrics(variable=None, evaluation="pooled", period=None):
+def get_model_metrics(variable=None, evaluation="pooled", period=None, area="PHILIPPINES"):
     if evaluation not in EVALUATIONS:
         raise ValueError(f"Unknown evaluation {evaluation!r}. Choose one of: {', '.join(EVALUATIONS)}.")
-    table = sources.metrics_table()
+    table = sources.metrics_table(area)
     rows = table[table["evaluation"] == evaluation]
     if variable is not None:
         _check_indicator(variable)
@@ -314,43 +316,108 @@ def get_model_metrics(variable=None, evaluation="pooled", period=None):
                  "is_selected_model", "in_proposal"]].reset_index(drop=True)
 
 
-def get_test_predictions(variable="cpi", evaluation="main_test", model=None):
+def get_test_predictions(variable="cpi", evaluation="main_test", model=None, area="PHILIPPINES"):
     _check_indicator(variable)
     if evaluation not in ("main_test", "rolling_origin"):
         raise ValueError("evaluation must be 'main_test' or 'rolling_origin'.")
-    table = sources.test_predictions_table()
+    table = sources.test_predictions_table(area)
     rows = table[(table["evaluation"] == evaluation) & (table["variable"] == variable)]
     if model is not None:
         rows = rows[rows["model"] == model]
     return rows[["origin", "model", "date", "step", "forecast", "lower", "upper", "actual", "error"]].reset_index(drop=True)
 
 
-def get_error_by_step(variable="cpi", model=None):
+def get_error_by_step(variable="cpi", model=None, area="PHILIPPINES"):
     _check_indicator(variable)
-    table = sources.error_by_step_table()
+    table = sources.error_by_step_table(area)
     rows = table[table["variable"] == variable]
     if model is not None:
         rows = rows[rows["model"] == model]
     return rows[["model", "step", "mae"]].reset_index(drop=True)
 
 
-# Budget Check estimation constants
-BUDGET_VERDICTS = {
-    "comfortable": ("Comfortable", "#1F6B4A"),
-    "tight": ("Tight", "#F0A92E"),
-    "short": ("Short", "#E4572E"),
-}
-VERDICT_COMFORTABLE = 1.10
-VERDICT_TIGHT = 0.90
+# Inflation early-warning thresholds (Bangko Sentral ng Pilipinas target range: 2–4%).
+INFLATION_TARGET_LOW = 2.0
+INFLATION_TARGET_HIGH = 4.0
+
 AVG_HOUSEHOLD_SIZE = 4
 
 
-def estimate_budget(region, budget, budget_type, period_months, household_size):
+def get_model_info(area="PHILIPPINES"):
+    info = sources.model_info()
+    areas = info.get("areas", {})
+    if area in areas:
+        return areas[area]
+    return info
+
+
+def get_final_model(area="PHILIPPINES"):
+    return sources.model_info()["areas"][area]["final_model"]
+
+
+def get_model_wins_summary():
+    info = sources.model_info()
+    return info.get("model_wins_summary", {})
+
+
+def get_early_warning(area="PHILIPPINES", horizon=3):
+    """Classify expected inflation over the next horizon months.
+
+    Thresholds: below_target < 2%, within_target 2–4%, above_target > 4%
+    (Bangko Sentral ng Pilipinas inflation target range).
+    """
+    forecast = get_forecast("inflation", horizon=horizon, area=area)
+    if forecast.empty:
+        return {"area": area, "status": "no_data", "mean_inflation": None,
+                "months": [], "thresholds": (config.INFLATION_TARGET_LOW, config.INFLATION_TARGET_HIGH)}
+    values = forecast["forecast"].tolist()
+    mean_inflation = float(np.mean(values))
+    low, high = INFLATION_TARGET_LOW, INFLATION_TARGET_HIGH
+    if mean_inflation > high:
+        status = "above_target"
+    elif mean_inflation >= low:
+        status = "within_target"
+    else:
+        status = "below_target"
+    return {
+        "area": area,
+        "status": status,
+        "mean_inflation": mean_inflation,
+        "months": [{"date": str(r.date.date()), "inflation": float(r.forecast)} for r in forecast.itertuples()],
+        "thresholds": (low, high),
+    }
+
+
+def get_regions_to_watch(horizon=3):
+    """Rank regions by expected inflation over the next horizon months."""
+    rows = []
+    for area in [NATIONAL] + list_areas("region"):
+        try:
+            ew = get_early_warning(area, horizon)
+            if ew["status"] != "no_data":
+                rows.append({"area": area, "mean_inflation": ew["mean_inflation"],
+                             "status": ew["status"]})
+        except Exception:
+            continue
+    rows.sort(key=lambda r: r["mean_inflation"] or -1, reverse=True)
+    return rows
+
+
+def estimate_budget(region, budget, budget_type, period_months, household_size,
+                    extra_pct=5.0):
     """Estimate whether a budget covers household costs for 1-3 months.
 
     Returns a dict with the verdict, monthly cost series, totals, gap, runway,
     and notes about data sources used. Never raises; returns an ``error`` key
     when required data is missing.
+
+    Verdict rule (interval-based, replaces hardcoded 1.10 / 0.90 ratios):
+      Comfortable if budget covers even the upper 95% forecast cost bound.
+      Tight if budget covers the expected cost but not the upper bound.
+      Short if budget does not cover the expected cost.
+
+    Household size scaling is an assumption and limitation: FIES gives
+    per-family, not per-person, costs.
     """
     if budget is None or budget <= 0:
         return {"error": "Please enter a budget greater than zero."}
@@ -393,18 +460,32 @@ def estimate_budget(region, budget, budget_type, period_months, household_size):
     size_factor = float(household_size) / float(AVG_HOUSEHOLD_SIZE)
     monthly_cost *= size_factor
 
-    # ── Forecast for months 2 and 3 ─────────────────────────────────
-    forecast = get_forecast("cpi", horizon=period_months)
+    # ── Forecast for months 2 and 3 (expected + upper 95% bound) ────
+    forecast = get_forecast("cpi", horizon=period_months, area=region)
     monthly_costs = []
+    monthly_costs_upper = []
     for m in range(1, period_months + 1):
         if m == 1:
             cpi_m = cpi_latest
+            cpi_m_upper = cpi_latest
         else:
             row = forecast[forecast["step"] == m - 1]
-            cpi_m = float(row["forecast"].iloc[0]) if not row.empty else cpi_latest
+            if not row.empty:
+                cpi_m = float(row["forecast"].iloc[0])
+                cpi_m_upper = float(row["upper"].iloc[0])
+            else:
+                cpi_m = cpi_latest
+                cpi_m_upper = cpi_latest
         monthly_costs.append(monthly_cost * (cpi_m / cpi_latest))
+        monthly_costs_upper.append(monthly_cost * (cpi_m_upper / cpi_latest))
+
+    # Apply extra price-rise what-if.
+    extra_factor = 1.0 + float(extra_pct) / 100.0
+    monthly_costs = [c * extra_factor for c in monthly_costs]
+    monthly_costs_upper = [c * extra_factor for c in monthly_costs_upper]
 
     estimated_total = sum(monthly_costs)
+    estimated_total_upper = sum(monthly_costs_upper)
     monthly_avg = estimated_total / period_months if period_months else 0
 
     # ── Budget comparison ───────────────────────────────────────────
@@ -413,16 +494,34 @@ def estimate_budget(region, budget, budget_type, period_months, household_size):
     else:
         budget_total = float(budget)
 
-    ratio = budget_total / estimated_total if estimated_total else 0
     gap = budget_total - estimated_total
     runway = budget_total / monthly_avg if monthly_avg else 0
 
-    if ratio >= VERDICT_COMFORTABLE:
-        verdict_label, verdict_color = BUDGET_VERDICTS["comfortable"]
-    elif ratio >= VERDICT_TIGHT:
-        verdict_label, verdict_color = BUDGET_VERDICTS["tight"]
+    if budget_total >= estimated_total_upper:
+        verdict_label = "Comfortable"
+        verdict_color = "#1F6B4A"
+    elif budget_total >= estimated_total:
+        verdict_label = "Tight"
+        verdict_color = "#F0A92E"
     else:
-        verdict_label, verdict_color = BUDGET_VERDICTS["short"]
+        verdict_label = "Short"
+        verdict_color = "#E4572E"
+
+    min_comfortable_total = estimated_total_upper
+    if budget_type == "Per month":
+        min_comfortable_monthly = min_comfortable_total / period_months
+    else:
+        min_comfortable_monthly = min_comfortable_total
+
+    # First month the budget runs short.
+    remaining = budget_total
+    first_short_month = None
+    for m in range(period_months):
+        if remaining >= monthly_costs[m]:
+            remaining -= monthly_costs[m]
+        else:
+            first_short_month = m + 1
+            break
 
     return {
         "region": region,
@@ -433,15 +532,20 @@ def estimate_budget(region, budget, budget_type, period_months, household_size):
         "cpi_growth": cpi_growth,
         "size_factor": size_factor,
         "monthly_costs": monthly_costs,
+        "monthly_costs_upper": monthly_costs_upper,
         "estimated_total": estimated_total,
+        "estimated_total_upper": estimated_total_upper,
         "monthly_avg": monthly_avg,
         "budget_total": budget_total,
         "gap": gap,
         "runway": runway,
-        "ratio": ratio,
         "verdict_label": verdict_label,
         "verdict_color": verdict_color,
         "period_months": period_months,
         "latest_month": latest,
+        "extra_pct": float(extra_pct),
+        "min_comfortable_total": min_comfortable_total,
+        "min_comfortable_monthly": min_comfortable_monthly,
+        "first_short_month": first_short_month,
     }
 

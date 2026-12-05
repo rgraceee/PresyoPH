@@ -174,21 +174,21 @@ def summary_cards(latest, fies_all, area, asof):
                        foot=f"vs. {month_label(prev_month)}  ·  {area_disp}",
                        help="Consumer Price Index, 2018 = 100.")
     with cols[1]:
-        shell.kpi_card("Inflation Rate", theme.format_value("inflation", infl_val), "%", tone="deep",
+        shell.kpi_card("Inflation Rate", theme.format_value("inflation", infl_val), "%", tone="green",
                        delta=f"{'▲' if infl_val >= infl_prev else '▼'} {abs(infl_val - infl_prev):.1f} pts",
                        bad=infl_val > infl_prev, flat=True,
                        spark=sparkline(data.get_series("inflation", None, asof, area)["value"].tail(6).tolist(), "#F0A92E"),
                        foot="vs. last month",
                        help="How much higher prices are than in the same month a year earlier.")
     with cols[2]:
-        shell.kpi_card("Peso Purchasing Power", theme.format_value("purchasing_power", power_val), "₱", tone="gold",
+        shell.kpi_card("Peso Purchasing Power", theme.format_value("purchasing_power", power_val), "₱", tone="green",
                        delta=f"{'▲' if power_val >= power_prev else '▼'} {abs(power_val - power_prev):.2f}",
                        bad=power_val < power_prev, flat=True,
                        spark=sparkline(data.get_series("purchasing_power", None, asof, area)["value"].tail(6).tolist(), "#F2762E"),
                        foot="vs. last month",
                        help=f"Today's peso buys what about {power_val * 100:.0f} centavos bought in 2018.")
     with cols[3]:
-        shell.kpi_card("Average Household Spending", f"₱{fies_all['expenditure']:,.1f}k", "₱", tone="sage", flat=True,
+        shell.kpi_card("Average Household Spending", f"₱{fies_all['expenditure']:,.1f}k", "₱", tone="green", flat=True,
                        help="From the 2023 Family Income and Expenditure Survey.",
                        foot="FIES 2023 snapshot  ·  Not affected by filters")
 
@@ -436,17 +436,17 @@ def insights_card(latest, top, ranking, area, asof):
         st.caption("Generated automatically from the latest PSA data.")
 
 
-def forecast_card(latest, period):
+def forecast_card(latest, period, area):
     with section_card("Forecast (Next 3 Months)", f"CPI forecast from the selected model, with 95% range — {PERIOD_LABELS[period]}", icon="trend"):
-        forecast = data.get_forecast("cpi", 3)
+        forecast = data.get_forecast("cpi", 3, area=area)
         if forecast.empty:
             st.info("No forecast data available. Run the forecasting pipeline to generate projections.")
             md('<div class="pp-interp"><b>What this shows:</b> '
                'No forecast data available. Run the forecasting pipeline to generate projections.</div>')
             return
         hist_start = None if PERIODS[period] is None else forecast["date"].iloc[0] - pd.DateOffset(months=PERIODS[period] - 1)
-        history = data.get_series("cpi", start=hist_start)
-        info = data.get_model_info()
+        history = data.get_series("cpi", start=hist_start, area=area)
+        info = data.get_model_info(area)
         final_model = info["final_model"]
         fig = charts.forecast_figure(history, forecast, "cpi", final_model)
         fig.update_xaxes(tickformat="%b %Y", dtick=PERIOD_DTICK[period], showgrid=False)
@@ -468,7 +468,7 @@ def forecast_card(latest, period):
         caption = forecast_caption("cpi", history, forecast, 3, final_model)
         md(f'<div class="pp-interp"><b>What this shows:</b> {esc(caption)}</div>')
 
-        pp = data.get_forecast("purchasing_power", 3).iloc[-1]
+        pp = data.get_forecast("purchasing_power", 3, area=area).iloc[-1]
         now = latest["purchasing_power"]["value"]
         arrow = "▲" if pp["forecast"] >= now else "▼"
         tone = "good" if pp["forecast"] >= now else "bad"
@@ -514,7 +514,45 @@ def render():
         price_trend_card(period, asof, area)
 
     # Remaining sections (unchanged content and order).
-    forecast_card(latest, period)
+    forecast_card(latest, period, area)
+
+    # ── Early-warning alert for selected region ──
+    ew = data.get_early_warning(area, horizon=3)
+    status_colors = {
+        "above_target": ("#E4572E", "Above target"),
+        "within_target": ("#1F6B4A", "Within target"),
+        "below_target": ("#F0A92E", "Below target"),
+        "no_data": ("#6B7A72", "No data"),
+    }
+    color, label = status_colors.get(ew["status"], ("#6B7A72", "No data"))
+    pill_tone = {"above_target": "red", "within_target": "green", "below_target": "amber", "no_data": ""}.get(ew["status"], "")
+    with section_card(f"Early-warning: expected inflation (next 3 months)", f"Bangko Sentral target band: {ew['thresholds'][0]:.0f}–{ew['thresholds'][1]:.0f}%", icon="bulb"):
+        if ew["status"] == "no_data":
+            st.info("No forecast data available for early-warning classification.")
+        else:
+            mean_inf = ew["mean_inflation"]
+            md(f'<span class="pp-pill {pill_tone}" style="font-size:16px;font-weight:800">{esc(label)}</span>'
+               f'<div style="font-size:20px;font-weight:800">{mean_inf:.1f}%</div>')
+            md(f'<div class="pp-chart-note">Expected average inflation over the next 3 months for {area_label(area)}. '
+               f'Above {ew["thresholds"][1]:.0f}% = above target; {ew["thresholds"][0]:.0f}–{ew["thresholds"][1]:.0f}% = within target; '
+               f'below {ew["thresholds"][0]:.0f}% = below target.</div>')
+
+    # ── Regions to watch ──
+    watch = data.get_regions_to_watch(horizon=3)
+    with section_card("Regions to watch", "Regions ranked by expected inflation over the next 3 months.", icon="groups"):
+        if not watch:
+            st.info("No regional forecast data available.")
+        else:
+            rows = ""
+            for i, r in enumerate(watch[:10], 1):
+                tone = "red" if r["status"] == "above_target" else ("green" if r["status"] == "within_target" else "amber")
+                rows += (f'<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #eef4ef">'
+                         f'<span><b>{i}.</b> {shell.esc(r["area"])}</span>'
+                         f'<span class="pp-d {tone}">{r["mean_inflation"]:.1f}%</span></div>')
+            md(rows)
+            md(f'<div class="pp-chart-note">Forecasts are more reliable for one to three months than for longer horizons '
+               f'(see error-by-horizon results on the Forecasting page).</div>')
+
     region_col, top5_col = st.columns(2)
     with region_col:
         regional_card(area, asof)

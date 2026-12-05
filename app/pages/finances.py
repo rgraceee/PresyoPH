@@ -47,7 +47,7 @@ def group_bars(groups, selected):
 def render():
     shell.page_header("Purchasing Power and Household Financial Analysis",
                       "Understand how household income, spending, and savings relate to the peso's purchasing power.",
-                      shell.pill("Financial data based on the 2023 FIES snapshot", tone="gold"))
+                      shell.pill("Financial data based on the 2023 FIES snapshot", tone="amber"))
 
     areas = [data.NATIONAL] + data.list_areas("region")
     fies_groups = [d for d in tokens.DECILE_SHORT]

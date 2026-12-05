@@ -2,6 +2,8 @@
 
 import pandas as pd
 
+from backend import data as backend_data
+
 TARGET_AREA = "PHILIPPINES"
 TARGET_ITEM = "0 - ALL ITEMS"
 VARIABLES = ["cpi", "inflation", "purchasing_power"]
@@ -26,7 +28,9 @@ DASHBOARD_HORIZONS = [3, 6, 12]
 ROLLING_ORIGINS = pd.date_range("2022-08-01", "2024-08-01", freq="6MS")
 ROLLING_HORIZON = HORIZON
 
-PROPOSAL_MODELS = ["ARIMA", "Linear Regression", "Moving Average"]
+ALL_AREAS = [TARGET_AREA] + backend_data.list_areas("region")
+
+PROPOSAL_MODELS = ["ARIMA", "Linear Regression", "Moving Average", "Naive", "Seasonal Naive"]
 
 ARIMA_D = 1
 ARIMA_P_VALUES = [0, 1, 2]
@@ -43,3 +47,8 @@ SELECTION_VARIABLE = "cpi"
 SELECTION_BASIS = "pooled"
 METRICS = ["MAE", "RMSE", "MAPE"]
 TIEBREAK_METRIC = "RMSE"
+
+# Inflation early-warning thresholds (Bangko Sentral ng Pilipinas target range).
+# Source: BSP inflation target of 2–4 percent.
+INFLATION_TARGET_LOW = 2.0
+INFLATION_TARGET_HIGH = 4.0

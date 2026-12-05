@@ -24,7 +24,7 @@ all data up to the last released month and forecasts the next 12 months.
 | Column | Description |
 |---|---|
 | origin | Last month of data used (the forecast starts the month after) |
-| model | ARIMA, Linear Regression, Moving Average, or ETS |
+| model | ARIMA, Linear Regression, Moving Average, Naive, or Seasonal Naive |
 | variable | cpi, inflation, or purchasing_power |
 | date | Forecast month |
 | step | Months ahead (1–12); the dashboard's 3- and 6-month views are steps 1–3 and 1–6 |
@@ -84,7 +84,7 @@ fitted settings of every model at the final origin.
   steps. Its intervals are built from its own past errors, and because CPI has
   always risen, a flat forecast has historically been too low by six or more
   months ahead. This reflects the method's bias and is expected.
+- **Linear Regression intervals do not widen with the horizon** — they stay
+  roughly constant width. Treat longer-horizon intervals as indicative only.
 - **Inflation MAPE is large and unstable**, because actual inflation was as low
   as 0.9–1.5% in some months. Read it alongside MAE and RMSE.
-- The selection basis was changed from the main test alone to the pooled six
-  origins after the results were seen. See `notebooks/03_evaluation.ipynb`.

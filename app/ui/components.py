@@ -72,8 +72,8 @@ def kpi_card(label, value, badge, delta=None, bad=None, tone="green", foot="vs. 
     cls = {True: "bad", False: "good", None: "flat"}[bad]
     delta_html = f'<span class="pp-d {cls}">{esc(delta)}</span>' if delta else ""
     info = f'<span class="pp-info" title="{esc(help)}">i</span>' if help else ""
-    border = "none" if flat else "1px solid #E8EEE9"
-    bg = "#f7faf8" if flat else "#fff"
+    border = "none" if flat else "1px solid var(--card-border)"
+    bg = "var(--bg-soft)" if flat else "#fff"
     spark_html = f'<div style="margin-top:2px">{spark}</div>' if spark else ""
     badge_html = f'<div class="pp-badge">{esc(badge)}</div>' if not flat else ""
     md(f'<div class="pp-kpi {tone}" style="border:{border};background:{bg}">'
@@ -85,7 +85,7 @@ def kpi_card(label, value, badge, delta=None, bad=None, tone="green", foot="vs. 
 
 def stat_card(label, value, sub, mark, tone="green"):
     dot_color = {"green": "#1F6B4A", "red": "#E4572E", "amber": "#F0A92E"}.get(tone, "#1F6B4A")
-    md(f'<div class="pp-stat pp-stat-{tone}">'
+    md(f'<div class="pp-stat">'
        f'<div class="pp-stat-head"><span class="pp-stat-dot" style="background:{dot_color}"></span>'
        f'<span class="pp-stat-label">{esc(label)}</span></div>'
        f'<div class="pp-stat-value">{esc(value)}</div>'

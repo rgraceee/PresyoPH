@@ -49,8 +49,8 @@ def test_every_indicator_and_horizon(app, variable, horizon):
     assert f"Projected {horizon}-Month Change" in _html(app)
 
 
-def test_forecast_page_has_no_evaluation_selectboxes(app):
-    assert len(app.selectbox) == 0
+def test_forecast_page_has_region_and_period_selectboxes(app):
+    assert len(app.selectbox) == 2
 
 
 def test_show_other_models(app):

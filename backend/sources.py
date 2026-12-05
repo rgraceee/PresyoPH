@@ -187,33 +187,50 @@ def _read_output(name, dates=()):
 
 
 @lru_cache(maxsize=None)
-def forecasts_table():
-    return _read_output("forecasts.csv", dates=("origin", "date"))
+def forecasts_table(area="PHILIPPINES"):
+    table = _read_output("forecasts.csv", dates=("origin", "date"))
+    if area is not None:
+        table = table[table["area"] == area]
+    return table
 
 
 @lru_cache(maxsize=None)
-def test_predictions_table():
-    return _read_output("test_predictions.csv", dates=("origin", "date"))
+def test_predictions_table(area="PHILIPPINES"):
+    table = _read_output("test_predictions.csv", dates=("origin", "date"))
+    if area is not None:
+        table = table[table["area"] == area]
+    return table
 
 
 @lru_cache(maxsize=None)
-def metrics_table():
-    return _read_output("metrics.csv")
+def metrics_table(area="PHILIPPINES"):
+    table = _read_output("metrics.csv")
+    if area is not None:
+        table = table[table["area"] == area]
+    return table
 
 
 @lru_cache(maxsize=None)
-def error_by_step_table():
-    return _read_output("error_by_step.csv")
+def error_by_step_table(area="PHILIPPINES"):
+    table = _read_output("error_by_step.csv")
+    if area is not None:
+        table = table[table["area"] == area]
+    return table
 
 
 @lru_cache(maxsize=None)
-def model_info():
+def model_info(area=None):
     path = OUTPUT_DIR / "model_info.json"
     if not path.exists():
         raise FileNotFoundError(
             f"{path} not found. Run `python -m modeling.run_pipeline` to create the forecasting outputs."
         )
-    return json.loads(path.read_text(encoding="utf-8"))
+    info = json.loads(path.read_text(encoding="utf-8"))
+    if area is not None:
+        areas = info.get("areas", {})
+        if area in areas:
+            return areas[area]
+    return info
 
 
 def clear_cache():

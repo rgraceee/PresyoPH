@@ -151,7 +151,7 @@ def test_next_month_forecast():
 
 def test_pooled_metrics_support_the_selection():
     metrics = data.get_model_metrics("cpi")
-    assert len(metrics) == 3
+    assert len(metrics) == 5
     proposal = metrics[metrics["in_proposal"]]
     best = proposal.loc[proposal["rmse"].idxmin(), "model"]
     assert best == data.get_final_model()
@@ -169,3 +169,49 @@ def test_test_predictions_and_error_by_step():
     assert preds["actual"].notna().all()
     steps = data.get_error_by_step("cpi", model="ARIMA")
     assert steps["step"].tolist() == list(range(1, 13))
+
+
+def test_budget_verdict_comfortable():
+    base = data.estimate_budget(data.NATIONAL, 1000000, "Total for the period", 1, 4, extra_pct=0.0)
+    upper = base["estimated_total_upper"]
+    result = data.estimate_budget(data.NATIONAL, upper, "Total for the period", 1, 4, extra_pct=0.0)
+    assert result["verdict_label"] == "Comfortable"
+
+
+def test_budget_verdict_tight():
+    base = data.estimate_budget(data.NATIONAL, 1000000, "Total for the period", 2, 4, extra_pct=0.0)
+    expected = base["estimated_total"]
+    upper = base["estimated_total_upper"]
+    budget = (expected + upper) / 2
+    result = data.estimate_budget(data.NATIONAL, budget, "Total for the period", 2, 4, extra_pct=0.0)
+    assert result["verdict_label"] == "Tight"
+
+
+def test_budget_verdict_short():
+    base = data.estimate_budget(data.NATIONAL, 1000000, "Total for the period", 2, 4, extra_pct=0.0)
+    expected = base["estimated_total"]
+    result = data.estimate_budget(data.NATIONAL, expected * 0.5, "Total for the period", 2, 4, extra_pct=0.0)
+    assert result["verdict_label"] == "Short"
+
+
+def test_budget_min_comfortable():
+    base = data.estimate_budget(data.NATIONAL, 1000000, "Total for the period", 2, 4, extra_pct=0.0)
+    assert base["min_comfortable_total"] == base["estimated_total_upper"]
+    assert base["min_comfortable_monthly"] == base["estimated_total_upper"]
+
+
+def test_early_warning_classification():
+    ew = data.get_early_warning(data.NATIONAL, horizon=3)
+    assert ew["status"] in ("above_target", "within_target", "below_target")
+    assert ew["mean_inflation"] is not None
+    assert len(ew["months"]) == 3
+    low, high = ew["thresholds"]
+    assert low == 2.0
+    assert high == 4.0
+
+
+def test_regions_to_watch_sorted():
+    watch = data.get_regions_to_watch(horizon=3)
+    assert len(watch) >= 1
+    inflations = [r["mean_inflation"] for r in watch]
+    assert inflations == sorted(inflations, reverse=True)

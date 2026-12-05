@@ -165,10 +165,69 @@ def fit_moving_average(train, horizon=config.HORIZON):
     )
 
 
+def fit_naive(train, horizon=config.HORIZON):
+    """Next value equals the last observed value (random walk)."""
+    last = float(train.iloc[-1])
+    dates = pd.date_range(train.index[-1] + pd.offsets.MonthBegin(1), periods=horizon, freq="MS")
+    forecast = pd.Series([last] * horizon, index=dates)
+
+    # Interval: reuse observed one-month-ahead errors scaled by sqrt(h).
+    errors = train.diff().dropna().values
+    if len(errors) == 0:
+        lower = forecast.copy()
+        upper = forecast.copy()
+    else:
+        sigma = float(np.std(errors, ddof=1)) if len(errors) > 1 else 0.0
+        z = 1.96  # approximate 95% normal multiplier
+        lower = pd.Series([last - z * sigma * np.sqrt(h) for h in range(1, horizon + 1)], index=dates)
+        upper = pd.Series([last + z * sigma * np.sqrt(h) for h in range(1, horizon + 1)], index=dates)
+
+    return make_result(
+        "Naive", train,
+        forecast=forecast,
+        lower=lower,
+        upper=upper,
+        params={"last": last},
+    )
+
+
+def fit_seasonal_naive(train, horizon=config.HORIZON):
+    """Value from twelve months earlier (seasonal random walk)."""
+    if len(train) < 12:
+        raise ValueError("Seasonal naive needs at least 12 months of history.")
+    dates = pd.date_range(train.index[-1] + pd.offsets.MonthBegin(1), periods=horizon, freq="MS")
+    forecast_vals = []
+    for h in range(1, horizon + 1):
+        lag_idx = len(train) - 12 + (h - 1)
+        forecast_vals.append(float(train.iloc[lag_idx]))
+    forecast = pd.Series(forecast_vals, index=dates)
+
+    # Interval: seasonal differencing errors scaled by sqrt of seasonal steps.
+    seasonal_errors = (train - train.shift(12)).dropna().values
+    if len(seasonal_errors) == 0:
+        lower = forecast.copy()
+        upper = forecast.copy()
+    else:
+        sigma = float(np.std(seasonal_errors, ddof=1)) if len(seasonal_errors) > 1 else 0.0
+        z = 1.96
+        lower = pd.Series([v - z * sigma for v in forecast_vals], index=dates)
+        upper = pd.Series([v + z * sigma for v in forecast_vals], index=dates)
+
+    return make_result(
+        "Seasonal Naive", train,
+        forecast=forecast,
+        lower=lower,
+        upper=upper,
+        params={"seasonal_lag": 12},
+    )
+
+
 MODELS = {
     "ARIMA": fit_arima,
     "Linear Regression": fit_linear_regression,
     "Moving Average": fit_moving_average,
+    "Naive": fit_naive,
+    "Seasonal Naive": fit_seasonal_naive,
 }
 
 

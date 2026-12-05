@@ -45,11 +45,11 @@ METRIC_HELP = (
 
 
 @st.cache_data(show_spinner=False)
-def load_page_data():
-    info = data.get_model_info()
-    latest = data.get_latest()
+def load_page_data(area):
+    info = data.get_model_info(area)
+    latest = data.get_latest(area)
     main_test_winner = _rule_winner(data.get_model_metrics("cpi", "main_test", EVALUATION_OPTIONS[
-        "Main test: Sep 2025 – Aug 2026"][1]))
+        "Main test: Sep 2025 – Aug 2026"][1], area=area))
     return info, latest, main_test_winner
 
 
@@ -65,7 +65,7 @@ def _change_text(variable, diff, base):
     return f"{abs(diff / base * 100):.1f}%"
 
 
-def chart_card(variable, horizon, forecast, final_model, show_other, period):
+def chart_card(variable, horizon, forecast, final_model, show_other, period, area):
     if forecast.empty:
         with section_card(f"Historical vs. Forecast: {theme.INDICATOR_SHORT_NAMES[variable]}",
                           f"Historical observations with a {horizon}-month projected outlook — {PERIOD_LABELS[period]}",
@@ -76,11 +76,11 @@ def chart_card(variable, horizon, forecast, final_model, show_other, period):
         return
 
     hist_start = None if PERIODS[period] is None else forecast["date"].iloc[0] - pd.DateOffset(months=PERIODS[period] - 1)
-    history = data.get_series(variable, start=hist_start)
+    history = data.get_series(variable, start=hist_start, area=area)
     comparison = None
     if show_other:
-        others = [m for m in data.get_model_metrics(variable)["model"] if m != final_model]
-        comparison = {m: data.get_forecast(variable, horizon, model=m) for m in others}
+        others = [m for m in data.get_model_metrics(variable, area=area)["model"] if m != final_model]
+        comparison = {m: data.get_forecast(variable, horizon, model=m, area=area) for m in others}
     with section_card(f"Historical vs. Forecast: {theme.INDICATOR_SHORT_NAMES[variable]}",
                       f"Historical observations with a {horizon}-month projected outlook — {PERIOD_LABELS[period]}",
                       right=f"{final_model} model", icon="trend"):
@@ -98,8 +98,7 @@ def chart_card(variable, horizon, forecast, final_model, show_other, period):
         latest_db = data.get_date_range(variable)[1]
         staleness = forecast_staleness_note(origin_date, latest_db)
         if staleness:
-            md(f'<div style="background:#fff3cd;border:1px solid #ffd179;border-radius:8px;padding:0.5rem;margin-top:0.5rem">'
-               f'<span style="color:#856404;font-size:11px">{staleness}</span></div>')
+            md(f'<div class="pp-stale">{staleness}</div>')
 
         caption = forecast_caption(variable, history, forecast, horizon, final_model)
         md(f'<div class="pp-interp"><b>What this shows:</b> {esc(caption)}</div>')
@@ -134,24 +133,27 @@ def results_card(variable, horizon, forecast, latest, final_model):
 
 
 def main():
+    areas = [data.NATIONAL] + data.list_areas("region")
     with st.spinner("Loading data…"):
-        info, latest, main_test_winner = load_page_data()
+        info, latest, main_test_winner = load_page_data(data.NATIONAL)
     final_model = info["final_model"]
     shell.page_header("Cost-of-Living Forecasting and Model Comparison",
                       "Explore projected movements and compare forecasting model performance.",
                       "")
 
     latest_month = month_options("cpi")[-1]
-    with section_card("Filters", "Set the forecast indicator, horizon, history period, and model comparison options below.", icon="trend"):
-        c1, c2, c3, c4, c5 = st.columns([1.6, 1.2, 1.2, 1.3, 1.7], vertical_alignment="top")
-        variable = c1.segmented_control("Forecast indicator", VARIABLES, default="cpi",
+    with section_card("Filters", "Set the forecast indicator, horizon, history period, region, and model comparison options below.", icon="trend"):
+        c1, c2, c3, c4, c5 = st.columns([1.3, 1.1, 1.1, 1.4, 1.7], vertical_alignment="top")
+        area = c1.selectbox("Region", areas, format_func=lambda a: "Philippines (national)" if a == data.NATIONAL else a,
+                            index=0, key="fc_area", label_visibility="collapsed")
+        variable = c2.segmented_control("Forecast indicator", VARIABLES, default="cpi",
                                         format_func=theme.INDICATOR_SHORT_NAMES.get, required=True)
-        horizon = c2.segmented_control("Forecast horizon", HORIZONS, default=6,
+        horizon = c3.segmented_control("Forecast horizon", HORIZONS, default=6,
                                        format_func=lambda h: f"{h} months", required=True)
         period = period_dropdown("fc_period", default="12M")
         show_other = c4.toggle("Show other models", help="Add the models that were not selected to the chart.")
         try:
-            forecast = data.get_forecast(variable, horizon)
+            forecast = data.get_forecast(variable, horizon, area=area)
         except (ValueError, FileNotFoundError):
             forecast = pd.DataFrame(columns=["date", "step", "forecast", "lower", "upper"])
         diff = forecast["forecast"].iloc[-1] - latest[variable]["value"] if not forecast.empty else 0
@@ -167,9 +169,40 @@ def main():
 
     left, right = st.columns([2.1, 1])
     with left:
-        chart_card(variable, horizon, forecast, final_model, show_other, period)
+        chart_card(variable, horizon, forecast, final_model, show_other, period, area)
     with right:
         results_card(variable, horizon, forecast, latest, final_model)
+
+    # ── Model comparison: wins summary, significance, residual check, interval notes ──
+    with section_card("Model comparison notes", "How the selected model was chosen and how it compares to baselines.", icon="chart"):
+        wins_summary = data.get_model_wins_summary()
+        if wins_summary:
+            wins_text = " • ".join(f"{m}: {n} region(s)" for m, n in sorted(wins_summary.items(), key=lambda x: -x[1]))
+            md(f'<div class="pp-interp"><b>Models selected by region:</b> {wins_text}</div>')
+
+        area_info = data.get_model_info(area)
+        significance = area_info.get("significance", {})
+        if significance:
+            lines = []
+            for baseline, result in significance.items():
+                stat = result["statistic"]
+                p = result["p_value"]
+                sig = "significantly" if p < 0.05 else "not significantly"
+                lines.append(f"{final_model} vs {baseline}: Diebold-Mariano stat {stat:+.2f}, p={p:.3f} → "
+                             f"errors {sig} different.")
+            md(f'<div class="pp-interp"><b>Significance (pooled rolling-origin errors):</b> ' + " ".join(lines) + "</div>")
+
+        residual_check = area_info.get("residual_autocorrelation", {})
+        if residual_check:
+            lag_text = ", ".join(f"lag {lag}: p={p:.3f}" for lag, p in sorted(residual_check.items()))
+            all_ok = all(p > 0.05 for p in residual_check.values())
+            md(f'<div class="pp-interp"><b>ARIMA residual autocorrelation (Ljung–Box):</b> {lag_text}. '
+               f"{'No remaining autocorrelation detected.' if all_ok else 'Some autocorrelation remains; intervals are approximate.'}</div>")
+
+        md(f'<div class="pp-interp"><b>Known interval limitations:</b> '
+           f'Linear Regression prediction interval does not widen with the forecast horizon. '
+           f'Moving Average interval may sit entirely above its forecast at longer steps because CPI has '
+           f'historically risen. Treat longer-horizon intervals as indicative only.</div>')
 
     md(f'<div class="pp-foot-note" style="margin-top:1.5rem">{html.escape(tokens.PSA_ATTRIBUTION)}</div>'
        f'<div class="pp-disclaimer"><b>Forecast disclaimer:</b> {html.escape(tokens.FORECAST_DISCLAIMER)}</div>')
