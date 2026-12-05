@@ -5,17 +5,17 @@ import pytest
 
 from backend import data
 
-LAST_MONTH = pd.Timestamp("2026-08-01")
+LAST_MONTH = pd.Timestamp("2026-11-01")
 NCR = "National Capital Region (NCR)"
 
 
 def test_national_cpi_covers_full_period():
     cpi = data.get_cpi()
-    assert len(cpi) == 104
+    assert len(cpi) == 107
     assert cpi["date"].min() == pd.Timestamp("2018-01-01")
     assert cpi["date"].max() == LAST_MONTH
     assert cpi["value"].iloc[0] == 97.2
-    assert cpi["value"].iloc[-1] == 136.4
+    assert cpi["value"].iloc[-1] == 138.5
 
 
 def test_date_filter_is_inclusive():
@@ -36,15 +36,15 @@ def test_purchasing_power_is_reciprocal_of_cpi():
 
 
 def test_regional_and_category_series():
-    assert len(data.get_cpi(area=NCR)) == 104
+    assert len(data.get_cpi(area=NCR)) == 107
     food = data.get_inflation(item="01 - FOOD AND NON-ALCOHOLIC BEVERAGES")
-    assert len(food) == 92
+    assert len(food) == 95
 
 
 def test_series_wide_compares_areas():
     wide = data.get_series_wide("inflation", start="2026-01", areas=["PHILIPPINES", NCR])
     assert list(wide.columns) == ["PHILIPPINES", NCR]
-    assert len(wide) == 8
+    assert len(wide) == 11
 
 
 def test_series_wide_rejects_areas_and_items_together():
@@ -74,9 +74,9 @@ def test_lists_for_filters():
 def test_latest_values():
     latest = data.get_latest()
     assert latest["cpi"]["date"] == LAST_MONTH
-    assert latest["cpi"]["value"] == 136.4
-    assert latest["cpi"]["change"] == pytest.approx(0.8)
-    assert latest["inflation"]["value"] == 6.1
+    assert latest["cpi"]["value"] == 138.5
+    assert latest["cpi"]["change"] == pytest.approx(-0.1)
+    assert latest["inflation"]["value"] == 7.4
     assert set(latest) == set(data.INDICATORS)
 
 
@@ -93,7 +93,7 @@ def test_category_comparison_is_ranked():
     assert len(ranking) == 13
     assert ranking["value"].is_monotonic_decreasing
     assert ranking["rank"].tolist() == list(range(1, 14))
-    assert ranking.attrs["all_items"] == 6.1
+    assert ranking.attrs["all_items"] == 7.4
 
 
 def test_top_category_matches_ranking():
@@ -128,7 +128,7 @@ def test_fies_by_region_uses_cpi_region_names():
 def test_forecast_horizons(variable, horizon):
     forecast = data.get_forecast(variable, horizon)
     assert len(forecast) == horizon
-    assert forecast["date"].iloc[0] == pd.Timestamp("2026-09-01")
+    assert forecast["date"].iloc[0] == pd.Timestamp("2026-12-01")
     assert (forecast["lower"] <= forecast["forecast"]).all()
     assert (forecast["forecast"] <= forecast["upper"]).all()
 
@@ -145,7 +145,7 @@ def test_selected_model_is_used_by_default():
 
 def test_next_month_forecast():
     nxt = data.get_next_month_forecast()
-    assert nxt["date"] == pd.Timestamp("2026-09-01")
+    assert nxt["date"] == pd.Timestamp("2026-12-01")
     assert nxt["model"] == data.get_final_model()
 
 

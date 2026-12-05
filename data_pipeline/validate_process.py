@@ -344,19 +344,19 @@ date_pass = (
     == pd.Timestamp("2018-01-01")
 
     and cpi["date"].max()
-    == pd.Timestamp("2026-08-01")
+    == pd.Timestamp("2026-11-01")
 
     and inflation["date"].min()
     == pd.Timestamp("2019-01-01")
 
     and inflation["date"].max()
-    == pd.Timestamp("2026-08-01")
+    == pd.Timestamp("2026-11-01")
 
     and purchasing_power["date"].min()
     == pd.Timestamp("2018-01-01")
 
     and purchasing_power["date"].max()
-    == pd.Timestamp("2026-08-01")
+    == pd.Timestamp("2026-11-01")
 
     and set(fies["year"].unique())
     == {2023}
@@ -372,9 +372,9 @@ print("\n========================================")
 print("RECORD COUNT CHECK")
 print("========================================")
 
-expected_cpi = 174720
-expected_inflation = 154560
-expected_pp = 12480
+expected_cpi = 179760
+expected_inflation = 159600
+expected_pp = 12840
 
 
 print(

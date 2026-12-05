@@ -143,12 +143,16 @@ def main():
 
     latest_month = month_options("cpi")[-1]
     with section_card("Filters", "Set the forecast indicator, horizon, history period, and model comparison options below.", icon="trend"):
-        c1, c2, c3, c4, c5 = st.columns([1.6, 1.2, 1.2, 1.3, 1.7], vertical_alignment="top")
+        # Row 1: the two button groups get half the width each, so every option stays visible.
+        c1, c2 = st.columns(2, vertical_alignment="top")
         variable = c1.segmented_control("Forecast indicator", VARIABLES, default="cpi",
                                         format_func=theme.INDICATOR_SHORT_NAMES.get, required=True)
         horizon = c2.segmented_control("Forecast horizon", HORIZONS, default=6,
                                        format_func=lambda h: f"{h} months", required=True)
-        period = period_dropdown("fc_period", default="12M")
+        # Row 2: history period, model toggle, and the projected change.
+        c3, c4, c5 = st.columns([1.8, 1.3, 1.4], vertical_alignment="center")
+        with c3:
+            period = period_dropdown("fc_period", default="12M")
         show_other = c4.toggle("Show other models", help="Add the models that were not selected to the chart.")
         try:
             forecast = data.get_forecast(variable, horizon)
@@ -171,8 +175,9 @@ def main():
     with right:
         results_card(variable, horizon, forecast, latest, final_model)
 
-    md(f'<div class="pp-foot-note" style="margin-top:1.5rem">{html.escape(tokens.PSA_ATTRIBUTION)}</div>'
-       f'<div class="pp-disclaimer"><b>Forecast disclaimer:</b> {html.escape(tokens.FORECAST_DISCLAIMER)}</div>')
+    # The PSA source line is shown once, in the shared page footer (shell.footer).
+    md(f'<div class="pp-disclaimer" style="margin-top:1.5rem"><b>Forecast disclaimer:</b> '
+       f'{html.escape(tokens.FORECAST_DISCLAIMER)}</div>')
 
 
 main()

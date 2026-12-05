@@ -356,10 +356,13 @@ def estimate_budget(region, budget, budget_type, period_months, household_size):
         return {"error": "Please enter a budget greater than zero."}
 
     # ── Household spending (FIES 2023) ──────────────────────────────
-    fies = get_fies_by_decile(area=region)
+    # FIES 2023 has no row for some CPI areas (e.g. Areas Outside NCR), so
+    # those use the national figure instead.
+    fies_region = region if region in set(sources.fies_table()["area"]) else NATIONAL
+    fies = get_fies_by_decile(area=fies_region)
     fies_all = fies[fies["decile"] == "All Income Groups"]
-    used_national_fies = False
-    if fies_all.empty:
+    used_national_fies = fies_region != region
+    if fies_all.empty and fies_region != NATIONAL:
         fies_all = get_fies_by_decile(area=NATIONAL)
         fies_all = fies_all[fies_all["decile"] == "All Income Groups"]
         used_national_fies = True

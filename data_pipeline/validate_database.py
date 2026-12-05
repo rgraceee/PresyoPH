@@ -33,9 +33,9 @@ section("1. RECORD COUNT CHECK")
 expected_counts = {
     "areas": 120,
     "categories": 14,
-    "cpi": 174720,
-    "inflation": 154560,
-    "purchasing_power": 12480,
+    "cpi": 179760,
+    "inflation": 159600,
+    "purchasing_power": 12840,
     "fies": 4554,
 }
 
@@ -133,9 +133,9 @@ print("Purchasing Power:", pp_min, "to", pp_max)
 print("FIES:", fies_min, "to", fies_max)
 
 date_pass = (
-    str(cpi_min) == "2018-01-01" and str(cpi_max) == "2026-08-01"
-    and str(inflation_min) == "2019-01-01" and str(inflation_max) == "2026-08-01"
-    and str(pp_min) == "2018-01-01" and str(pp_max) == "2026-08-01"
+    str(cpi_min) == "2018-01-01" and str(cpi_max) == "2026-11-01"
+    and str(inflation_min) == "2019-01-01" and str(inflation_max) == "2026-11-01"
+    and str(pp_min) == "2018-01-01" and str(pp_max) == "2026-11-01"
     and fies_min == 2023 and fies_max == 2023
 )
 

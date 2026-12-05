@@ -4,6 +4,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from latest_release import apply_release, read_release
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_DIR = BASE_DIR / "datasets" / "raw"
 PROCESSED_DIR = BASE_DIR / "datasets" / "processed"
@@ -145,12 +147,16 @@ cpi2_2022 = cpi2_long[cpi2_long["date"].dt.year == 2022].copy()
 cpi_clean = pd.concat([cpi1_long, cpi2_2022, cpi3_long], ignore_index=True)
 cpi_clean = cpi_clean.sort_values(by=["date", "area", "category"]).reset_index(drop=True)
 
+# PSA's November 2026 release adds Sep-Nov 2026 and revises some earlier months.
+cpi_release = read_release(RAW_DIR / "CPI_Nov2026.csv.gz", ["area", "category"])
+cpi_clean = apply_release(cpi_clean, cpi_release, ["area", "category"])
+
 
 final_duplicates = cpi_clean.duplicated(subset=["date", "area", "category"]).sum()
 total_months = cpi_clean["date"].nunique()
 final_coverage = cpi_clean.groupby(["area", "category"])["date"].nunique()
 
-expected_months = 104
+expected_months = 107
 expected_final_rows = (
     cpi_clean["area"].nunique()
     * cpi_clean["category"].nunique()

@@ -7,12 +7,14 @@ TARGET_ITEM = "0 - ALL ITEMS"
 VARIABLES = ["cpi", "inflation", "purchasing_power"]
 
 DATA_START = pd.Timestamp("2018-01-01")
-DATA_END = pd.Timestamp("2026-08-01")
+DATA_END = pd.Timestamp("2026-11-01")
 
 TEST_MONTHS = 12
 TRAIN_END = pd.Timestamp("2025-08-01")
 TEST_START = pd.Timestamp("2025-09-01")
-TEST_END = DATA_END
+# The test window stays fixed at Sep 2025 - Aug 2026 (the period reported in the
+# modeling doc). Data after Aug 2026 is used only for the final forecast.
+TEST_END = pd.Timestamp("2026-08-01")
 
 TEST_SUBPERIODS = {
     "full test (Sep 2025 - Aug 2026)": (TEST_START, TEST_END),

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-01T14:05:02",
+  "generated_at": "2026-12-05T11:17:42",
   "final_model": "ARIMA",
   "selection": {
     "variable": "cpi",
@@ -20,7 +20,7 @@
   "data": {
     "series": "PHILIPPINES, 0 - ALL ITEMS",
     "start": "2018-01",
-    "end": "2026-08",
+    "end": "2026-11",
     "train_end": "2025-08",
     "test": "2025-09 to 2026-08",
     "rolling_origins": [
@@ -32,7 +32,7 @@
     ]
   },
   "forecast": {
-    "origin": "2026-08",
+    "origin": "2026-11",
     "horizon_months": 12,
     "dashboard_horizons": [
       3,
@@ -54,17 +54,17 @@
         0,
         0
       ],
-      "aic": 179.1990449090025,
-      "drift_per_month": 0.3830893366197122
+      "aic": 184.26665073158597,
+      "drift_per_month": 0.38864487979836715
     },
     "Linear Regression": {
-      "intercept": 95.27697908887228,
-      "slope_per_month": 0.37741651552331223,
-      "r_squared": 0.9746355800729384
+      "intercept": 95.11438899664955,
+      "slope_per_month": 0.38197652775328717,
+      "r_squared": 0.9756663493499104
     },
     "Moving Average": {
       "k": 3,
-      "level": 135.83333333333334
+      "level": 138.26666666666665
     }
   },
   "notes": [
