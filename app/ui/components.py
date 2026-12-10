@@ -52,25 +52,29 @@ def page_header(title, subtitle, right_html=""):
        f'</div>')
 
 
+def section_head(title, subtitle=None, icon="chart", right_html=""):
+    """Card heading: icon and title on one row, subtitle below."""
+    sub_html = f'<p>{esc(subtitle)}</p>' if subtitle else ""
+    # Icon and title sit on one baseline-aligned row (pp-head-row).
+    # The subtitle stays below, left-aligned with the title text.
+    md(f'<div class="pp-section-head">'
+       f'<div class="pp-head-row">{ICONS.get(icon, icon)}<h3>{esc(title)}</h3>{right_html}</div>'
+       f'{sub_html}'
+       f'</div>')
+
+
 @contextmanager
 def section_card(title=None, subtitle=None, icon="chart", key=None, right=None, right_html=None):
     container = st.container(key=key or f"section_{title or 'card'}")
     with container:
         if title:
-            icon_html = ICONS.get(icon, icon)
             if right_html is not None:
                 right_html = f'<div class="pp-right">{right_html}</div>'
             elif right is not None:
                 right_html = f'<div class="pp-right">{esc(right)}</div>'
             else:
                 right_html = ""
-            sub_html = f'<p>{esc(subtitle)}</p>' if subtitle else ""
-            # Icon and title sit on one baseline-aligned row (pp-head-row).
-            # The subtitle stays below, left-aligned with the title text.
-            md(f'<div class="pp-section-head">'
-               f'<div class="pp-head-row">{icon_html}<h3>{esc(title)}</h3>{right_html}</div>'
-               f'{sub_html}'
-               f'</div>')
+            section_head(title, subtitle, icon, right_html)
         yield
 
 

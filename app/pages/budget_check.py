@@ -8,7 +8,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from app.ui import queries, shell
-from app.ui.components import ICONS, md, section_card, esc
+from app.ui.components import ICONS, md, section_card, section_head, esc
 from app.ui.layout import month_label, month_options, area_options, area_label
 from backend import data, sources
 
@@ -17,6 +17,10 @@ BUDGET_TYPE_OPTS = ["Per month", "Full period"]
 AVG_HOUSEHOLD_SIZE = 1
 
 _PERIOD_LABELS = {1: "1 month", 2: "2 months", 3: "3 months"}
+
+# Split table column widths, shared by the header, essential rows and added rows
+# so they line up. Added rows leave the last one ("Not applicable") empty.
+_SPLIT_COLS = [3, 1.7, 1.4, 1.6, 1.3, 1.0]
 
 _ESSENTIAL_CODES = list(data.ESSENTIALS)
 _NON_ESSENTIAL_CODES = [c for c in data.EVERYTHING if c not in data.ESSENTIALS]
@@ -103,6 +107,10 @@ def _init_state():
     for k, v in defaults.items():
         if k not in st.session_state:
             st.session_state[k] = v
+    # Streamlit drops a widget's value once the widget is not drawn, so collapsing
+    # Step 1 would reset the budget to 0. Re-assigning each value keeps it.
+    for k in (_K_REGION, _K_BUDGET, _K_BTYPE, _K_PERIOD, _K_HSIZE, _K_EXTRA):
+        st.session_state[k] = st.session_state[k]
     for code in ALL_CATEGORY_CODES:
         st.session_state.setdefault(_alloc_key(code), 0.0)
         st.session_state.setdefault(_na_key(code), False)
@@ -301,12 +309,12 @@ def render():
 
     # ── Step 1 card: Household and budget ─────────────────────────────────
     if st.session_state.get("bc_step1_open", True):
-        with section_card("Step 1: Household and budget", None, icon="house",
-                          key="section_bc_step1"):
-            hleft, hright = st.columns([9, 1], vertical_alignment="center")
+        with section_card(key="section_bc_step1"):
+            # Title and button share one row.
+            hleft, hright = st.columns([5, 1], vertical_alignment="center")
             with hleft:
-                pass
-            with hright:
+                section_head("Step 1: Household and budget", icon="house")
+            with hright, st.container(horizontal_alignment="right"):
                 if st.button("Done", key="bc_step1_done", help="Collapse this card", disabled=budget_val <= 0):
                     st.session_state["bc_step1_open"] = False
                     st.rerun()
@@ -351,15 +359,15 @@ def render():
                                 on_change=_on_allocation_change)
                 md(_field_help("Extra allowance for price increases"))
     else:
-        with section_card("Step 1: Household and budget", None, icon="house",
-                          key="section_bc_step1"):
-            hleft, hright = st.columns([9, 1], vertical_alignment="center")
+        with section_card(key="section_bc_step1"):
+            hleft, hright = st.columns([5, 1], vertical_alignment="center")
             with hleft:
-                md(f'<div class="bc-as-title">{esc(inputs_summary(inputs))}</div>')
-            with hright:
+                section_head("Step 1: Household and budget", icon="house")
+            with hright, st.container(horizontal_alignment="right"):
                 if st.button("Edit", key="bc_step1_edit", help="Open this card"):
                     st.session_state["bc_step1_open"] = True
                     st.rerun()
+            md(f'<div class="bc-as-title">{esc(inputs_summary(inputs))}</div>')
 
         # ── Single source of truth ────────────────────────────────────────────
     result = data.budget_check(area, budget_val, btype, period, hsize,
@@ -411,7 +419,7 @@ def render():
             # Note above the column headers (A5).
             md(_field_help("Amounts use the same basis as “Budget is for” above."))
             md('<div class="bc-field-label">Essentials</div>')
-            hh = st.columns([3, 1.7, 1.4, 1.6, 1.3, 1.0], vertical_alignment="center")
+            hh = st.columns(_SPLIT_COLS, vertical_alignment="center")
             hdrs = ["Category", "Expected", "Your amount", "Progress", "Status", "Not applicable"]
             for col, h in zip(hh, hdrs):
                 with col:
@@ -426,7 +434,7 @@ def render():
                 row = pcat.get(code, {})
                 expected = row.get("expected", 0.0)
                 status = row.get("status", "Enough")
-                cols = st.columns([3, 1.7, 1.4, 1.6, 1.3, 1.0], vertical_alignment="center")
+                cols = st.columns(_SPLIT_COLS, vertical_alignment="center")
                 with cols[0]:
                     md(f'<div class="bc-field-label">{esc(_cat_label(code))}{_estimate_tag()}</div>')
                 with cols[1]:
@@ -462,7 +470,7 @@ def render():
                     row = pcat.get(code, {})
                     expected = row.get("expected", 0.0)
                     status = row.get("status", "Enough")
-                    cols = st.columns([3, 1.7, 1.4, 1.6, 1.3], vertical_alignment="center")
+                    cols = st.columns(_SPLIT_COLS, vertical_alignment="center")
                     with cols[0]:
                         md(f'<div class="bc-field-label">{esc(_cat_label(code))}{_estimate_tag()}</div>')
                     with cols[1]:
@@ -516,16 +524,23 @@ def render():
     # ── C2 Three tiles ────────────────────────────────────────────────────
     ess_cost = levels["ESSENTIALS"]["cost"]
     ever_cost = levels["EVERYTHING"]["cost"]
-    gap = ess_cost - budget_val
-    surplus = budget_val - ess_cost
-    gap_vs_ever = budget_val - ever_cost
+    # Level costs cover the whole period, so compare them with the whole-period
+    # budget. budget_val is only one month's amount when the type is "Per month".
+    period_budget = result["effective_budget"]
+    gap = ess_cost - period_budget
+    surplus = period_budget - ess_cost
+    gap_vs_ever = period_budget - ever_cost
+    if gap_vs_ever >= 0:
+        ever_txt = f"{_money(gap_vs_ever)} left after covering everything"
+    else:
+        ever_txt = f"{_money(abs(gap_vs_ever))} short of covering everything"
     period_lbl = _PERIOD_LABELS[period]
-    per_month_lbl = "" if period == 1 else f" (about {_money(budget_val / period)} per month)"
+    per_month_lbl = "" if period == 1 else f" (about {_money(period_budget / period)} per month)"
 
     md('<div class="bc-tile-row">')
     md(f'<div class="bc-tile">'
        f'<div class="bc-tile-label">Your budget</div>'
-       f'<div class="bc-tile-value">{_money(budget_val)}</div>'
+       f'<div class="bc-tile-value">{_money(period_budget)}</div>'
        f'<div class="bc-tile-sub">{period_lbl}{per_month_lbl}</div>'
        f'</div>')
     md(f'<div class="bc-tile">'
@@ -537,13 +552,13 @@ def render():
         md(f'<div class="bc-tile" style="border-color:#fbc6c2">'
            f'<div class="bc-tile-label" style="color:#b46a00">Gap</div>'
            f'<div class="bc-tile-value" style="color:#b46a00">{_money(gap)}</div>'
-           f'<div class="bc-tile-sub" style="color:#b46a00">vs everything: {_money(gap_vs_ever) if gap_vs_ever>0 else "-P'+_money(abs(gap_vs_ever))+'"}</div>'
+           f'<div class="bc-tile-sub" style="color:#b46a00">{ever_txt}</div>'
            f'</div>')
     else:
         md(f'<div class="bc-tile" style="border-color:#E6F2EA">'
            f'<div class="bc-tile-label" style="color:#14532d">Surplus</div>'
            f'<div class="bc-tile-value" style="color:#14532d">{_money(surplus)}</div>'
-           f'<div class="bc-tile-sub" style="color:#14532d">vs everything: {"+"+_money(gap_vs_ever) if gap_vs_ever>0 else "-P"+_money(abs(gap_vs_ever))}</div>'
+           f'<div class="bc-tile-sub" style="color:#14532d">{ever_txt}</div>'
            f'</div>')
     md('</div>')
 
@@ -768,8 +783,6 @@ def render():
                f'costs (Enough ≥ 100%, Tight 90–99%, Short < 90%). Not-applicable essentials are '
                f'excluded from totals and never count as shortfalls. The recommended plan funds '
                f'essentials first, then splits any remainder across added categories.</div>')
-
-    shell.footer()
 
 
 render()

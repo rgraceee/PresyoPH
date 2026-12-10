@@ -251,6 +251,8 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
 
 /* ── Card headings ── */
 .pp-section-head { margin-bottom: var(--space-3); }
+/* Heading beside a button: drop the margin so the two centre on each other */
+.st-key-section_bc_step1 [data-testid="stHorizontalBlock"] .pp-section-head { margin-bottom: 0; }
 .pp-head-row { display: flex; align-items: center; gap: var(--space-2); }
 .pp-head-row .pp-ico {
   width: 20px; height: 20px; border-radius: 6px; background: var(--accent-tint); color: var(--accent);
