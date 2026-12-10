@@ -238,7 +238,7 @@ PERIOD_DTICK = {
 }
 
 
-def period_dropdown(key, options=None, default="12M"):
+def period_dropdown(key, options=None, default="12M", label_visibility="collapsed"):
     """Render a Period dropdown (Last 3 months ... All data); return the selected key.
 
     `options` can restrict the set (e.g. ["3Y", "5Y", "All"] for annual views).
@@ -251,4 +251,4 @@ def period_dropdown(key, options=None, default="12M"):
     return st.selectbox("Period", opts,
                         format_func=lambda p: display[p],
                         index=opts.index(st.session_state[key]),
-                        key=key, label_visibility="collapsed")
+                        key=key, label_visibility=label_visibility)

@@ -43,7 +43,7 @@ def render():
     shell.page_header("Data Explorer", "Browse the data behind the charts and download it as CSV.",
                       shell.pill("Public PSA statistics, no personal data", dot=True))
 
-    with section_card("Dataset & filters", "Pick a dataset and set its filters below.", icon="table_chart"):
+    with section_card("Dataset & filters", "Pick a dataset and set its filters below.", icon="file"):
         key = st.selectbox("Dataset", list(DATASETS), format_func=DATASETS.get)
         table = fies_table() if key == "fies" else price_table(key)
 

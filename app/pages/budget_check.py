@@ -551,7 +551,7 @@ def render():
     if split_on:
         attention = data.needs_attention(result)
         if attention:
-            with section_card("Needs attention", None, icon="alert", key="section_bc_attention"):
+            with section_card("Needs attention", None, icon="info", key="section_bc_attention"):
                 for item in attention:
                     md(f'<div class="bc-sentence">{esc(item["label"])}: expected {_money(item["expected"])}, '
                        f'planned {_money(item["planned"])}, short {_money(item["shortfall"])}.</div>')

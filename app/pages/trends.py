@@ -50,7 +50,8 @@ def render():
     with section_card("Analysis Filters", "Refine the trend data shown below.", icon="trend"):
         c1, c2 = st.columns([2.0, 1.4], vertical_alignment="top")
         area = c1.selectbox("Region", area_options(), format_func=area_label, key="trend_area")
-        period = period_dropdown("trend_period", default="12M")
+        with c2:
+            period = period_dropdown("trend_period", default="12M", label_visibility="visible")
 
     if PERIODS[period] is None:
         start = month_options("cpi")[0]

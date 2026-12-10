@@ -77,18 +77,16 @@ def render():
 
     latest_month = month_options("cpi")[-1]
 
-    # ── Filters: dropdowns and toggle on one baseline ──
+    # ── Filters: dropdowns, toggle and current index on one row ──
     with section_card("Filters", "Pick a necessity category and time period.", icon="trend"):
-        md('<div class="pp-cat-filter-row">')
-        c1, c2, c3 = st.columns([1.6, 1.3, 1.7], vertical_alignment="top")
+        c1, c2, c3, c4 = st.columns([1.5, 1.1, 1.1, 1.3], vertical_alignment="bottom")
         with c1:
             label = c1.selectbox("Necessity Category", labels, key="cat_select")
         with c2:
-            period = period_dropdown("cat_period", default="6M")
+            period = period_dropdown("cat_period", default="6M", label_visibility="visible")
         with c3:
             show_all = c3.toggle("Show all 13 categories", key="cat_all",
                                  help="PSA publishes thirteen commodity groups.")
-        md('</div>')
 
         if PERIODS[period] is None:
             start = data.get_date_range("cpi")[0]
@@ -100,9 +98,10 @@ def render():
             change = (series["value"].iloc[-1] / series["value"].iloc[0] - 1) * 100
         else:
             change = 0
-        shell.filter_stat("Current Category Index", f"{series['value'].iloc[-1]:.1f}" if not series.empty else "n/a",
-                          f"{'▲' if change >= 0 else '▼'} {abs(change):.1f}% vs. start of period",
-                          tone="dn" if change > 0 else "up")
+        with c4:
+            shell.filter_stat("Current Category Index", f"{series['value'].iloc[-1]:.1f}" if not series.empty else "n/a",
+                              f"{'▲' if change >= 0 else '▼'} {abs(change):.1f}% vs. start of period",
+                              tone="dn" if change > 0 else "up")
 
     # ── Category Price Trend ──
     with section_card("Category Price Trend", f"Price index movement for {label.lower()} — {PERIOD_LABELS[period]}", right=PERIOD_LABELS[period], icon="trend"):

@@ -539,7 +539,7 @@ def render():
 
     # ── Regions to watch ──
     watch = data.get_regions_to_watch(horizon=3)
-    with section_card("Regions to watch", "Regions ranked by expected inflation over the next 3 months.", icon="groups"):
+    with section_card("Regions to watch", "Regions ranked by expected inflation over the next 3 months.", icon="users"):
         if not watch:
             st.info("No regional forecast data available.")
         else:

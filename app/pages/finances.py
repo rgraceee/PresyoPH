@@ -55,7 +55,7 @@ def render():
     latest_month = months[-1]
 
     with section_card("Filters", "Set the income level, area, comparison view, and period below.", icon="trend"):
-        c1, c2, c3, c4, c5 = st.columns([1.3, 1.2, 1.1, 1.0, 1.4], vertical_alignment="top")
+        c1, c2, c3, c4, c5 = st.columns([1.2, 1.2, 1.05, 1.25, 1.4], vertical_alignment="bottom")
         group = c1.selectbox("Income Level", fies_groups, format_func=tokens.DECILE_LONG.get, key="pp_group",
                              help="Families are ranked by income and split into ten equal groups. "
                                   "\"10–20%\" is the second-lowest group.")
@@ -66,8 +66,7 @@ def render():
         if view == "Annual":
             period_options = ["3Y", "5Y", "All"]
         with c4:
-            md('<div class="pp-filter-label">Period</div>')
-            period = period_dropdown("pp_period", options=period_options, default="All")
+            period = period_dropdown("pp_period", options=period_options, default="All", label_visibility="visible")
         with c5:
             shell.filter_stat("Selected household segment", tokens.DECILE_SHORT[group],
                               "FIES 2023 income level", tone="sm")
