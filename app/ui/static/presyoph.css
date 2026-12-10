@@ -127,10 +127,10 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
   max-height: 92vh;
   overflow-y: auto;
 }
-.st-key-sidebar_container img { display: block; margin: 0 auto 12px; }
+.st-key-sidebar_container img { display: block; margin: 35px auto 12px; }
 .st-key-sidebar_container::-webkit-scrollbar { width: 6px; }
 .st-key-sidebar_container::-webkit-scrollbar-thumb { background: #d9e2dc; border-radius: 6px; }
-.pp-brand { text-align: center; padding: 0 0 14px; }
+.pp-brand { text-align: center; padding: 0 0 0; }
 .pp-brand .pp-word {
   color: var(--ink); font-weight: 800; font-size: 22px; letter-spacing: 1px; line-height: 1.1;
 }
@@ -209,13 +209,13 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
 .pp-notice small { color: var(--muted); font-size: 11px; }
 
 /* ── Page header (hero) ── */
-.pp-h1 { font-size: var(--text-3xl); font-weight: 800; color: var(--ink); letter-spacing: -0.2px; margin: 0 0 0.15rem; line-height: 1.2; }
-.pp-sub { color: var(--muted); font-size: var(--text-lg); margin: 0; }
+.pp-h1 { font-size: var(--text-3xl); font-weight: 800; color: #10231a; letter-spacing: -0.2px; margin: 0 0 0.15rem; line-height: 1.2; }
+.pp-sub { color: #4b5c53; font-size: var(--text-lg); margin: 0; }
 .pp-hero {
-  background: linear-gradient(135deg, #f2f8f4 0%, #ffffff 100%);
-  border-left: 4px solid var(--accent);
-  border-radius: var(--radius-lg);
-  padding: 1.1rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid #dde5e0;
+  border-radius: 16px;
+  padding: 24px 28px;
   margin-bottom: var(--space-5);
 }
 .pp-pill {
@@ -663,7 +663,7 @@ input[type="number"] { -moz-appearance: textfield; }
 }
 @media (max-width: 640px) {
   .pp-h1 { font-size: 20px; }
-  .pp-hero { padding: 0.9rem 1rem; border-radius: var(--radius); }
+  .pp-hero { padding: 24px 28px; border-radius: 16px; }
   [class*="st-key-card"], [class*="st-key-filter"], [class*="st-key-section"] {
     padding: var(--space-4); border-radius: var(--radius);
   }
@@ -1242,3 +1242,30 @@ button.st-key-bc_reset:hover {
 .bc-tile-label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin: 0 0 0.4rem; }
 .bc-tile-value { font-size: 20px; font-weight: 800; color: var(--ink); margin: 0 0 0.25rem; }
 .bc-tile-sub { font-size: 11.5px; color: var(--muted); margin: 0; }
+
+/* ── Page header banner: title top-left, subtitle and right badge bottom-aligned ── */
+.pp-hero > div { align-items: stretch !important; }
+.pp-hero > div > :nth-child(1) {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+.pp-hero > div > :nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding-top: 0 !important;
+}
+/* Right badge: bold #1f6b4a text, no pill */
+.pp-hero .pp-data-badge,
+.pp-hero .pp-pill {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  color: #1f6b4a !important;
+  font-weight: 700 !important;
+  display: inline-block;
+}
