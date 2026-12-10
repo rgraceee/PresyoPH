@@ -205,12 +205,12 @@ def budget_check(region, budget, budget_type, period_months, household_size,
     next_level = None
     next_gap_full = 0.0
     next_gap_per_month = 0.0
-    if level_reached in LEVEL_NAMES:
-        idx = LEVEL_NAMES.index(level_reached)
-        if idx + 1 < len(LEVEL_NAMES):
-            next_level = LEVEL_NAMES[idx + 1]
-            next_gap_full = max(0.0, levels_out[next_level]["cost"] - effective_budget)
-            next_gap_per_month = next_gap_full / period_months if period_months else 0.0
+    # Below essentials, the next level to reach is the first one.
+    idx = LEVEL_NAMES.index(level_reached) + 1 if level_reached in LEVEL_NAMES else 0
+    if idx < len(LEVEL_NAMES):
+        next_level = LEVEL_NAMES[idx]
+        next_gap_full = max(0.0, levels_out[next_level]["cost"] - effective_budget)
+        next_gap_per_month = next_gap_full / period_months if period_months else 0.0
 
     # ── Per-category check (split mode only) ──────────────────────────────
     per_category = None
@@ -480,8 +480,8 @@ def summary_headline(result, split):
 
     level_phrase = {
         "Below essentials": "below essentials",
-        "Essentials": "essentials but not everything",
-        "Everything": "essentials and typical extras",
+        "ESSENTIALS": "essentials but not everything",
+        "EVERYTHING": "essentials and typical extras",
     }.get(level_reached, "below essentials")
 
     def _money(v):
@@ -494,7 +494,7 @@ def summary_headline(result, split):
                        "({} over the {}-month plan) "
                        "to cover essentials.").format(
                            _money(next_gap_per_month), _money(next_gap_full), period)
-        elif level_reached == "Essentials":
+        elif level_reached == "ESSENTIALS":
             headline = ("Your budget covers essentials, with little margin." if tight
                         else "Your budget covers essentials but not everything.")
             if next_level is not None:
@@ -576,28 +576,31 @@ def status_banner(result, split):
     def _money(v):
         return "₱{:,.0f}".format(float(v))
 
-    basis = "per month" if period == 1 else "over the {}-month plan".format(period)
+    # e.g. "₱1,801 per month (₱5,402 over the 3-month plan)"
+    add_amount = "{} per month".format(_money(next_gap_per_month))
+    if period > 1:
+        add_amount += " ({} over the {}-month plan)".format(_money(next_gap_full), period)
 
     if not split:
         if level_reached == "Below essentials":
             tone = "short"
             headline = "Short by {} on essentials".format(_money(max(0.0, essentials_cost - budget_total)))
             support = ("Your budget covers {:.0f}% of essential costs. "
-                       "Add about {} {} to cover essentials.").format(
-                           essentials_covered, _money(next_gap_per_month), basis)
-        elif level_reached == "Essentials" and tight:
+                       "Add about {} to cover essentials.").format(
+                           essentials_covered, add_amount)
+        elif level_reached == "ESSENTIALS" and tight:
             tone = "tight"
             headline = "Covers essentials, but only just"
             margin = essentials_cost - budget_total
-            support = ("Margin is only {}. Add about {} {} to cover everything."
+            support = ("Margin is only {}. Add about {} to cover everything."
                        "").format(_money(max(0.0, margin)),
-                                  _money(next_gap_per_month), basis)
-        elif level_reached == "Essentials":
+                                  add_amount)
+        elif level_reached == "ESSENTIALS":
             tone = "good"
             headline = "Covers essentials, not everything"
             support = ("Your budget covers essentials but not everything. "
-                       "Add about {} {} to cover everything.").format(
-                           _money(next_gap_per_month), basis)
+                       "Add about {} to cover everything.").format(
+                           add_amount)
         else:
             tone = "good"
             headline = "Covers essentials and typical extras"
