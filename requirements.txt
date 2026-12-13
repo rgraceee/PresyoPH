@@ -11,3 +11,4 @@ mysql-connector-python==26.7.0
 jupyter==1.1.1
 ipykernel==7.3.0
 pytest==9.1.1
+reportlab==4.3.1
